@@ -38,7 +38,7 @@ sources:
   - type: paper
     title: "Cones and convex bodies with modular face lattices"
     authors: ["D. Labardini-Fragoso", "M. Neumann-Coto", "M. Takane"]
-    relationship: background
+    relationship: adapts
     id: "https://doi.org/10.1090/S0002-9939-2012-11278-X"
     location: "Proc. Amer. Math. Soc. 140 (2012), 4337–4350: Lemma 1, pp. 4338–4339; Lemmas 2–5 and Theorem 1, pp. 4339–4343; Theorem 2, p. 4347; §5, pp. 4347–4349; §6, p. 4349"
     note: "Splitting for convex bodies, the common sphere dimension of lines (quoted in the paper as Theorem 2.4 and proved in this library), dimensions and face-preserving homeomorphisms in the real, complex and quaternionic plane cases, projective equivalence with the real model in dimension five, and the questions of §6. Proposition 9.1 adapts the ray argument of §5 to projective incidence."
