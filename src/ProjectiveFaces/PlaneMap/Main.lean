@@ -9,13 +9,14 @@ public import ProjectiveFaces.PlaneMap.Matrix
 # Theorem 4.5: the cone over a plane is a cone of Hermitian matrices of order three
 
 For a triangle `e` (the paper's `e₁, e₂, e₃` are `e 0, e 1, e 2`; `X, Y, Z` are
-`sideSpace K h e 1, 0, 2`) the gauges of Proposition 4.3 compose: `q_Z(μ(x, y)) = q_X(x) q_Y(y)`.
-Hurwitz's theorem (`compositionCoef`) gives `d ∈ {1, 2, 4, 8}` and an isometry `f : Z → coef d`
-with `f(μ(x, y)) = f(Sx) f(Ty)`, where `Sx = μ(x, y₀)` and `Ty = μ(x₀, y)`. In the coordinates of
-Lemma 4.1 the linear map
+`sideSpace K h e 1, 0, 2`) the quadratic forms of Proposition 4.3 satisfy
+`q_Z(μ(x, y)) = q_X(x) q_Y(y)`. Hurwitz's theorem (`compositionCoef`) gives `d ∈ {1, 2, 4, 8}` and
+an isometry `f : Z → coef d` with `f(μ(x, y)) = f(Sx) f(Ty)`, where `Sx = μ(x, y₀)` and
+`Ty = μ(x₀, y)`. In the coordinates of Lemma 4.1 the linear map
 `(a, x, y, z) ↦ [[a₁, f z, f(Sx)], [·, a₂, conj f(Ty)], [·, ·, a₃]]`
 sends the representatives of the extreme points to rank-one matrices `ξξ*` and is onto
-`Herm₃(D)`; it carries the cone over `K` onto the positive cone (`triangleConeEquiv`).
+`Herm₃(D)`; it carries the cone over `K` onto the positive cone (`triangleConeEquiv`,
+where `S` and `T` denote the composites with `f`).
 -/
 
 @[expose] public section
@@ -107,7 +108,7 @@ theorem triangleConeEquiv {e : Fin 3 → V} (hT : IsTriangle K e) :
     · exact Or.inr ⟨rfl, rfl⟩
   have pkg := allowedPackage hA
   have hcone : cone ∈ coef d := by simpa using smul_cone_mem_coef hd1 1
-  -- the slot maps
+  -- the maps `S` and `T`
   set S : sideSpace K h e 1 →ₗ[ℝ] Coef := F ∘ₗ μ.flip y₀ with hSdef
   set T : sideSpace K h e 0 →ₗ[ℝ] Coef := F ∘ₗ μ x₀ with hTdef
   have hSa : ∀ x, S x = F (μ x y₀) := fun x => rfl

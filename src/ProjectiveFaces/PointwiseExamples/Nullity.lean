@@ -5,10 +5,10 @@ public import ProjectiveFaces.PointwiseExamples.NullityChart
 /-!
 # Example 8.3: condition (i) fails
 
-`K = St₄(ℝ)`, the real symmetric positive semidefinite `4 × 4` matrices of trace one, in the
+`K = S₄(ℝ)`, the real symmetric positive semidefinite `4 × 4` matrices of trace one, in the
 affine coordinates `(X₀₁, X₀₂, X₀₃, X₁₁, X₁₂, X₁₃, X₂₂, X₂₃, X₃₃)` of the trace-one hyperplane
 (`X₀₀ = 1 − X₁₁ − X₂₂ − X₃₃` there), numbering from `0`, so `K ⊆ ℝ⁹`. Its extreme points are the
-`vvᵀ`, `|v| = 1`. At `p = e₀e₀ᵀ` the pencil of Hessians is all of `Sym₃`: conditions (ii) and
+`vvᵀ`, `|v| = 1`. At `p = e₀e₀ᵀ` the pencil `𝓛_p` of Hessians is all of `Sym₃`: conditions (ii) and
 (iii) hold, but kernels of dimensions one and two both occur, so (i) fails for every `k`.
 -/
 
@@ -31,7 +31,7 @@ theorem nullity_secondDeriv (u v : U 3) :
     ((IsGraphAt.contDiffAt nullity_isGraph (by simp [nullΩ, rsq])).of_le two_le_infty)
     nullityChart_zero nullityChart_hasFDerivAt.fderiv nullQ nullQ_symm nullity_littleO u v
 
-/-- The pencil at `p`: `e ↦ [[2e₀, e₁, e₂], [e₁, 2e₃, e₄], [e₂, e₄, 2e₅]]`, `eₖ = e(δₖ)`. -/
+/-- The pencil at `p`: `e ↦ [[2c₀, c₁, c₂], [c₁, 2c₃, c₄], [c₂, c₄, 2c₅]]`, `cₖ = e(δₖ)`. -/
 theorem nullity_pencil (e : Module.Dual ℝ (U 6)) :
     pencilMat nullityChart e =
       !![2 * e (Pi.single 0 1), e (Pi.single 1 1), e (Pi.single 2 1);
@@ -217,7 +217,7 @@ theorem nullity_affineSpan : affineSpan ℝ nullityBody = ⊤ := by
     convert this using 1; ext i; fin_cases i <;> simp [rankOneMap, Pi.single_apply] <;> norm_num
   · convert hd 3 (by decide) using 1; ext i; fin_cases i <;> simp [rankOneMap]
 
-/-- **Example 8.3** (condition (i) fails). In the coordinates above, `St₄(ℝ)` is compact and
+/-- **Example 8.3** (condition (i) fails). In the coordinates above, `S₄(ℝ)` is compact and
 convex, spans `ℝ⁹`, and its extreme points are the `vvᵀ`, `|v| = 1`. At `p = e₀e₀ᵀ` it is a smooth
 local graph whose pencil of Hessians is all of `Sym₃`, with nonzero singular positive
 semidefinite members of nullity one and of nullity two. For every `C²` local graph of the extreme

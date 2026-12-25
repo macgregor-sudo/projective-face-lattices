@@ -25,8 +25,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-- The projection from `p` onto the lifted span `E_B`, with kernel `W_p` on `E_K`
 (`(π_p|_{E_B})⁻¹ π_p` in the paper). It is defined on all of `ℝ × V` by first projecting onto
-`E_K` along a fixed complement; it is junk (zero) when `E_B` and `W_p` are not complementary in
-`E_K`. -/
+`E_K` along a fixed complement; it has the default value zero when `E_B` and `W_p` are not
+complementary in `E_K`. -/
 noncomputable def projection (K : Set V) (h : Set V → (ℝ × V →ₗ[ℝ] ℝ)) (p : V) (B : Set V) :
     ℝ × V →ₗ[ℝ] ℝ × V := by
   classical

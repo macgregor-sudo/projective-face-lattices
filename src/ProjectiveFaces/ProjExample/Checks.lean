@@ -5,9 +5,9 @@ public import ProjectiveFaces.ProjExample.Main
 /-!
 # Checks for the projection example
 
-* Non-vacuity: an exposing family of `St 3 1` exists, so `midpointDistortion` applies; and the
-  projection theorem (Proposition 3.2) applies to `St 3 1` at the explicit centre.
-* Junk values: `normalizedImage` divides by the height; at height zero it returns `0`. The example
+* Non-vacuity: an exposing family of `St 3 1` exists, so `midpointDistortion` applies; and
+  Proposition 3.2 applies to `St 3 1` at the explicit centre.
+* Default value: `normalizedImage` divides by the height; at height zero it returns `0`. The example
   only evaluates it at heights `1/2`, `1` and `3/4`, all stated or computed in the proof.
 -/
 
@@ -39,7 +39,7 @@ example : ∃ d : ℕ, 1 ≤ d ∧ Module.finrank ℝ (vectorSpan ℝ (St 3 1)) 
   obtain ⟨d, hd, hdim, -⟩ := (projectFromRegular hK hcv hP hh hreg).2.1
   exact ⟨d, hd, hdim⟩
 
-/-- Junk value: at height zero `normalizedImage` is `0`. -/
+/-- Default value: at height zero `normalizedImage` is `0`. -/
 example (x : Mat 3) : normalizedImage 0 x = 0 := by simp [normalizedImage]
 
 end ProjectiveFaces.ProjExample.Checks

@@ -5,11 +5,11 @@ public import ProjectiveFaces.PlaneTopology.Main
 /-!
 # Checks for the plane topology statements
 
-Junk-value and degenerate-case checks. The hypothesis `PlaneFaces K` fails for the empty set, for a
-point and for a triangle (whose edges have only two extreme points), so none of these degenerate
-sets reaches the theorems. Spheres of different dimensions are not homeomorphic, so the common
-dimension is meaningful; `d ≥ 1` excludes the zero-sphere, and no natural subtraction occurs in
-`dim K = 3d + 2` or `dim L = d + 1`.
+Checks of default values and degenerate cases. The hypothesis `PlaneFaces K` fails for the empty
+set, for a point and for a triangle (whose edges have only two extreme points), so none of these
+degenerate sets reaches the theorems. Spheres of different dimensions are not homeomorphic, so the
+common dimension is meaningful; `d ≥ 1` excludes the zero-sphere, and no subtraction of natural
+numbers occurs in `dim K = 3d + 2` or `dim L = d + 1`.
 -/
 
 @[expose] public section

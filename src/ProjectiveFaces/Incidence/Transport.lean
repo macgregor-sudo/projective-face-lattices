@@ -16,7 +16,8 @@ flats of a projective space) onto the faces of `K` (`Face K`, ordered by inclusi
   (`FaceModular K`).
 * For compact `K` and atomistic `L`: the faces `h a`, `a` an atom, are exactly the singletons of
   extreme points of `K` (`exists_extreme_of_isAtom`, `exists_isAtom_of_extreme`).
-* `planeRestriction`: for the flats of a projective space and a flat `Π` of rank three (a plane),
+* `planeRestriction` (proved in `ProjectiveFaces.Incidence.PlaneRestriction`): for the flats of a
+  projective space and a flat `Π` of rank three (a plane),
   the face `h Π` is a convex body whose faces form a projective plane (`PlaneFaces`); its line
   faces are the faces `h S` for the lines `S ⊆ Π`.
 

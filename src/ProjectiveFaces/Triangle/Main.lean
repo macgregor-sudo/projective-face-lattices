@@ -108,8 +108,8 @@ theorem triangleCoordinates :
   · refine Finset.sum_congr rfl fun k _ => ?_
     rw [sideCoord_decomp hK hcv hP hh hT c s hs k]
 
-/-- **Lemma 4.1, deletion maps.** The projection `P_k = deletion K h e k` from `e k` onto the
-lifted span of the opposite side along `W_{e k}` (Remark 3.3) keeps the two vertex coordinates
+/-- **Lemma 4.1, the projections `P_k`.** The projection `P_k = deletion K h e k` from `e k` onto
+the lifted span of the opposite side along `W_{e k}` (Remark 3.3) keeps the two vertex coordinates
 and the side coordinate of that side and sets the other three coordinates to zero. It maps
 `E_K` onto the lifted span of the side, fixes that span, kills `W_{e k}` and maps the cone `C`
 onto the cone over the side. -/
@@ -132,7 +132,7 @@ theorem deletionMaps (k : Fin 3) :
   rw [sideCoord_apply]
   abel
 
-/-- **The centre space at a vertex.** `W_{e k}` is spanned by `(1, e k)` and the side spaces of
+/-- **The space `W_p` at a vertex `p`.** `W_{e k}` is spanned by `(1, e k)` and the side spaces of
 the two sides through `e k`. -/
 theorem centreSpace_eq (k : Fin 3) :
     centreSpace K h (e k) =

@@ -14,7 +14,7 @@ Hausdorff metric (`TopologicalSpace.NonemptyCompacts.dist_eq`):
 * `compactLines`: the line faces form a closed, hence compact, set;
 * `compactExt`: the set of extreme points of `K` is closed, hence compact.
 
-The proof of `compactLines` follows the proof of the pyramid proposition. A limit `C` of line
+The proof of `compactLines` follows the proof of Proposition 2.3. A limit `C` of line
 faces is a nonempty compact convex subset of the relative boundary of `K`. A supporting
 hyperplane at a relative interior point of `C` puts `C` in some line face `L`. For each extreme
 point `q` of `K` in `L` take a second line face `H` through `q`. It meets every member of the
@@ -47,7 +47,7 @@ def lineSet (K : Set V) : Set (NonemptyCompacts V) := {C | IsLineFace K (C : Set
 
 open Classical in
 /-- The line face through `p` and `q`. On distinct extreme points of `K` it is the unique line
-face containing both (`join_spec`, `eq_join`); otherwise it is a junk value. -/
+face containing both (`join_spec`, `eq_join`); otherwise it is a default value. -/
 noncomputable def join (K : Set V) (p q : V) : NonemptyCompacts V :=
   if h : ∃ C : NonemptyCompacts V, IsLineFace K (C : Set V) ∧ p ∈ C ∧ q ∈ C then h.choose
   else {p}
@@ -55,13 +55,13 @@ noncomputable def join (K : Set V) (p q : V) : NonemptyCompacts V :=
 open Classical in
 /-- A line face containing `x`. On relative boundary points of `K` that are not extreme it is the
 unique line face containing `x` (`containingLine_spec`); on extreme points it is some line face
-through `x`; otherwise it is a junk value. -/
+through `x`; otherwise it is a default value. -/
 noncomputable def containingLine (K : Set V) (x : V) : NonemptyCompacts V :=
   if h : ∃ C : NonemptyCompacts V, IsLineFace K (C : Set V) ∧ x ∈ C then h.choose else {x}
 
 open Classical in
 /-- A common point of `L` and `L'`. For two distinct line faces it is their only common point
-(`meet_spec`); for disjoint sets it is the junk value `0`. -/
+(`meet_spec`); for disjoint sets it is the default value `0`. -/
 noncomputable def meet (L L' : Set V) : V :=
   if h : (L ∩ L').Nonempty then h.some else 0
 

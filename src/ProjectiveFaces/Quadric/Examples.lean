@@ -93,8 +93,8 @@ theorem model_hypotheses :
         module
       rw [hπ, betaB_apply, beta_self, det_J]
 
-/-- Non-vacuity of `finiteQuadric`, `liftedNull` and `firstShear`: their hypotheses hold for the
-exact model, so each conclusion is obtained. -/
+/-- Non-vacuity of `liftedNull`: its hypotheses hold for the exact model. The next example
+applies `finiteQuadric` and `firstShear` in the same way. -/
 example : ∃ τ : (ℝ × ℝ × ℝ) →L[ℝ] (ℝ × ℝ),
     ∀ v ∈ Set.range (fun s : ℝ × ℝ => ((1 : ℝ), s, fJ s)),
       det (C := ℝ) v.2.2 = 0 ∧ act (C := ℝ) (sharp v.2.2) (v.2.1 - τ v.2.2) = 0 := by
@@ -110,7 +110,7 @@ example : True := by
     isOpen_univ (Set.mem_univ 0) h1 h2 h3 h4 (P := Set.range (fun s : ℝ × ℝ => ((1 : ℝ), s, fJ s))) (fun s _ => ⟨s, rfl⟩) h5
   trivial
 
-/-- Non-vacuity of `shearGraph` (any linear `τ`, here the polarization model and `τ = 0`). -/
+/-- Non-vacuity of `shearGraph` (any linear `τ`, here the exact model and `τ = 0`). -/
 example : True := by
   obtain ⟨h1, h2, h3, -, -⟩ := model_hypotheses
   have := shearGraph isOpen_univ (Set.mem_univ 0) h1 h2 h3 (0 : (ℝ × ℝ × ℝ) →L[ℝ] (ℝ × ℝ))

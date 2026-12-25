@@ -124,7 +124,7 @@ theorem secant_point_unique {x : ℝ × V} (hx : x ∈ sideSpace K h e 1) {σ σ
   rw [vcoord_cvec hK hcv hP hh hT z0 hx z2, vcoord_cvec hK hcv hP hh hT z0 hx z2] at a0
   exact ⟨rfl, by simpa using a0⟩
 
-/-- **Proposition 4.2(i)**, for the side `L₁₃ = side K e 1` with pole `e 0`. -/
+/-- **Proposition 4.2(i)**, for `L₁₃ = side K e 1` and its extreme points other than `e 0`. -/
 theorem sideChartX :
     ∃ q : sideSpace K h e 1 → ℝ, q 0 = 0 ∧ (∀ x, x ≠ 0 → 0 < q x) ∧
       (∀ x, ∃! σ, σ ∈ side K e 1 ∩ K.extremePoints ℝ ∧ σ ≠ e 0 ∧

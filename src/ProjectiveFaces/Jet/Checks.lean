@@ -54,7 +54,8 @@ theorem secondDeriv_const {m b : ℕ} (c : U b) : secondDeriv (fun _ : U m => c)
 theorem firstNormal_const {m b : ℕ} (c : U b) : firstNormal (fun _ : U m => c) = ⊥ := by
   simp [firstNormal, secondDeriv_const]
 
-/-- Junk check: the zero graph satisfies (iii) exactly when there are no normal coordinates. -/
+/-- Degenerate case: a constant function satisfies (iii) exactly when there are no normal
+coordinates. -/
 theorem condIII_const_iff {m b : ℕ} (c : U b) : CondIII (fun _ : U m => c) ↔ b = 0 := by
   rw [condIII_iff, firstNormal_const]
   constructor
@@ -64,11 +65,11 @@ theorem condIII_const_iff {m b : ℕ} (c : U b) : CondIII (fun _ : U m => c) ↔
   · rintro rfl
     exact Subsingleton.elim _ _
 
-/-- Junk check: in tangent dimension zero condition (i) holds for every `k`. -/
+/-- Degenerate case: in tangent dimension zero condition (i) holds for every `k`. -/
 theorem condI_dim_zero {b : ℕ} (f : U 0 → U b) (k : ℕ) : CondI f k :=
   fun _ _ hQ => absurd (Matrix.ext fun i => i.elim0) hQ.1
 
-/-- Junk check: in tangent dimension zero condition (ii) fails. -/
+/-- Degenerate case: in tangent dimension zero condition (ii) fails. -/
 theorem not_condII_dim_zero {b : ℕ} (f : U 0 → U b) : ¬ CondII f := by
   intro h
   obtain ⟨Q, -, hQ, -⟩ := h 0

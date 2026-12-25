@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.Minors.Idem
 
 /-!
-# Rank-one elements, pivot dyads, exposure and closedness (Lemma 2.7(ii))
+# Rank-one elements, normalized outer products, exposure and closedness (Lemma 2.7(ii))
 
 For every allowed model `(n, d)` (`d = 1, 2, 4` with `n ≥ 1`, or `n = 3`, `d = 8`):
 
@@ -11,7 +11,7 @@ For every allowed model `(n, d)` (`d = 1, 2, 4` with `n ≥ 1`, or `n = 3`, `d =
   satisfies the minor identities `x_{ii} x_{jj} = |x_{ij}|²`, `x_{kk} x_{ij} = x_{ik} x_{kj}`
   (`minorIff_all` includes `x = 0`; `minorIff_cone` is the version inside the positive cone, where
   the multiple is nonnegative);
-* `pivotDyad`: the trace-one idempotents are exactly the normalized dyads `ξξ*/tr(ξξ*)` of
+* `pivotDyad`: the trace-one idempotents are exactly the normalized outer products `ξξ*/tr(ξξ*)` of
   columns with some entry `ξ_k = 1`;
 * `idempotentExtreme`: for a trace-one idempotent `P`, `⟨I - P, Q⟩ = ‖Q - P‖²/2` on trace-one
   idempotents, `⟨I - P, ·⟩ ≥ 0` on the cone with zeros exactly the ray `ℝ_{≥0} P`, and the extreme
@@ -82,8 +82,8 @@ theorem minorIff_cone (h : Allowed n d) {x : Mat n} (hx : x ∈ PosCone n d) :
   have := (tracePos h hx).1
   rwa [htr_smul, hP.2.2, mul_one] at this
 
-/-- **Pivot dyads** (Lemma 2.7(ii)): the trace-one idempotents are exactly the matrices
-`ξξ*/tr(ξξ*)` for columns `ξ` over `D` with some entry `ξ_k = 1`. -/
+/-- **Normalized outer products** (Lemma 2.7(ii)): the trace-one idempotents are exactly the
+matrices `ξξ*/tr(ξξ*)` for columns `ξ` over `D` with some entry `ξ_k = 1`. -/
 theorem pivotDyad (h : Allowed n d) (P : Mat n) :
     P ∈ Idem n d ↔ ∃ (ξ : Fin n → Coef) (k : Fin n), (∀ i, ξ i ∈ coef d) ∧ ξ k = cone ∧
       P = (htr (dyad ξ))⁻¹ • dyad ξ := by

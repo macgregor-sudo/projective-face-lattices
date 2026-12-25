@@ -3,15 +3,15 @@ module
 public import ProjectiveFaces.Variation.Bend
 
 /-!
-# The first nonnegative point of a segment, and contact with the family `E`
+# The first nonnegative point of a segment lies in the family `E`
 
 * `firstNonneg K β η`: the least `α ∈ [0, 1]` for which `(1 - α) β + α η` is nonnegative on `K`
   (when `η` is).
 * `segment_contact`: if `β` is critical at an extreme point `x₀`, equal to one at `c` and zero at a
-  second extreme point `q`, and `η` is a support whose only zero is `x₀`, then the first nonnegative
-  point of the segment from `β` to `η` lies in `E` and vanishes at `x₀`. This is the step "let `e_t`
-  be the first point of the segment from `b_t` to `h_t` that is nonnegative on `K`" of the proof of
-  Lemma 6.6.
+  second extreme point `q`, and `η` is a normalized supporting functional whose only zero is `x₀`,
+  then the first nonnegative point of the segment from `β` to `η` lies in `E` and vanishes at `x₀`.
+  This is the step "Take the first point `e_t = b_t + α_t(h_t − b_t)` of the segment from `b_t` to
+  `h_t` that is nonnegative on `K`" of the proof of Lemma 6.6.
 * `eval_littleO`: a continuous linear functional vanishing on the tangent space of a `C¹` chart of
   `E` at `g` changes by `o(‖y - g‖)` along `E`.
 -/
@@ -60,7 +60,7 @@ theorem firstNonneg_le {K : Set (U N)} {β η : ℝ × U N} {α : ℝ} (hα : α
     firstNonneg K β η ≤ α :=
   csInf_le (segSet_bdd K β η) hα
 
-/-- **Contact at the first nonnegative point.** -/
+/-- **The first nonnegative point lies in `E`** and vanishes at `x₀`. -/
 theorem segment_contact {m : ℕ} {K : Set (U N)} {c : U N} (hKc : IsCompact K) (hcv : Convex ℝ K)
     (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K) (hM1 : Embedded 1 (K.extremePoints ℝ) m)
     (hEcl : IsClosed (supportFamily K c)) {x₀ q : U N} (hx₀ : x₀ ∈ K.extremePoints ℝ)
@@ -100,7 +100,7 @@ theorem segment_contact {m : ℕ} {K : Set (U N)} {c : U N} (hKc : IsCompact K) 
     simp only [hS, affEval_seg, hβq, mul_zero, zero_add] at this
     nlinarith
 
-/-- **Tangent functionals change to second order along `E`.** -/
+/-- **A functional that vanishes on the tangent space at `g` changes by `o(‖y - g‖)` along `E`.** -/
 theorem eval_littleO {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {E : Set X} {g : X}
     {e b : ℕ} {AE : X ≃L[ℝ] U e × U b} {ΩE : Set (U e)} {γ : U e → U b} {WE : Set X}
     (hgE : IsGraphAt 1 E g AE ΩE γ WE) (L : X →L[ℝ] ℝ) (hL : ∀ u, L (AE.symm (u, 0)) = 0)

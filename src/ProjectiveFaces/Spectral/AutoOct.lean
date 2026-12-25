@@ -5,14 +5,14 @@ public import ProjectiveFaces.Spectral.Octonion
 public import AcceptedRootAtomAdapter
 
 /-!
-# Transitivity on frames in the octonionic model
+# Transitivity on Jordan frames in the octonionic model
 
-Any Jordan frame of `Herm 3 8` is carried to the diagonal frame by an automorphism of the Albert
-algebra. This is `AlbertSequential.native_frame_to_standardFrame` of the package
+Any Jordan frame of `Herm 3 8` is carried to the diagonal Jordan frame by an automorphism of the
+Albert algebra. This is `AlbertSequential.native_frame_to_standardFrame` of the package
 albert-sequential-measurements (the author's published package, version 3.0.1, commit `4bdf217`,
 file `src/AcceptedRootAtomAdapter.lean`), used here through the identification
 `ProjectiveFaces.Albert.toAlb`/`toMat` of `Herm 3 8` with `AlbertSequential.Albert`. Composing
-one such automorphism with the inverse of another relates any two frames.
+one such automorphism with the inverse of another relates any two Jordan frames.
 
 Reference: I. Yokota, *Exceptional Lie groups*, Proposition 2.8.2 (diagonalization in the
 Albert algebra by the compact group F₄); J. Faraut and A. Korányi, *Analysis on symmetric cones*,
@@ -33,7 +33,7 @@ set_option linter.unusedSectionVars false
 theorem toMat_injective' : Function.Injective toMat :=
   fun x y h => by rw [← toAlb_toMat x, h, toAlb_toMat]
 
-/-- A frame of `Herm 3 8`, read in `AlbertSequential.Albert`. -/
+/-- A Jordan frame of `Herm 3 8`, read in `AlbertSequential.Albert`. -/
 def albertFrameOf {P : Fin 3 → Mat 3} (hP : IsFrame 3 8 P) : NativeJordanFrame where
   atom i := toAlb (P i)
   atoms i := by
@@ -54,7 +54,7 @@ theorem albertAut_symm_mul (g : NativeAlbertAutomorphism) (x y : Alb) :
   apply g.linearEquiv.injective
   rw [g.preserves_product]; simp
 
-/-- **Transitivity on frames**, octonionic model: two Jordan frames of `Herm 3 8` are related
+/-- **Transitivity on Jordan frames**, octonionic model: two Jordan frames of `Herm 3 8` are related
 by a Jordan automorphism. -/
 theorem oct_frame_trans {P Q : Fin 3 → Mat 3} (hP : IsFrame 3 8 P) (hQ : IsFrame 3 8 Q) :
     ∃ g : hermSub 3 8 ≃ₗ[ℝ] hermSub 3 8, IsJordanAut g ∧

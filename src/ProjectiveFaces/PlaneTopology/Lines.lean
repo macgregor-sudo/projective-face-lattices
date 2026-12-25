@@ -108,8 +108,8 @@ theorem lineSphere {L : Set V} (hL : IsLineFace K L) :
   exact ⟨e⟩
 
 omit [FiniteDimensional ℝ V] hK hcv in
-/-- An extreme point of `K` on a line face `L` and a second line face `L'` through it differ
-from `L` exactly when `L ≠ L'`; two distinct line faces meet in one extreme point. -/
+/-- Two distinct line faces `L`, `L'` meet in one point, `meet L L'`, which is an extreme
+point of `K`. -/
 theorem lineFace_inter {L L' : Set V} (hL : IsLineFace K L) (hL' : IsLineFace K L')
     (hne : L ≠ L') : L ∩ L' = {meet L L'} ∧ meet L L' ∈ K.extremePoints ℝ :=
   meet_spec hP.lineAxioms hL hL' hne

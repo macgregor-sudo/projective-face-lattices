@@ -8,7 +8,8 @@ public import Mathlib.Data.Set.Card
 # Splitting an atomistic modular lattice into its atom classes
 
 Let `L` be a complete, modular, atomistic lattice with the ascending chain condition
-(`WellFoundedGT`; it holds whenever `L` has finite height). The collinearity relation on atoms is
+(`WellFoundedGT`; it holds whenever `L` has finite height, called length in the paper). The
+relation `atomRel` on atoms is
 an equivalence relation (`atomRel_equivalence`); its classes are `atomClasses L`. With
 `factorFlat i` the supremum of the atoms of class `i`:
 
@@ -36,11 +37,11 @@ section Setoid
 
 variable [Lattice L] [OrderBot L] [IsModularLattice L]
 
-/-- The collinearity relation on the atoms of a modular lattice, as a setoid. -/
+/-- The relation `atomRel` on the atoms of a modular lattice, as a setoid. -/
 def atomSetoid : Setoid {a : L // IsAtom a} :=
   ⟨fun a b => atomRel (a : L) (b : L), atomRel_equivalence⟩
 
-/-- The classes of atoms under the collinearity relation. -/
+/-- The classes of atoms under the relation `atomRel`. -/
 def atomClasses : Type _ := Quotient (atomSetoid L)
 
 variable {L}

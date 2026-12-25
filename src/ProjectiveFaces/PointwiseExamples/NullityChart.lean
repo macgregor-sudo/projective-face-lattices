@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.PointwiseExamples.Alpha
 
 /-!
-# Example 8.3: rank-one projections of `ℝ⁴` near `e₀e₀ᵀ` as a graph, and the pencil there
+# Example 8.3: rank-one projections of `ℝ⁴` near `e₀e₀ᵀ` as a graph and the pencil of Hessians there
 -/
 
 @[expose] public section
@@ -26,7 +26,7 @@ def symOfCoord (x : U 9) : Matrix (Fin 4) (Fin 4) ℝ :=
      x 1, x 4, x 6, x 7;
      x 2, x 5, x 7, x 8]
 
-/-- `St₄(ℝ)` in these coordinates: the convex hull of the `vvᵀ`, `|v| = 1`
+/-- `S₄(ℝ)` in these coordinates: the convex hull of the `vvᵀ`, `|v| = 1`
 (`nullityBody_eq_psd`: exactly the positive semidefinite matrices of trace one). -/
 def nullityBody : Set (U 9) := convexHull ℝ (rankOneMap '' unitSphere 4)
 
@@ -53,7 +53,7 @@ theorem nullA_symm_apply (z : U 3 × U 6) :
 /-- The parameter domain `|t|² < 1/4`. -/
 def nullΩ : Set (U 3) := {t | rsq t < 1 / 4}
 
-/-- The window: `X₀₁² + X₀₂² + X₀₃² < 1/4` and `X₀₀ > 1/2`. -/
+/-- The open set `W` about `p` of the local graph: `X₀₁² + X₀₂² + X₀₃² < 1/4` and `X₀₀ > 1/2`. -/
 def nullW : Set (U 9) := {x | x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 < 1 / 4 ∧ 1 / 2 < 1 - x 3 - x 6 - x 8}
 
 theorem rsq_three (t : U 3) : rsq t = t 0 ^ 2 + t 1 ^ 2 + t 2 ^ 2 := by

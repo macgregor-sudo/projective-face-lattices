@@ -18,7 +18,7 @@ This file proves the first consequences:
 * `definiteFromCover`: `L` contains a positive definite member (the sum of two singular
   positive semidefinite members with distinct kernels);
 * `proportional_of_common_kernel`: two such members whose kernels share a nonzero vector are
-  proportional (nonproportional boundary members have trivially intersecting kernels);
+  proportional (non-proportional ones have kernels meeting only in zero);
 * `kernelLine` (when the identity lies in `L`): the members of `L` killing a given nonzero
   vector `v` of the kernel of such a member `Q` are exactly the multiples of `Q`.
 -/
@@ -94,8 +94,8 @@ theorem exists_decomp (W : Submodule ℝ T) (x : T) : ∃ w ∈ W, ∃ y ∈ W�
     W.sub_starProjection_mem_orthogonal x, by abel⟩
 
 /-- **Distinct kernels.** Under (i), two positive semidefinite members of `L`, the first
-nonzero, whose kernels share a nonzero vector are proportional. Thus distinct
-members on the relative boundary of the trace-one section have kernels meeting only in zero. -/
+nonzero, whose kernels share a nonzero vector are proportional. Thus two non-proportional
+nonzero singular positive semidefinite members have kernels meeting only in zero. -/
 theorem proportional_of_common_kernel (hi : KernelDim L k) {Q1 Q2 : T →ₗ[ℝ] T}
     (h1L : Q1 ∈ L) (h2L : Q2 ∈ L) (p1 : IsPSD Q1) (p2 : IsPSD Q2) (h1 : Q1 ≠ 0) {v : T}
     (hv : v ≠ 0) (hv1 : Q1 v = 0) (hv2 : Q2 v = 0) : ∃ c : ℝ, Q2 = c • Q1 := by

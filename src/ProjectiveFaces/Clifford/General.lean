@@ -11,6 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 positive definite member `P` (`Kernels.definiteFromCover`); new coordinates `σ₀` in which `P`
 becomes the identity (`exists_normalizing`, from the spectral theorem) and the congruence
 `A ↦ σ₀⁻ᵀ A σ₀⁻¹` (`conjL`) reduce the general case to `pencilCore` (`pencilCoreGeneral`).
+In the paper the pencil is the space `𝓛_p` of Hessians at `p`.
 -/
 
 @[expose] public section
@@ -163,9 +164,9 @@ on a finite-dimensional real inner product space `T` (equivalently, of symmetric
 has a kernel of dimension `k`, and (ii) every vector of `T` lies in the kernel of such a member.
 Then `dim T = 2k`, `k ∈ {1, 2, 4, 8}`, `dim L = k + 2`, and for `D = ℝ, ℂ, ℍ, 𝕆` of real
 dimension `k` there are linear isomorphisms `σ : T ≃ D²` and `Λ : Herm₂(D) ≃ L` with
-`⟨Λ(h) t, t⟩ = tr(h J(σ t))` for all `h`, `t`. Here `J(x, y) = s s* = (|x|², |y|², y x̄)` and the
-trace pairing is `hpair`. In other words, the quadratic map `T → L*` dual to the pencil is `J`
-in suitable coordinates. -/
+`⟨Λ(h) t, t⟩ = tr(h J(σ t))` for all `h`, `t`. Here `J(s) = s s* = (|x|², |y|², y x̄)` for
+`s = (x, y)`, and the trace pairing is `hpair`. In other words, the quadratic map `T → L*` dual to
+the pencil is `J` in suitable coordinates. -/
 theorem pencilCoreGeneral {L : Submodule ℝ (T →ₗ[ℝ] T)} (hsym : ∀ A ∈ L, A.IsSymmetric)
     {k : ℕ} (hi : KernelDim L k) (hii : KernelCover L) :
     finrank ℝ T = 2 * k ∧ (k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 8) ∧ finrank ℝ L = k + 2 ∧

@@ -7,14 +7,15 @@ public import ProjectiveFaces.Hull
 /-!
 # From the glued block arrays to a cone equivalence and an affine isomorphism
 
-The last step of the proof of Theorem 5.2. Suppose that for the whole frame (`m = n`) the gauge `y`
-satisfies the induction statement `Glued`. Then `v ↦ bmat y (crd v)` is a linear equivalence of the
+The last step of the proof of Theorem 5.2. Suppose that for the whole frame (`m = n`, all `r + 1`
+projectively independent points) the coordinate maps `y_{st} : X_{st} → D` satisfy the induction
+statement `Glued`. Then `v ↦ bmat y (crd v)` is a linear equivalence of the
 lifted span `E_K` onto `Herm_n(D)` carrying the cone over `K` exactly onto the positive cone
 (`coneEquiv_of_glued`): extreme points go to nonnegative multiples of idempotents, and `K` is the
 convex hull of its extreme points (Krein–Milman in finite dimension); conversely the positive cone
 consists of the nonnegative combinations of trace-one idempotents (Lemma 2.7(i)). The trace
 adjustment of Proposition 4.8 (`ProjectiveFaces.Normalize.normalizeSection`) then gives the affine
-isomorphism of `K` with `St_n(D)` (`affIsoOn_of_glued`).
+isomorphism of `K` with `S_n(D)` (`affIsoOn_of_glued`).
 
 `affIsoOn_of_coneN` extends `ProjectiveFaces.Plane.affIsoOn_of_cone` from order three to
 arbitrary allowed orders by the same proof.
@@ -42,7 +43,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {K : Set V}
 /-- **From a cone equivalence to an affine isomorphism**, in every order `n` (the proof of
 `ProjectiveFaces.Plane.affIsoOn_of_cone` with `3` replaced by `n`). If a linear equivalence `Φ` of
 the lifted span `E_K` onto `Herm_n(D)` maps the cone over a convex `K` exactly onto the positive
-cone and the height to the trace, then `K` is affinely isomorphic to `St_n(D)`. -/
+cone and the height (the first coordinate) to the trace, then `K` is affinely isomorphic to
+`S_n(D)`. -/
 theorem affIsoOn_of_coneN {n d : ℕ} (hcv : Convex ℝ K) (Φ : spanLift K ≃ₗ[ℝ] hermSub n d)
     (hC : ∀ v : spanLift K, (v : ℝ × V) ∈ liftCone K ↔ (Φ v : Mat n) ∈ PosCone n d)
     (htrΦ : ∀ v : spanLift K, htr (Φ v : Mat n) = (v : ℝ × V).1) : AffIsoOn K (St n d) := by
@@ -116,7 +118,8 @@ theorem cone_smul_mem {S : Set (U N)} {z : ℝ × U N} (hz : z ∈ liftCone S) {
     c • z ∈ liftCone S :=
   (liftCone S).smul_mem hc hz
 
-/-- An extreme point of `K` is the extreme point of a point flat. -/
+/-- An extreme point of `K` is the extreme point of a point flat, that is, of a flat with
+one point. -/
 theorem exists_pt_of_extreme (hKc : IsCompact K) (hP : ProjectiveFacesTargets.IsProjectiveSpace ℒ) {x : U N}
     (hx : x ∈ K.extremePoints ℝ) : ∃ b : P, (hf (pt ℒ b)).1 = {x} := by
   have := isModularLattice hP
@@ -124,9 +127,9 @@ theorem exists_pt_of_extreme (hKc : IsCompact K) (hP : ProjectiveFacesTargets.Is
   obtain ⟨b, rfl⟩ := isAtom_iff.1 hA
   exact ⟨b, hAx⟩
 
-/-- **The cone equivalence** at the end of the proof of Theorem 5.2: if the gauge `y` glues the
-whole frame, `v ↦ bmat y (crd v)` is a linear equivalence of `E_K` onto `Herm_n(D)` carrying the
-cone over `K` exactly onto the positive cone. -/
+/-- **The cone equivalence** at the end of the proof of Theorem 5.2: if the coordinate maps
+`y_{st}` glue the whole frame, `v ↦ bmat y (crd v)` is a linear equivalence of `E_K` onto
+`Herm_n(D)` carrying the cone over `K` exactly onto the positive cone. -/
 theorem coneEquiv_of_glued (C : Ctx hf r p e a) {d : ℕ} (h : Allowed n d)
     {y : Gauge hf p a (le_refl n)} (hG : Glued C (le_refl n) d y) :
     ∃ Φ : spanLift K ≃ₗ[ℝ] hermSub n d,

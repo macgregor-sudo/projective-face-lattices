@@ -7,7 +7,8 @@ public import ProjectiveFaces.Pencil.Bridge
 
 Let `K ⊆ ℝ^N` be a compact convex body with affine hull `ℝ^N`, let `p` be an extreme point, and
 let `f : ℝ^m → ℝ^b` be the function of a `C²` local graph of the extreme points at `p`, with
-`m ≥ 1`. Suppose the pencil of Hessians `e ∘ D²f(0)`, `e` in the dual of `ℝ^b`, satisfies
+`m ≥ 1`. Suppose the pencil of Hessians `e ∘ D²f(0)`, `e` in the dual of `ℝ^b`
+(the space `𝓛_p` of Hessians at `p` in the paper), satisfies
 
 * (i) every nonzero singular positive semidefinite member has kernel of dimension `k`, and
 * (ii) these kernels cover `ℝ^m`.
@@ -21,8 +22,8 @@ coordinates `σ : ℝ^m ≅ D²` and `χ : Herm₂(D) ≅ first normal space` in
 Only the local graph is used; the convexity hypotheses are those of the setting.
 
 References: N. H. Kuiper, *Minimal total absolute curvature for immersions*, Invent. Math. 10
-(1970), Lemma 5B; A. Hurwitz, *Über die Composition der quadratischen Formen von beliebig vielen
-Variablen*, Nachr. Ges. Wiss. Göttingen (1898).
+(1970), Lemma 5B; A. Hurwitz, *Ueber die Composition der quadratischen Formen von beliebig vielen
+Variabeln*, Nachr. Ges. Wiss. Göttingen (1898).
 -/
 
 @[expose] public section

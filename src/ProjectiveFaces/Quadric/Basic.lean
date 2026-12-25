@@ -10,8 +10,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 # Projection along a tangent space and the shear
 
 Setting of the proof of the paper's Lemma 6.5 (two centres of projection). A real vector space
-`V = ℝ × S × N` carries linear coordinates `(w, s, H)`, where `S` is identified with `D²` by a
-linear isomorphism `γ` and `N` with `Herm₂(D)` by `h`, for a real composition algebra `D`.
+`V = ℝ × S × N` carries linear coordinates `(w, s, H)`, where `S` is identified with `D² = D × D` by
+a linear isomorphism `γ` and `N` with `Herm₂(D)` by `h`, for a real composition algebra `D`.
 Near the centre `p = (1, 0, 0)` a set is the graph of `s ↦ (1, s, f s)` with `f` of class `C²`,
 `f 0 = 0`, `Df(0) = 0` and `D²f(0)(s, t) = 2 J(s, t)` (transported by `γ` and `h`).
 
@@ -43,7 +43,7 @@ def piQ (f : S → N) (a : S) (v : ℝ × S × N) : N :=
 theorem piQ_apply (f : S → N) (a : S) (w : ℝ) (s : S) (H : N) :
     piQ f a (w, s, H) = H - w • f a - fderiv ℝ f a (s - w • a) := rfl
 
-/-- At a critical zero the projection at the centre is the last coordinate. -/
+/-- If `f 0 = 0` and `Df(0) = 0`, the projection at the centre is the last coordinate. -/
 theorem piQ_zero {f : S → N} (hf0 : f 0 = 0) (hDf : fderiv ℝ f 0 = 0) (v : ℝ × S × N) :
     piQ f 0 v = v.2.2 := by
   simp [piQ, hf0, hDf]

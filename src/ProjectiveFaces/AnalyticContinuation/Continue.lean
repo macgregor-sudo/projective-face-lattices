@@ -6,15 +6,16 @@ public import Mathlib.Analysis.Analytic.Polynomial
 public import Mathlib.Algebra.MvPolynomial.Funext
 
 /-!
-# Identities on a nonempty open set and their propagation across pivots
+# Identities on a nonempty open set and their propagation across the charts `P_kk > 0`
 
 * `localAnalytic`: a real analytic map on a real normed space vanishing on a nonempty open set
   vanishes everywhere (identity theorem).
 * `localPolynomial`: a real polynomial in finitely many variables vanishing on a nonempty open set
   is the zero polynomial.
 * `pivotContinue`: an analytic map on the matrices vanishing on a nonempty relatively open subset
-  of the trace-one idempotents vanishes on all of them. The proof passes from one pivot chart to
-  every other through their common point `ξξ*/n` with all `ξ_j = 1`.
+  of the trace-one idempotents vanishes on all of them. The proof passes from one of the
+  charts `P_kk > 0` of Lemma 2.7(iii) to every other through their common point `ξξ*/n` with all
+  `ξ_j = 1`.
 
 Reference: the paper's Lemma 2.7(iii), proof; for the identity theorem, e.g. S. G. Krantz and
 H. R. Parks, *A primer of real analytic functions*, 2nd ed., Corollary 1.2.7.
@@ -53,7 +54,7 @@ theorem localPolynomial {σ : Type*} [Fintype σ] (p : MvPolynomial σ ℝ) {O :
 
 variable {n d : ℕ}
 
-/-- An analytic map vanishing near one parameter of a pivot chart vanishes on the whole chart. -/
+/-- An analytic map vanishing near one parameter of a chart `P_kk > 0` vanishes on all of it. -/
 theorem chart_zero_of_open {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {F : Mat n → G} (hF : AnalyticOnNhd ℝ F Set.univ) (k : Fin n) {O : Set (Param n d k)}
     (hO : IsOpen O) (hne : O.Nonempty) (h0 : ∀ s ∈ O, F (pivotParam k s) = 0) :
@@ -61,7 +62,8 @@ theorem chart_zero_of_open {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G
   localAnalytic (F := F ∘ pivotParam k)
     (fun s _ => (hF _ (Set.mem_univ _)).comp (analyticAt_pivotParam k s)) hO hne h0
 
-/-- **Propagation across pivots** (Lemma 2.7(iii), proof). Let `F` be real analytic on the
+/-- **Propagation across the charts `P_kk > 0`** (Lemma 2.7(iii), proof). Let `F` be real analytic
+on the
 matrices. If `F` vanishes on the trace-one idempotents lying in an open set `W` that meets them,
 then `F` vanishes on all trace-one idempotents. -/
 theorem pivotContinue (h : Allowed n d) {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]

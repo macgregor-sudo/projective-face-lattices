@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.Regularity.Main
 
 /-!
-# Non-vacuity of the regularity lemma
+# Non-vacuity of Lemma 7.3 (regularity)
 
 For all finite-dimensional real inner product spaces `V` and `W`, the hypotheses of
 `injectiveEllipticSmooth` hold for the Laplace system `F (s, X) = ∑ₐ X eₐ eₐ` (with values in `W`,

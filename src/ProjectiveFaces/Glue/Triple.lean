@@ -5,8 +5,9 @@ public import ProjectiveFaces.Glue.Bridge
 /-!
 # Theorem 4.5 on the plane face of three frame points, in frame coordinates
 
-For frame indices `i < j < k`, Theorem 4.5 (`ProjectiveFaces.PlaneMap.triangleConeEquiv`) on the
-plane face `F_{ijk}`, with the triangle and exposing family of `planeBridge`, gives linear maps
+For indices `i < j < k` of a frame (`r + 1` projectively independent points), the cone equivalence
+of Theorem 4.5 (`ProjectiveFaces.PlaneMap.triangleConeEquiv`) on the plane face `F_{ijk}`, with the
+triangle and exposing family of `planeBridge`, gives linear maps
 `F, S, T` of the side spaces `X_{ij}, X_{ik}, X_{jk}` onto `D = coef d` such that the array
 `tmat F S T v` with diagonal `(v_i, v_j, v_k)` and upper entries `F(v_{ij}), S(v_{ik}),
 conj T(v_{jk})` carries the cone over `F_{ijk}` onto the positive cone of order three

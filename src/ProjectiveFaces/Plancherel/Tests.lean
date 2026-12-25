@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.Plancherel.Frozen
 
 /-!
-# Two-variable test and non-vacuity checks
+# The two-variable bound and non-vacuity checks
 
 * `sum_integral_hessian_sq_le_two_pure`: in two variables the whole Hessian is bounded in `L²`
   by the two pure second derivatives, `∑ₐ,ᵦ ∫ (∂ₐ∂ᵦψ)² ≤ 2 (∫ (∂₁²ψ)² + ∫ (∂₂²ψ)²)`. The mixed
@@ -22,8 +22,8 @@ noncomputable section
 
 namespace ProjectiveFaces.Plancherel
 
-/-- **Test (b).** In two variables the square integrals of all four second derivatives are
-bounded by twice the sum of those of the two pure second derivatives. -/
+/-- **The two-variable bound.** In two variables the square integrals of all four second derivatives
+are bounded by twice the sum of those of the two pure second derivatives. -/
 theorem sum_integral_hessian_sq_le_two_pure {ψ : EuclideanSpace ℝ (Fin 2) → ℝ}
     (hψ : ContDiff ℝ 2 ψ) (hψc : HasCompactSupport ψ) :
     ∑ a, ∑ b, ∫ x, (fderiv ℝ (fderiv ℝ ψ) x (EuclideanSpace.basisFun (Fin 2) ℝ a)

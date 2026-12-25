@@ -56,7 +56,7 @@ private theorem injective_radialUnit : Function.Injective (radialUnit : E → E)
   simpa only [radialUnit, hn, smul_smul,
     mul_inv_cancel₀ (radialDenomPos y).ne', one_smul] using hs
 
-/-- A nonempty open set contains a continuous injective image of its model space. -/
+/-- A nonempty open set contains a continuous injective image of its ambient vector space. -/
 theorem exists_continuous_injective_into_open {U : Set E}
     (hU : IsOpen U) (hne : U.Nonempty) :
     ∃ f : E → U, Continuous f ∧ Function.Injective f := by
@@ -85,7 +85,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- Homeomorphic nonempty open subsets have model spaces of the same dimension. -/
+/-- Homeomorphic nonempty open subsets have ambient vector spaces of the same dimension. -/
 theorem finrank_eq_of_homeomorph_nonempty_open {U : Set E} {V : Set F}
     (hU : IsOpen U) (hV : IsOpen V) (hneU : U.Nonempty) (hneV : V.Nonempty)
     (e : U ≃ₜ V) : Module.finrank ℝ E = Module.finrank ℝ F := by

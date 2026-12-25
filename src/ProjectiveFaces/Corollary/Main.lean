@@ -11,8 +11,9 @@ Let the extreme points `M` of a compact convex body form a compact connected emb
 manifold of dimension `m > 2`, and suppose conditions (i) and (ii) of Proposition 6.3 hold at each
 point in some local graph, with the kernel dimension `k` allowed to vary. Proposition 6.3
 (`Pencil.pencilAtPoint`) gives `m = 2k` at each point, so `k = m/2` is constant and lies in
-`{2, 4, 8}`, together with coordinates in which `½ D²f(0)(s, s) = J(s)`. Doubling the normal
-coordinate map gives the type hypothesis of Theorem 7.1 (`Rigidity.secondForm`), which yields
+`{2, 4, 8}`, together with coordinates in which `½ D²f(0)(s, s) = J(s)`. Doubling the map
+`χ` from Hermitian matrices to the normal space gives the type hypothesis of Theorem 7.1
+(`Rigidity.secondForm`), which yields
 `N = 3d + 2`; by Proposition 6.3 again this is condition (iii) in the given graph, and condition
 (iii) does not depend on the graph (`Jet.chartIndependent`).
 
@@ -28,7 +29,8 @@ namespace ProjectiveFaces.Corollary
 
 open ProjectiveFacesTargets
 
-/-- Proposition 6.3 with normal coordinates doubled: under (i) and (ii) in a `C²` local graph at
+/-- Proposition 6.3 with the normal coordinates divided by two (the map `χ` doubled): under (i) and
+(ii) in a `C²` local graph at
 `p`, the tangent dimension is `2k`, `k ∈ {1, 2, 4, 8}`, the second fundamental form at `p` has
 type `D` with `d = k`, and `N = 3k + 2` exactly when (iii) holds in that graph. -/
 theorem typeOfPencil {N m b : ℕ} (K : Set (U N)) (hne : K.Nonempty) (hK : IsCompact K)
@@ -64,8 +66,9 @@ theorem typeOfPencil {N m b : ℕ} (K : Set (U N)) (hne : K.Nonempty) (hK : IsCo
 
 /-- **Corollary 7.2.** Let `M` be compact, connected and `C²` of dimension `m` greater than two.
 Suppose the two kernel conditions (i) and (ii) of Proposition 6.3 hold at each point, in some
-local graph and with `k` allowed to vary. Then the map `e ↦ e ∘ B` from the full dual of `H` to
-`L` is injective at each point, in every local graph, and there is a single `D` as in Theorem 7.1
+local graph and with `k` allowed to vary. Then the map `e ↦ e ∘ B` from the full dual of the
+normal space `ℝ^b` to the pencil `L` of Hessians `e ∘ B`, `B = D²f(0)`, is injective at each point,
+in every local graph, and there is a single `D` as in Theorem 7.1
 with `d = m/2` for which all three conclusions of that theorem hold. -/
 theorem pencilEverywhere {N : ℕ} (K : Set (U N)) (hne : K.Nonempty) (hK : IsCompact K)
     (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (m : ℕ) (hm : 2 < m)

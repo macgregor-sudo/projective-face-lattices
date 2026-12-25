@@ -9,13 +9,17 @@ public import ProjectiveFaces.Incidence
 
 Setting of Section 5 of the paper. `K ⊆ ℝ^N` is a compact convex set and `hf` an order
 isomorphism from the flats of a projective space `ℒ` of dimension `r` onto the faces of `K`.
+A frame is a family of `r + 1` projectively independent points. The face of a line or a plane of the
+projective space is called a line face or a plane face; for `r ≥ 3` a line face is not a maximal
+proper face of `K`.
 
-* Lattice facts about flats: rank of the whole space, planes above a line, and the coordinate flats
+* Lattice facts about flats: rank of the whole space (the rank of a flat is one more
+  than its projective dimension), planes above a line, and the coordinate flats
   `cflat f I = ⨆ i ∈ I, f i` of an independent family of points (`rank_cflat`, `cflat_le_iff`,
   `cflat_inf`, `cflat_univ`).
-* Faces: the extreme point of a point flat (`mem_face_iff`), line faces inside a plane face
-  (`isLineFace_of_le`), and smoothness of every line face at each of its extreme points
-  (`smoothAt_vertex`, from Proposition 3.5 applied in a plane face).
+* Faces: the extreme point of a point flat, that is, of a flat with one point (`mem_face_iff`),
+  line faces inside a plane face (`isLineFace_of_le`), and smoothness of every line face at each of
+  its extreme points (`smoothAt_vertex`, from Proposition 3.5 applied in a plane face).
 * `IsExposing K F g`: `g` is an exposing functional of the face `F` (Lemma 2.1).
 * `cross_of_smooth`: two linear functionals that are nonnegative on a convex set `L` and vanish at
   a smooth point of `L` are proportional on the lifted span of `L`.

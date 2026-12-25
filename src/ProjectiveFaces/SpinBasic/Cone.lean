@@ -6,8 +6,9 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 /-!
 # The null cone and the future cone of `Herm₂(C)`
 
-In the Lorentz coordinates `u = (a + b)/2`, `v = ((a - b)/2, z)` the determinant is
-`u² - |v|²`. This file proves that the null cone `{det = 0}` consists exactly of the matrices
+Here `C` is any real composition algebra (the paper's `𝔻`).
+In the Lorentz coordinates `u = (a + b)/2`, `r = ((a - b)/2, z)` the determinant is
+`u² - |r|²`. This file proves that the null cone `{det = 0}` consists exactly of the matrices
 `± J(s)`, that the `J(s)` span `Herm₂(C)`, and that the cone they generate is the closed future
 cone `{tr ≥ 0, det ≥ 0}`; every element of that cone is `J(s) + J(t)`.
 -/

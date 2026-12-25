@@ -12,10 +12,10 @@ quaternions with the Cayley–Dickson product `cmul`) form the exceptional Jorda
 dependency `albert-sequential-measurements` (v3.0.1, commit `4bdf217`, module `Defs`) defines the
 same algebra in coordinates: `AlbertSequential.Albert` is three real diagonal entries and the
 upper entries in positions `(0,1)`, `(0,2)`, `(1,2)`, with Jordan product `jordanMul`, trace
-`albertTrace` and trace form `tracePairing`. Its octonions are literally pairs of real quaternions
-with the same product formula as `cmul` and the same conjugation as `cconj`.
+`albertTrace` and trace pairing `tracePairing`. Its octonions are literally pairs of real
+quaternions with the same product formula as `cmul` and the same conjugation as `cconj`.
 
-* `toMat` and `toAlb`: the real-linear maps between the two carriers;
+* `toMat` and `toAlb`: the real-linear maps between the two underlying spaces;
 * `hermAlbertEquiv : hermSub 3 8 ≃ₗ[ℝ] AlbertSequential.Albert`, carrying `jprod` to `jordanMul`
   (`hermAlbertEquiv_jprod`), `htr` to `albertTrace` (`htr_eq_albertTrace`) and `hinner` to
   `tracePairing` (`hinner_eq_tracePairing`);
@@ -45,7 +45,8 @@ namespace ProjectiveFaces.Albert
 open ProjectiveFacesTargets ProjectiveFaces.Scalar ProjectiveFaces.Herm
 open AlbertSequential AlbertSequential.NativeAnalysis
 
-/-- The carrier `AlbertSequential.Albert`, written out to avoid a clash with this namespace. -/
+/-- The underlying space `AlbertSequential.Albert`, written out to avoid a clash with this
+namespace. -/
 abbrev Alb := AlbertSequential.Albert
 
 /-! ### The two maps -/
@@ -129,7 +130,7 @@ theorem toMat_jordanMul (x y : Alb) : toMat (jordanMul x y) = jprod (toMat x) (t
 theorem htr_toMat (x : Alb) : htr (toMat x) = albertTrace x :=
   matrixRealTrace_albertMatrix x
 
-/-- `toMat` carries the trace form `tracePairing` to `hinner`. -/
+/-- `toMat` carries the trace pairing `tracePairing` to `hinner`. -/
 theorem hinner_toMat (x y : Alb) : hinner (toMat x) (toMat y) = tracePairing x y := by
   rw [tracePair (toMat_mem x) (toMat_mem y), ← toMat_jordanMul, htr_toMat]
   rfl

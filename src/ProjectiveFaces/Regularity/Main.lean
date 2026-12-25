@@ -15,8 +15,9 @@ covector `ξ` the map `c ↦ ∂₂F (s, D²v s) [ξ ⊗ ξ ⊗ c]` is injective
 The proof has two parts. By induction on the order (`Nested.diffBoundAt_one`, `Nested.nestedStep`), the
 Hessian satisfies local `L²` bounds `∫_{B(x,r)} ‖δ_h^j D²v‖² ≤ C ‖h‖^(2j)` for every `j ≥ 1`; then
 `LocalSmooth.smoothOfLocalDifferences` (Plancherel and Fourier inversion) gives smoothness.
-For the injectively elliptic estimate behind the first part see J. Van Schaftingen, *Injective
-ellipticity, cancelling operators, and endpoint Gagliardo–Nirenberg–Sobolev inequalities for vector
+In place of the first part the paper uses the `L^p` estimate for injectively elliptic operators of
+J. Van Schaftingen, *Injective ellipticity, cancelling operators, and endpoint
+Gagliardo–Nirenberg–Sobolev inequalities for vector
 fields*, Theorem 5.3; the difference-quotient method is L. Nirenberg's (*Remarks on strongly elliptic
 partial differential equations*, Comm. Pure Appl. Math. 8 (1955)).
 -/
@@ -35,7 +36,7 @@ variable {V W G : Type*}
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
 
-/-- Under the hypotheses of the regularity lemma the Hessian satisfies local `L²` bounds on forward
+/-- Under the hypotheses of Lemma 7.3 the Hessian satisfies local `L²` bounds on forward
 differences of every order. -/
 theorem hessian_localDiffBound [MeasurableSpace V] [BorelSpace V]
     {F : V × (V →L[ℝ] V →L[ℝ] W) → G} {v : V → W} {Ω : Set V}

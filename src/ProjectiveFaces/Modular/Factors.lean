@@ -15,9 +15,9 @@ public import ProjectiveFaces.FreeJoin
 * The face lattice of a point (`modular_singleton`), of a convex body whose relative boundary
   consists of extreme points (`modular_strict`) and of a set affinely isomorphic to a set whose
   faces form the flats of a projective space (`modular_of_projective`) is modular.
-* Conversely, for a compact convex set whose face lattice has height at most two, the relative
-  boundary consists of extreme points (`frontier_subset_extremePoints`), and a convex set with
-  three distinct extreme points has affine dimension at least two (`two_le_finrank`).
+* Conversely, for a compact convex set whose face lattice has height at most two (the paper says
+  length), the relative boundary consists of extreme points (`frontier_subset_extremePoints`), and a
+  set with three distinct extreme points has affine dimension at least two (`two_le_finrank`).
 
 Faces and affine maps: R. T. Rockafellar, *Convex Analysis* (1970), Section 18.
 -/

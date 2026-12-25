@@ -20,8 +20,9 @@ as explicit hypotheses:
   modularity, for the converse. For `n = 3` it is `ModelFaces.modelFlats`, so
   `modularIffFreeJoin_of'` needs it only for `n ≥ 4`.
 
-Proof (the paper's proof of Corollary 5.4). If the face lattice is modular, it splits into
-irreducible factors along the classes of collinear extreme points, and `K` is the free join of
+Proof. If the face lattice is modular, it splits into
+irreducible factors along the classes of extreme points, two being equivalent when the least face
+containing them contains a third, and `K` is the free join of
 the corresponding faces (`FreeJoin.modular_freeJoin`; Barker, Labardini-Fragoso–Neumann-Coto–
 Takane, Birkhoff). Each factor has an irreducible modular atomistic face lattice with at least
 three points on each line. Its length is one (a point), two (all proper nonempty faces are
@@ -62,9 +63,10 @@ theorem AffIsoOn.trans' {E F G : Type*} [AddCommGroup E] [Module ℝ E] [AddComm
   · simp [hfg₁ _ (hg₂ hy), hfg₂ y hy]
 
 /-- **Classification of an irreducible factor.** Let `S ⊆ ℝ^N` be nonempty, compact and convex,
-with modular atomistic face lattice in which any two extreme points are related. Suppose that `S`
-is a point when all its extreme points coincide, and that two distinct extreme points always
-have a third extreme point. Assuming Theorem A (`hA`), `S` is a point, a compact convex body of
+with modular atomistic face lattice, such that any two extreme points are equal or have a third in
+the least face containing them. Suppose that `S`
+is a point when all its extreme points coincide, and that `S` has a third extreme point
+as soon as it has two. Assuming Theorem A (`hA`), `S` is a point, a compact convex body of
 dimension at least two whose relative boundary consists of extreme points, or affinely
 isomorphic to `Sₙ(D)` with `n ≥ 3` and `D` allowed. -/
 theorem factorKind_of_irreducible

@@ -5,13 +5,13 @@ public import ProjectiveFaces.PointwiseExamples.QuarticMove
 /-!
 # Example 8.1: condition (iii) fails
 
-`K` is the convex hull of the surface `M` of points `(uuᵀ, u₁⁴) ∈ Sym₃ × ℝ`, `u ∈ S²`. The
+`K` is the convex hull of the surface `M` of points `(uuᵀ, u₀⁴) ∈ Sym₃ × ℝ`, `u ∈ S²`. The
 matrices `uuᵀ` lie in the trace-one hyperplane; we use the affine coordinates
-`(X₁₁, X₂₂, X₁₂, X₁₃, X₂₃, y)` of the trace-one hyperplane times `ℝ` (the entry `X₃₃` is
-`1 − X₁₁ − X₂₂` there), so `K ⊆ ℝ⁶`, numbering coordinates of `u` from `0`. Then `K` spans
+`(X₀₀, X₁₁, X₀₁, X₀₂, X₁₂, y)` of the trace-one hyperplane times `ℝ` (the entry `X₂₂` is
+`1 − X₀₀ − X₁₁` there), so `K ⊆ ℝ⁶`, numbering from `0` (the paper numbers from `1`). Then `K` spans
 `ℝ⁶` (`N = 6`), every point `[w]` of `M` is exposed by `1 − (u · w)²`, `M` is a smooth surface,
-and at every point the pencil of Hessians is all binary quadratic forms: (i) holds with `k = 1`
-and (ii) holds, while (iii) fails since the normal space has dimension `4 > 3`.
+and at every point the pencil `𝓛_p` of Hessians is all binary quadratic forms: (i) holds with
+`k = 1` and (ii) holds, while (iii) fails since the normal space has dimension `4 > 3`.
 -/
 
 @[expose] public section
@@ -33,7 +33,7 @@ def quarticSurface : Set (U 6) := quarticMap '' unitSphere 3
 /-- The body `K`: the convex hull of `M`. -/
 def quarticBody : Set (U 6) := convexHull ℝ quarticSurface
 
-/-- The affine function `x ↦ wᵀ X w` of the matrix part `X` of `x` (with `X₃₃ = 1 − X₁₁ − X₂₂`);
+/-- The affine function `x ↦ wᵀ X w` of the matrix part `X` of `x` (with `X₂₂ = 1 − X₀₀ − X₁₁`);
 on `M` it is `(u · w)²` (`quarticPair_map`). -/
 def quarticPair (w : U 3) (x : U 6) : ℝ :=
   w 0 ^ 2 * x 0 + w 1 ^ 2 * x 1 + w 2 ^ 2 * (1 - x 0 - x 1) + 2 * w 0 * w 1 * x 2 +
@@ -156,7 +156,7 @@ theorem quartic_graph {p : U 6} (hp : p ∈ quarticSurface) :
       rw [show -w = (-1 : ℝ) • w by simp]; exact quarticMap_smul (by norm_num) w
     rwa [e] at this
 
-/-- **Example 8.1** (condition (iii) fails). The hull `K` of `M = {(uuᵀ, u₁⁴) : u ∈ S²}`, in the
+/-- **Example 8.1** (condition (iii) fails). The hull `K` of `M = {(uuᵀ, u₀⁴) : u ∈ S²}`, in the
 affine coordinates of the trace-one hyperplane times `ℝ`, is compact and convex and spans `ℝ⁶`
 (`N = 6`). On `M` the affine function `quarticPair w` is `(u · w)²`, and `1 − (u · w)²` exposes
 `[w]`, so `M` is the set of extreme points. `M` is a smooth surface, and at each of its points, for

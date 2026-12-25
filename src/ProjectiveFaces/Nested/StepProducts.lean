@@ -12,8 +12,10 @@ with compact support. Hölder's inequality (`eLpNorm_tupleWeight_le`), translati
 discrete interpolation inequality (`Interpolation.stepNorm_le_interpolate`) bound the `L²(K)` norm of
 `prodWeight U h · j` by a constant times `Λ · c ‖δ_h^j g‖₂`, where `Λ = β + c ‖g‖_∞` and
 `c = λ (j + 1) (4j)^(j²)`, provided `Λ ≤ 1` (`eLpNorm_prodWeight_le`). This is the
-Gagliardo–Nirenberg step of L. Nirenberg's difference-quotient method (*On elliptic partial
-differential equations*, Ann. Sc. Norm. Pisa 13 (1959), Lecture II).
+Gagliardo–Nirenberg step (L. Nirenberg, *On elliptic partial differential equations*, Ann. Sc.
+Norm. Pisa 13 (1959), Lecture II, for the interpolation inequalities) in the difference-quotient
+method of L. Nirenberg (*Remarks on strongly elliptic partial differential equations*, Comm. Pure
+Appl. Math. 8 (1955)).
 -/
 
 @[expose] public section

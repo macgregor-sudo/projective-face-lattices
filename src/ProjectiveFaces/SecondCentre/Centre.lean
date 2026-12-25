@@ -6,12 +6,13 @@ public import ProjectiveFaces.Quadric.Finite
 /-!
 # The second centre of projection
 
-Third step of the proof of the paper's Lemma 6.5 (two centres of projection). After the first
-shear, a set `P` in `V = ℝ × S × N` (coordinates `(w, s, H)`, with `S ≅ D²` by `γ` and
-`N ≅ Herm₂(D)` by `h`) contains the graph `s ↦ (1, s, g s)` near `0` of a `C²` map with
-`g 0 = 0`, `Dg(0) = 0`, `D²g(0)(s, t) = 2 J(s, t)`, and on `P` the equations `det H = 0` and
-`H♯ s = 0` hold. Writing `s = (x, y)` and `H = [[H₁₁, z̄], [z, H₂₂]]`, the second equation reads
-`H₂₂ x = z̄ y`, `z x = H₁₁ y`.
+Paragraphs "A second centre" and "The last diagonal entry" of the proof of the paper's Lemma 6.5
+(two centres of projection). After the first shear, a set `P` in `V = ℝ × S × N` (coordinates
+`(w, s, H)`, with `S ≅ D²` by `γ` and `N ≅ Herm₂(D)` by `h`) contains the graph `s ↦ (1, s, g s)`
+near `0` of a `C²` map with `g 0 = 0`, `Dg(0) = 0`, `D²g(0)(s, t) = 2 J(s, t)`, and on `P` the
+equations `det H = 0` and `H♯ s = 0` hold. Writing `s = (x, y)` and `H = [[H₁₁, z̄], [z, H₂₂]]`, the
+second equation reads `H₂₂ x = z̄ y`, `z x = H₁₁ y`. (`N` is a vector space here, not the ambient
+dimension.)
 
 Take the second centre `q = (1, a, g a)` with `γ a = (ε, 0)` for a small real `ε ≠ 0`. The two
 equations at `q` and their derivatives along the graph give `g₂₂(a) = g₂₁(a) = 0`,
@@ -80,7 +81,7 @@ def cZ (h : N ≃ₗ[ℝ] Herm2 C) : N →L[ℝ] N :=
 theorem cZ_apply (h : N ≃ₗ[ℝ] Herm2 C) (n : N) :
     cZ h n = h.symm ((0 : ℝ), (0 : ℝ), (h n).2.2) := rfl
 
-/-- `n = H₁₁ E₁ + H₂₂ E₂ + Z(z)`. -/
+/-- `n = H₁₁ h⁻¹(1, 0, 0) + H₂₂ h⁻¹(0, 1, 0) + h⁻¹(0, 0, z)`. -/
 theorem decomp (h : N ≃ₗ[ℝ] Herm2 C) (n : N) :
     n = (h n).1 • h.symm (1, 0, 0) + (h n).2.1 • h.symm (0, 1, 0) + cZ h n := by
   apply h.injective
@@ -293,7 +294,8 @@ contains the graph of `g` over the open `U ∋ 0`, with `g` of class `C²`, `g 0
 that for every `a ∈ U` some nondegenerate symmetric bilinear form on `N ≅ V / T̂_q`,
 `q = (1, a, g a)`, vanishes on the projection of `P`. Then some linear function `w'` on `V` takes
 the value `1` at the centre `(1, 0, 0)` and satisfies `H₂₂ w' = |y|²` on `P`, where `s = (x, y)`
-and `H₂₂` is the second diagonal entry of `H`. -/
+and `H₂₂` is the second diagonal entry of `H`. Here `T̂_q = ℝ q ⊕ {(0, σ, Dg(a) σ)}` is the lifted
+tangent space at `q`. -/
 theorem secondCentre [Nontrivial C] [FiniteDimensional ℝ S] (γ : S ≃ₗ[ℝ] C × C)
     (h : N ≃ₗ[ℝ] Herm2 C) {g : S → N} {U : Set S} (hU : IsOpen U) (hU0 : (0 : S) ∈ U)
     (hg : ContDiffOn ℝ 2 g U) (hg0 : g 0 = 0) (hDg : fderiv ℝ g 0 = 0)

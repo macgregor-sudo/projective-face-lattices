@@ -4,23 +4,24 @@ public import ProjectiveFaces.Connection.Curve
 public import ProjectiveFaces.Symbol.System
 
 /-!
-# Transport fixes the span of the plane and the sheared normal
+# Transport fixes the span of the plane `Σₙ` and the lifted normal `ȷ n`
 
 Setting as in `Connection.Curve`, and in addition the second fundamental form has model type at
-every point of `Ω`: `B(s)(a, b) = h(J(γ a, γ b))` for linear isomorphisms `γ : V ≃ C²` and
+every point of `Ω`: `B(s)(a, b) = h(J(γ a, γ b))` for linear isomorphisms `γ : V ≃ C × C` and
 `h : Herm₂(C) ≃ W` depending on `s` (`Symbol.IsModelType`), `C` a nontrivial real composition
-algebra.
+algebra. This is the paper's type `D` with values that also span the whole target space.
 
-`stableSpan` (paper, Lemma 7.6, second paragraph of the proof): along a geodesic `σ` of the sheared
-connection with initial velocity `x = v(0)`, the chord `X(σ(t)) − X(σ(0))` of the graph
+`stableSpan` (paper, Lemma 7.6, third paragraph of the proof): along a geodesic `σ` of the
+connection of Lemma 7.6 with initial velocity `x = v(0)`, the chord `X(σ(t)) − X(σ(0))` of the graph
 `X(s) = (s, f(s))` lies, modulo the initial tangent space, in the line `ℝ B(x, x)`:
 
 `f(σ t) − f(σ 0) − Df(σ 0)(σ t − σ 0) ∈ ℝ · B(σ 0)(x, x)` for every `t ∈ [0, 1]`.
 
-Proof, following the paper. With `n = B(v, v)`, the plane `Σₙ` of Lemma 6.4 is carried along by
-parallel transport: transport a basis `zᵢ` of `Σ_{n(0)}`; transport preserves `B`
+Proof, following the paper. With `n = B(v, v)`, the plane `Σₙ = ker n♯` of Lemma 6.4, of real
+dimension `dim_ℝ C` when `x ≠ 0`, with `n♯ = (tr n) I − n`, is carried along by parallel transport:
+transport a basis `zᵢ` of `Σ_{n(0)}`; transport preserves `B`
 (`ParallelCurve.bilin_eq_smul`), so `B(zᵢ, zᵢ) ∈ ℝ≥0 n` and `B(v, zᵢ) = cᵢ n` at all times, the
-`zᵢ(t)` are independent and span `Σ_{n(t)}`. The tangent lifts `ι zᵢ` and the sheared normal
+`zᵢ(t)` are independent and span `Σ_{n(t)}`. The tangent lifts `ι zᵢ` and the lifted normal
 `ȷ n` then satisfy a linear system: `(ι zᵢ)' = ȷ B(v, zᵢ) = cᵢ ȷ n` and
 `(ȷ n)' = ι(Sₙ v)`, where `Sₙ v ∈ Σₙ` by the curvature identity (`gauss_plane`). Instead of the
 span itself we follow, for a linear form `ψ` on `W` vanishing on `n(0)`, the scalars

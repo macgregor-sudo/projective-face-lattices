@@ -6,7 +6,7 @@ public import ProjectiveFaces.Atlas
 /-!
 # Example 8.4: `M_ε` is a smooth surface
 
-Three pivot charts: for `k ∈ {0, 1, 2}` the map `s ↦ Ŷ(u)`, `u_k = 1`, `u_{k+1} = s₀`,
+Three charts: for `k ∈ {0, 1, 2}` the map `s ↦ Ŷ(u)`, `u_k = 1`, `u_{k+1} = s₀`,
 `u_{k+2} = s₁` (indices mod 3), with the smooth left inverse
 `x ↦ (X̃_{k+1,k}/X̃_{kk}, X̃_{k+2,k}/X̃_{kk})` on `{X̃_{kk} > 0}`, where `X̃` is the symmetric matrix of
 `x − ε x₀² e₄` (the inverse polynomial map). By `ProjectiveFaces.Atlas.graphOfParam` (inverse

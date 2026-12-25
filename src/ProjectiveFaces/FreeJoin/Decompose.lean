@@ -59,7 +59,7 @@ theorem atomRel_of_orderIso {α β : Type*} [Lattice α] [OrderBot α] [Lattice 
     · rw [← e.le_iff_le, e.apply_symm_apply, e.map_sup]
       exact hle
 
-/-- The lifted span of the convex hull of a set is the lifted span of the set. -/
+/-- The points whose lifts lie in a given linear subspace form a convex set. -/
 theorem convex_liftPt_preimage (M : Submodule ℝ (ℝ × V)) :
     Convex ℝ {x : V | liftPt x ∈ M} := by
   intro x hx y hy a b _ _ hab

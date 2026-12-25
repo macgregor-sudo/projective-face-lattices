@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.SupportIncidence.Basic
 
 /-!
-# From the two conditions on supports to the two incidence conditions
+# From the two conditions on normalized supporting functionals to the two incidence conditions
 
 Let `K ⊆ ℝ^N` be compact and convex with full affine hull, `M = ext K` and `c` an interior point.
 Condition (i): any two distinct points of `M` are zeros of one member of the family
@@ -11,7 +11,7 @@ Condition (i): any two distinct points of `M` are zeros of one member of the fam
 in `M`.
 
 * `midpoints_of_shared`: (i) puts the midpoint of two distinct points of `M` on the relative
-  boundary (condition (a) of the pyramid proposition).
+  boundary (condition (a) of Proposition 2.3).
 * `exists_support_of_lineFace`: a maximal proper face `L` is the zero set in `K` of a normalized
   supporting functional (the face is exposed).
 * `two_of_lineFace`: under (i) a maximal proper face contains two distinct points of `M`, so its
@@ -19,8 +19,8 @@ in `M`.
 * `maxFaces_meet`: (i) and (ii) make distinct maximal proper faces meet in a single point
   (condition (b)).
 
-This is the first paragraph of the proof of the paper's proposition on pairwise intersections of
-zero sets.
+This is the first paragraph of the proof of the paper's Proposition 5.5 (pairwise
+intersections of zero sets).
 -/
 
 @[expose] public section

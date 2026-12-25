@@ -4,11 +4,12 @@ public import ProjectiveFaces.Parallel.Shear
 public import ProjectiveFaces.Symbol.Examples
 
 /-!
-# Non-vacuity check for the unique correction
+# Non-vacuity check for Lemma 7.5 (the unique field `G`)
 
 Over the complex numbers, the quadratic map `f(s) = ½ J(s, s)` on `ℂ²` with values in
-`Herm₂(ℂ)` has Hessian `J(·, ·)` at every point, which has model type; so the hypotheses of
-`uniqueShear` hold on all of `ℂ²` (here the correction is `0`, since `D³f = 0`).
+`Herm₂(ℂ)` has Hessian `J(·, ·)` at every point, which has model type `ℂ` (type `ℂ`, with
+values spanning the whole target space); so the hypotheses of
+`uniqueShear` hold on all of `ℂ²` (here `G = 0`, since `D³f = 0`).
 -/
 
 @[expose] public section

@@ -6,7 +6,8 @@ public import ProjectiveFaces.Halving.Spectrum
 # Anticommuting symmetric involutions in the pencil
 
 Keep the setting of `Halving.Spectrum`: `L` is a linear space of symmetric operators on `T`,
-containing the identity, satisfying (i) and (ii) of Proposition 6.3. Traceless members square
+containing the identity, satisfying (i) and (ii) of Proposition 6.3. It is the pencil of the
+title, in the paper the space `𝓛_p` of Hessians at `p`. Traceless members square
 to multiples of the identity, so by polarization two traceless members anticommute up to a
 multiple of the identity (the Clifford relations).
 

@@ -6,11 +6,11 @@ public import ProjectiveFaces.Triangle.Checks
 /-!
 # Checks for Theorem 4.7
 
-Non-vacuity: the hypotheses of `planeState` hold for the real model `St₃(ℝ)` in coordinates
+Non-vacuity: the hypotheses of `planeState` hold for the real model `S₃(ℝ)` in coordinates
 (`ProjectiveFaces.Triangle.Checks.hyps_satisfiable`), and the conclusion then yields an affine
-isomorphism of that nonempty body onto `St₃(D)` with a point of `K` sent into `St₃(D)`.
-Junk values: `Allowed 3 d` forces `d ∈ {1, 2, 4, 8}`, so `d = 0` and the empty sphere are excluded;
-`dim K = 3d + 2 ≥ 5`.
+isomorphism of that nonempty body onto `S₃(D)` with a point of `K` sent into `S₃(D)`.
+Degenerate cases: `Allowed 3 d` forces `d ∈ {1, 2, 4, 8}`, so `d = 0` and the empty sphere are
+excluded; `dim K = 3d + 2 ≥ 5`.
 -/
 
 @[expose] public section

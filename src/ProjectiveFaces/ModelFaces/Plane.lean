@@ -6,13 +6,13 @@ public import ProjectiveFaces.ModelFaces.Classify
 # The faces of `St 3 d` form a projective plane
 
 For every allowed model of order three (`d = 1, 2, 4, 8`), the faces of the state space `St 3 d`
-form a nondegenerate projective plane in the sense of `Incidence.PlaneFaces` (`modelPlane`): the
-points are the trace-one idempotents (the extreme points), the line faces are the sets
-`lineSet 3 d R` of states orthogonal to a trace-one idempotent `R`, the line through two points
-`P ≠ Q` is that of the unique point orthogonal to both, and two lines `lineSet R`, `lineSet R'`
-meet in the unique point orthogonal to `R` and `R'`.
+(its elements are called states) form a nondegenerate projective plane in the sense of
+`Incidence.PlaneFaces` (`modelPlane`): the points are the trace-one idempotents (the extreme
+points), the line faces are the sets `lineSet 3 d R` of states orthogonal to a trace-one idempotent
+`R`, the line through two points `P ≠ Q` is that of the unique point orthogonal to both, and two
+lines `lineSet R`, `lineSet R'` meet in the unique point orthogonal to `R` and `R'`.
 
-Reference: the paper's description of the faces of `St_3(D)` after Definition 2.6 (projective
+Reference: the paper's description of the faces of `S₃(D)` after Definition 2.6 (projective
 planes over `ℝ, ℂ, ℍ, 𝕆`); J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. 39 (2002), §3.4.
 -/
 

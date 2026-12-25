@@ -12,8 +12,8 @@ public import ProjectiveFaces.Pencil.Point
 Non-vacuity: each example supplies a point and a `C²` local graph of the extreme points of a
 compact convex body spanning its space, with the stated pattern of conditions; Example 8.1
 discharges every hypothesis of `pencilAtPoint` (with `k = 1`) and the conclusion `N ≠ 3k + 2`
-matches the failure of (iii). Junk values: outside `|t|² ≤ 1/4` the root `α` takes the junk
-value `1/2`; the charts are only used on their open domains.
+matches the failure of (iii). Default values: outside `|t|² ≤ 1/4`, where the square root is
+not real, `α` takes the value `1/2`; the charts are only used on their open domains.
 -/
 
 @[expose] public section
@@ -37,8 +37,8 @@ example : ∃ (p : U 6) (b : ℕ) (f : U 2 → U b), p ∈ Set.extremePoints ℝ
   obtain ⟨-, -, -, h1, h2, h3⟩ := hpen _ hp _ _ f hf2
   exact ⟨_, b, f, hp, hf2, h1, h2, h3⟩
 
-/-- Example 8.1 discharges every hypothesis of `pencilAtPoint`; its conclusion gives `m = 2`,
-`3k + 2 ≤ N` and, since (iii) fails, `N ≠ 3k + 2`. -/
+/-- Example 8.1 discharges every hypothesis of `pencilAtPoint`; its conclusion gives
+`3k + 2 ≤ N`, the dimension `3` of the pencil of Hessians and, since (iii) fails, `N ≠ 3k + 2`. -/
 example : ∃ (b : ℕ) (f : U 2 → U b), 3 * 1 + 2 ≤ 6 ∧ ¬ (6 = 3 * 1 + 2) ∧
     Module.finrank ℝ (Submodule.span ℝ (Set.range (pencilMat f))) = 1 + 2 := by
   obtain ⟨hK, hcv, hfull, hext, -, -, hemb, hpen⟩ := quarticLift
@@ -73,8 +73,8 @@ example : ∃ (f : U 3 → U 6), (0 : U 9) ∈ Set.extremePoints ℝ nullityBody
   obtain ⟨-, -, h2, h3, h1⟩ := hall 3 6 _ hg2
   exact ⟨_, hp, hg2, h2, h3, h1⟩
 
-/-- The body of Example 8.3 contains a full-rank point (`I/4`), so it is not a lower-dimensional
-junk set. -/
+/-- The body of Example 8.3 contains a full-rank point (`I/4`), so it is not a degenerate,
+lower-dimensional set. -/
 example : (![0, 0, 0, 1 / 4, 0, 0, 1 / 4, 0, 1 / 4] : U 9) ∈ nullityBody := by
   rw [nullityBody_eq_psd]
   show (symOfCoord _).PosSemidef
@@ -84,7 +84,7 @@ example : (![0, 0, 0, 1 / 4, 0, 0, 1 / 4, 0, 1 / 4] : U 9) ∈ nullityBody := by
   rw [this, Matrix.posSemidef_diagonal_iff]
   intro i; fin_cases i <;> norm_num
 
-/-- Junk value: off its domain `α` is `1/2` (the square root of a negative number is `0`). -/
+/-- Default value: off its domain `α` is `1/2` (the square root of a negative number is `0`). -/
 example : alpha (![1, 0] : U 2) = 1 / 2 := by
   simp [alpha, Fin.sum_univ_two]
   norm_num

@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.Pyramid.Converse
 
 /-!
-# Two incidence conditions and pyramids (the pyramid proposition)
+# Two incidence conditions and pyramids (Proposition 2.3)
 
 Let `K` be a compact convex set of positive dimension `N` in a finite-dimensional real normed
 space, with extreme points `M`. Suppose
@@ -18,7 +18,7 @@ pyramid over a segment (`ProjectiveFaces.Pyramid.Checks.triangle_isPyramid`).
 
 The proof (`lineAxioms_of`, `lineFace_frontier_subset`, `thickOrApex_of_lineAxioms`) adapts the
 compactness argument of D. Labardini-Fragoso, M. Neumann-Coto and M. Takane, *Cones and convex bodies with modular face lattices*, Lemmas 4–5, and uses Brouwer's invariance of domain on the boundary
-sphere for the strictness of the maximal faces.
+sphere for the strictness of the maximal proper faces.
 
 Main statements:
 
@@ -58,9 +58,9 @@ theorem conditions_iff_lineAxioms (hKc : IsCompact K) (hKv : Convex ℝ K)
     (MidpointsInFrontier K ∧ MaxFacesMeetInPoint K) ↔ LineAxioms K :=
   ⟨fun h => lineAxioms_of hKc hKv hN h.1 h.2, fun hA => ⟨midpoints_of_lineAxioms hA, hA.meet⟩⟩
 
-/-- **Strictness of the maximal faces** (pyramid proposition, first part of the proof). Under (a)
-and (b), for a compact convex set of positive dimension, every nonempty maximal proper face `L` is
-a strictly convex body, and its relative boundary consists of extreme points of `K`. -/
+/-- **Strictness of the maximal proper faces** (proof of Proposition 2.3, "Strict convexity"). Under
+(a) and (b), for a compact convex set of positive dimension, every nonempty maximal proper face `L`
+is a strictly convex body, and its relative boundary consists of extreme points of `K`. -/
 theorem lineFace_strict (hKc : IsCompact K) (hKv : Convex ℝ K)
     (hN : 1 ≤ finrank ℝ (vectorSpan ℝ K)) (ha : MidpointsInFrontier K)
     (hb : MaxFacesMeetInPoint K) {L : Set V} (hL : IsLineFace K L) :
@@ -68,9 +68,9 @@ theorem lineFace_strict (hKc : IsCompact K) (hKv : Convex ℝ K)
   have hA := lineAxioms_of hKc hKv hN ha hb
   exact ⟨lineFace_isStrictBody hKc hKv hA hL, lineFace_frontier_subset hKc hKv hA hL⟩
 
-/-- **Thick lines or an apex.** Under (a) and (b), for a compact convex set of positive dimension,
-either every nonempty maximal proper face contains three distinct extreme points, or `K` is the
-pyramid over a maximal proper face `B`, a strictly convex body, with an extreme apex `a`. -/
+/-- **Three extreme points or an apex.** Under (a) and (b), for a compact convex set of positive
+dimension, either every nonempty maximal proper face contains three distinct extreme points, or `K`
+is the pyramid over a maximal proper face `B`, a strictly convex body, with an extreme apex `a`. -/
 theorem thickOrApex (hKc : IsCompact K) (hKv : Convex ℝ K)
     (hN : 1 ≤ finrank ℝ (vectorSpan ℝ K)) (ha : MidpointsInFrontier K)
     (hb : MaxFacesMeetInPoint K) :
@@ -78,7 +78,7 @@ theorem thickOrApex (hKc : IsCompact K) (hKv : Convex ℝ K)
       ∃ B a, IsLineFace K B ∧ a ∈ K.extremePoints ℝ ∧ IsStrictBody B ∧ IsPyramid K B a :=
   thickOrApex_of_lineAxioms hKc hKv (lineAxioms_of hKc hKv hN ha hb)
 
-/-- **The pyramid proposition.** Let `K` be a compact convex set of positive dimension. Every
+/-- **Proposition 2.3.** Let `K` be a compact convex set of positive dimension. Every
 midpoint of two distinct extreme points lies in the relative boundary of `K` and two distinct
 maximal proper faces meet in a single point if and only if the faces of `K` form a projective
 plane or `K` is a pyramid over a strictly convex body (compact, convex, of positive dimension,

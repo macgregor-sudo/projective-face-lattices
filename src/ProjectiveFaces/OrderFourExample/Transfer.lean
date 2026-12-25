@@ -14,7 +14,8 @@ composed with `R` has the smooth left inverse "tangent coordinate after `S`".
 Applied to the normalization change `e ↦ e/e(c')` of the paper's Example 8.8: it is smooth where
 `e(c') > 0`, with smooth inverse `f ↦ f/f(c)` where `f(c) > 0`; these are mutually inverse between
 the open parts of the hyperplanes `e(c) = 1` and `f(c') = 1` where the other value is positive, the
-two support families lie in these open parts, and the map carries one family onto the other.
+two families `E` of normalized supporting functionals with two distinct extreme zeros, for `c` and
+for `c'`, lie in these open parts, and the map carries one family onto the other.
 So it is a diffeomorphism between those open parts, and each family is an embedded submanifold
 exactly when the other is.
 -/

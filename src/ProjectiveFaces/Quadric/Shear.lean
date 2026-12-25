@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 /-!
 # The first shear
 
-Third step of the proof of the paper's Lemma 6.5. The change of coordinates
+End of the paragraph "The shear" in the proof of the paper's Lemma 6.5. The change of coordinates
 `(w, s, H) ↦ (w, s - τ(H), H)` keeps the centre. On the graph it is `s ↦ σ(s) = s - τ(f s)`, whose
 derivative at `0` is the identity, so by the inverse function theorem the sheared set is again a
 `C²` graph `u ↦ (1, u, g u)` near the centre, with the same second derivative at `0`
@@ -206,7 +206,7 @@ theorem shearGraph [FiniteDimensional ℝ S] [FiniteDimensional ℝ N] {f : S �
     refine ⟨L, fun v => ?_⟩
     rw [hL, piQ_shear f g τ a (hgσ a ha) hBA v]
 
-/-- **The first shear** (paper, proof of Lemma 6.5, end of the second paragraph). Under the
+/-- **The first shear** (paper, proof of Lemma 6.5, "The shear"). Under the
 hypotheses of `finiteQuadric` there are a linear map `τ : N → S` and a sheared graph `g` as in
 `shearGraph` such that every point `(w, s, H)` of the sheared set `shear τ '' P` satisfies
 `det H = 0` and `H♯ s = 0`; the shear fixes the centre `(1, 0, 0)`. -/

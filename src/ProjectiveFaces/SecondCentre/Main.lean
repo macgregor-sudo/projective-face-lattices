@@ -7,12 +7,13 @@ public import ProjectiveFaces.Quadric.Shear
 # The local linear equivalence of one patch (paper's Lemma 6.5, up to trace normalization)
 
 Assembles the proof of the paper's Lemma 6.5 for a single patch `P` with centre `p = (1, 0, 0)`,
-in the linear coordinates `(w, s, H)` of the lemma: the moving quadric, its derivative and the
-first shear (`Quadric.firstShear`), the second centre (`secondCentre`), and the signed dyad with
-the extension by density (`bigMat_mem_rankOne`). The result `localRayEquiv` is a linear
-isomorphism `Φ_P : V ≃ Herm₃(D)` carrying `P` into the real multiples of trace-one idempotents
-and the centre to `E₃₃`. The trace normalization, the propagation from patch to patch and the
-choice of sign are the remaining paragraphs of the paper's proof.
+in the linear coordinates `(w, s, H)` of the lemma: the quadratic forms on the quotients
+`V / T̂_q` by the lifted tangent spaces, one for each `q` near the centre, their derivative and the
+first shear (`Quadric.firstShear`), the second centre (`secondCentre`), and the real multiple of an
+outer product with the extension by density (`bigMat_mem_rankOne`). The result `localRayEquiv` is a
+linear isomorphism `Φ_P : V ≃ Herm₃(D)` carrying `P` into the real multiples of trace-one
+idempotents and the centre to `E₃₃`. The trace normalization, the propagation from patch to patch
+and the choice of sign are the remaining paragraphs of the paper's proof.
 -/
 
 @[expose] public section
@@ -31,10 +32,10 @@ variable {S N : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
 variable {C : Type*} [NonAssocRing C] [Module ℝ C] [IsScalarTower ℝ C C]
   [SMulCommClass ℝ C C] [CompositionAlgebra C]
 
-/-- **Lemma 6.5, one patch** (the second centre, the remaining minor, the signed dyad and the
-extension by density). Let `V = ℝ × S × N` with coordinates `(w, s, H)`, `γ : S ≃ D²`,
-`h : N ≃ Herm₂(D)`, `D` embedded in the coefficients by `e` with `(3, d)` allowed. Suppose a
-set `P ⊆ V` contains the graph `s ↦ (1, s, f s)` over an open `U ∋ 0` of a `C²` map with
+/-- **Lemma 6.5, one patch** (the second centre, the remaining minor, the real multiple of an
+outer product and the extension by density). Let `V = ℝ × S × N` with coordinates `(w, s, H)`,
+`γ : S ≃ D²`, `h : N ≃ Herm₂(D)`, `D` embedded in the coefficients by `e` with `(3, d)` allowed.
+Suppose a set `P ⊆ V` contains the graph `s ↦ (1, s, f s)` over an open `U ∋ 0` of a `C²` map with
 `f 0 = 0`, `Df(0) = 0`, `D²f(0)(s, t) = 2 J(s, t)`; every nonempty relatively open part of `P`
 spans `V`; and for each `a ∈ U` some nondegenerate symmetric bilinear form on `N ≅ V / T̂_q`,
 `q = (1, a, f a)`, vanishes on the projection `π_a(P)` (`Quadric.piQ`). Then there is a linear

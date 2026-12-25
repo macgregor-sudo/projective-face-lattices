@@ -5,7 +5,8 @@ public import ProjectiveFaces.Glue.Free
 /-!
 # The minor identities on three frame indices
 
-Proof of Theorem 5.2, induction step. For frame indices `i < j < k` and an extreme point `x` of
+Proof of Theorem 5.2, induction step. For indices `i < j < k` of a frame (`r + 1`
+projectively independent points) and an extreme point `x` of
 `K` outside `F_{[n] ∖ {i, j, k}}`, deleting the other frame entries
 (`ProjectiveFaces.Compression.projectExtreme`) moves `(1, x)` to a positive multiple of the lift of
 an extreme point of the plane face `F_{ijk}`, whose array of order three is rank one
@@ -113,8 +114,8 @@ theorem crd_project (I : Finset (Fin n)) (hI : 2 ≤ I.card) {b : P} {x : U N}
   rw [← hcr]
   simp [keepSlots, Ctx.crd, Ctx.E]
 
-/-- An extreme point outside the face of `oppFlat k` has positive vertex coordinate `a_k`, and
-conversely the positivity keeps it outside every `F_{[n] ∖ I}` with `k ∈ I`. -/
+/-- An extreme point with positive vertex coordinate `a_k` lies outside every `F_{[n] ∖ I}` with
+`k ∈ I`. -/
 theorem not_le_compl {k : Fin n} {I : Finset (Fin n)} (hk : k ∈ I) {b : P} {x : U N}
     (hx : (hf (pt ℒ b)).1 = {x}) (hpos : 0 < a k (liftPt x)) : ¬ pt ℒ b ≤ cflatP ℒ p Iᶜ := by
   intro hb

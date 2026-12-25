@@ -4,14 +4,14 @@ public import ProjectiveFaces.Spectral.Basic
 public import ProjectiveFaces.Herm.Matrix
 
 /-!
-# The spectral package for the associative models
+# The spectral package (the facts listed in `SpectralPackage`) for the associative models
 
 For `D = ℝ, ℂ, ℍ` and an embedding `f : MatEmb D d` of `D` onto `coef d`, the spectral theorem for
 Hermitian matrices over `D` (`ProjectiveFaces.Assoc.assocSpectral`, a unitary diagonalization)
-transfers through the entrywise map `matMap f` to the shared carrier: the columns `uᵢ` of the
-unitary give the frame `uᵢ uᵢ*`. Positivity, the pairing with idempotents and the orthogonality
-of idempotents with zero pairing are read from the matrix model (`Assoc.posCone_selfDual`,
-`Assoc.traceOne_idempotent_iff`).
+transfers through the entrywise map `matMap f` to the matrices over `Coef` (pairs of quaternions):
+the columns `uᵢ` of the unitary give the Jordan frame `uᵢ uᵢ*`. Positivity, the pairing with
+idempotents and the orthogonality of idempotents with zero pairing are read from the matrix model
+(`Assoc.posCone_selfDual`, `Assoc.traceOne_idempotent_iff`).
 
 Reference: the paper's Lemma 2.7(i), associative cases; R. A. Horn and C. R. Johnson,
 *Matrix analysis*, Theorem 2.5.6 (spectral theorem), and F. Zhang, *Quaternions and matrices of

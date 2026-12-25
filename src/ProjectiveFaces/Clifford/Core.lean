@@ -11,14 +11,15 @@ Let `L` be a linear space of symmetric operators on a finite-dimensional real in
 has a kernel of dimension `k`, and (ii) these kernels cover `T`. Then `dim T = 2k`,
 `k ∈ {1, 2, 4, 8}`, `dim L = k + 2`, and for the composition algebra `D` of dimension `k`
 (ℝ, ℂ, ℍ or the octonions) there are linear isomorphisms `σ : T ≃ D²` and
-`Λ : Herm₂(D) ≃ L` with `⟨Λ(h) t, t⟩ = tr(h J(σ t))`, where `J(x, y) = s s*`
-(`pencilCore`).
+`Λ : Herm₂(D) ≃ L` with `⟨Λ(h) t, t⟩ = tr(h J(σ t))`, where `J(s) = s s*` for `s = (x, y)`
+(`pencilCore`). The space `L` is called the pencil; in the paper it is the space `𝓛_p` of Hessians
+at `p`.
 
 The route: a symmetric involution `Γ ∈ L` from a singular member (`existsFrame`); the
-offdiagonal members are identified with the `-1` eigenspace `E` by evaluation at a unit vector of
-the `+1` eigenspace `F` (`evalEquiv`, using the covering condition); this gives a bilinear map
-`E × F → E` multiplying lengths, and the Hurwitz theorem (Hurwitz, *Über die Komposition der
-quadratischen Formen von beliebig vielen Variablen*, 1898; see `Hurwitz.compositionClassification`)
+off-diagonal members are identified with the `-1` eigenspace `E` by evaluation at a unit vector of
+the `+1` eigenspace `F` (`evalAt_bijective`, using the covering condition); this gives a bilinear
+map `E × F → E` multiplying lengths, and the Hurwitz theorem (Hurwitz, *Ueber die Composition der
+quadratischen Formen von beliebig vielen Variabeln*, 1898; see `Hurwitz.compositionClassification`)
 gives the coordinates. The block form follows Kuiper, *Minimal total absolute curvature for
 immersions*, Invent. Math. 10 (1970), Lemma 5B.
 -/
@@ -42,7 +43,7 @@ variable {L : Submodule ℝ (T →ₗ[ℝ] T)} (hsym : ∀ A ∈ L, A.IsSymmetri
 include hsym hid hi hii
 
 /-- **A traceless symmetric involution in the pencil** whose two eigenspaces have dimension `k`
-(from a singular member `Q₀`: `Γ = (2/q) Q₀ - I`). -/
+(from a singular member `Q₀`: `Γ = (2/q) Q₀ - I`, with `q` the nonzero eigenvalue of `Q₀`). -/
 theorem existsFrame : ∃ Γ ∈ L, (∀ x, Γ (Γ x) = x) ∧ LinearMap.trace ℝ T Γ = 0 ∧
     finrank ℝ (Eneg Γ) = k ∧ finrank ℝ (Fpos Γ) = k := by
   obtain ⟨Q, hQL, hQ, -⟩ := hii 0
@@ -96,13 +97,13 @@ variable {Γ : T →ₗ[ℝ] T} (hΓL : Γ ∈ L) (hsq : ∀ x, Γ (Γ x) = x)
 
 include hΓL hsq htrΓ hE hF
 
-/-- Evaluation of the offdiagonal members at a vector `u` of `F`, with values in `E`. -/
+/-- Evaluation of the off-diagonal members at a vector `u` of `F`, with values in `E`. -/
 def evalAt (u : Fpos Γ) : offDiag L Γ →ₗ[ℝ] Eneg Γ where
   toFun X := ⟨(X : T →ₗ[ℝ] T) u, offDiag_maps_Fpos hsym hid hi hii hΓL hsq htrΓ X.2 u.2⟩
   map_add' X Y := by ext; simp
   map_smul' c X := by ext; simp
 
-/-- **Evaluation at a unit vector is an isomorphism** of the offdiagonal members onto `E`.
+/-- **Evaluation at a unit vector is an isomorphism** of the off-diagonal members onto `E`.
 Injectivity is the Clifford relation; surjectivity uses the covering condition (ii). -/
 theorem evalAt_bijective {u : Fpos Γ} (hu : u ≠ 0) :
     Function.Bijective (evalAt hsym hid hi hii hΓL hsq htrΓ u) := by
@@ -182,9 +183,9 @@ linear space of symmetric operators on a finite-dimensional real inner product s
 of dimension `k` and (ii) every vector lies in such a kernel. Then `dim T = 2k`,
 `k ∈ {1, 2, 4, 8}`, `dim L = k + 2`, and for `D = ℝ, ℂ, ℍ, 𝕆` (of real dimension `k`) there are
 linear isomorphisms `σ : T ≃ D²` and `Λ : Herm₂(D) ≃ L` with
-`⟨Λ(h) t, t⟩ = tr(h J(σ t))` for all `h` and `t`, where `J(x, y) = s s* = (|x|², |y|², y x̄)` and
-`tr(h n) = a a' + b b' + 2 ⟨z, w⟩` is the trace pairing (`hpair`). No constant is lost: the
-quadratic form of `Λ(h)` is exactly the trace pairing of `h` with `J`. -/
+`⟨Λ(h) t, t⟩ = tr(h J(σ t))` for all `h` and `t`, where `J(s) = s s* = (|x|², |y|², y x̄)` for
+`s = (x, y)`, and `tr(h n) = a a' + b b' + 2 ⟨z, w⟩` is the trace pairing (`hpair`). No constant is
+lost: the quadratic form of `Λ(h)` is exactly the trace pairing of `h` with `J`. -/
 theorem pencilCore :
     finrank ℝ T = 2 * k ∧ (k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 8) ∧ finrank ℝ L = k + 2 ∧
       ((∃ (σ : T ≃ₗ[ℝ] ℝ × ℝ) (Λ : Herm2 ℝ ≃ₗ[ℝ] L),

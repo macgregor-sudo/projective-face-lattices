@@ -5,7 +5,8 @@ public import ProjectiveFaces.Frame
 /-!
 # Deleting the entries of a frame decomposition outside a retained set
 
-Fix a frame `e₀, …, e_r` of `K` with vertex coordinates, so that
+Fix a frame `e₀, …, e_r` of `K`, that is, `r + 1` projectively independent points, with vertex
+coordinates, so that
 `E_K = ⊕_i ℝ (1, e_i) ⊕ ⊕_{i<j} X_{ij}` (`ProjectiveFaces.Frame.frameDecomp`). For a set `I` of
 indices, `keepSlots I` keeps the entries `ℝ (1, e_i)`, `i ∈ I`, and `X_{ij}`, `i, j ∈ I`, and deletes
 the others. With `F_I` the face spanned by `e_i`, `i ∈ I`, and `T = F_{Iᶜ}`:
@@ -15,7 +16,8 @@ the others. With `F_I` the face spanned by `e_i`, `i ∈ I`, and `T = F_{Iᶜ}`:
   where `q` is the extreme point of the point face `(x ∨ T) ∧ F_I` (`projectExtreme`).
 
 This is the deletion step in the proof of the paper's Theorem 5.2 (higher rank). The second item
-uses the smoothness of line faces at their extreme points: on the line through `x` and `q`, the
+uses the smoothness of line faces (the faces of lines of the projective space, which for `r ≥ 3` are
+not maximal proper faces) at their extreme points: on the line through `x` and `q`, the
 point `t` on `T` is smooth, so all supporting functionals vanishing at `t` are proportional there.
 -/
 
@@ -87,7 +89,7 @@ variable (hP : IsProjectiveSpace ℒ) (hKc : IsCompact K) (hcv : Convex ℝ K) (
   (hF : IsFrame hf p e) {a : Fin n → (ℝ × U N →ₗ[ℝ] ℝ)} (ha : IsVertexCoords hf p e a)
 
 /-- **Deletion of the entries outside `I`**: the linear endomorphism of `E_K` that keeps the
-vertex entries `ℝ (1, e_i)`, `i ∈ I`, and the side entries `X_{ij}`, `i, j ∈ I`, of the frame
+summands `ℝ (1, e_i)`, `i ∈ I`, and `X_{ij}`, `i, j ∈ I`, of the frame
 decomposition and deletes the others. -/
 noncomputable def keepSlots (I : Finset (Fin n)) : spanLift K →ₗ[ℝ] spanLift K :=
   (frameEquiv hP hKc hcv hd hr hn hF ha).toLinearMap ∘ₗ restrictCoords hf p a I ∘ₗ
@@ -98,7 +100,7 @@ theorem keepSlots_frameEquiv (I : Finset (Fin n)) (v : FrameDom hf p a) :
       frameEquiv hP hKc hcv hd hr hn hF ha (restrictCoords hf p a I v) := by
   simp [keepSlots]
 
-/-- A point of an extreme point's lift lies in `E_K`. -/
+/-- The lift `(1, x)` of a point `x` of `K` lies in `E_K`. -/
 theorem liftPt_mem {x : U N} (hx : x ∈ K) : liftPt x ∈ spanLift K :=
   Submodule.subset_span (mem_image_of_mem _ hx)
 
@@ -129,7 +131,8 @@ theorem keepSlots_kill (I : Finset (Fin n)) {z : ℝ × U N}
   simp only [keepSlots, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
   rw [restrictCoords_of_mem_compl h, map_zero]
 
-/-- **Discarded rays go to zero**: an extreme point whose point flat lies in `T = F_{Iᶜ}`. -/
+/-- `keepSlots I` sends `(1, x)` to zero for an extreme point `x` whose point lies in
+`T = F_{Iᶜ}`. -/
 theorem keepSlots_discard (I : Finset (Fin n)) {b : P} {x : U N} (hx : (hf (pt ℒ b)).1 = {x})
     (hb : pt ℒ b ≤ cflatP ℒ p Iᶜ) :
     keepSlots hP hKc hcv hd hr hn hF ha I ⟨liftPt x, liftPt_mem (vertex_extreme hf hx).1⟩ = 0 :=
@@ -152,7 +155,8 @@ theorem le_cflatP_sdiff {A : Flat ℒ} (J : Finset (Fin n)) (h : ∀ i ∈ J, A 
       Finset.mem_inter, Finset.mem_erase, ne_eq]; tauto
 
 /-- **Deletion sends an outside extreme ray to a positive multiple of its projection.** Let
-`|I| ≥ 2`, `T = F_{Iᶜ}` and `x` the extreme point of a point flat `b` not in `T`. Then
+`|I| ≥ 2`, `T = F_{Iᶜ}` and `x` the extreme point of a point flat `b` (a flat with one
+point) not in `T`. Then
 `(T ∨ b) ∧ F_I` is a point flat with extreme point `q`, and `keepSlots I (1, x) = λ (1, q)` for
 some `λ > 0`. -/
 theorem projectExtreme (I : Finset (Fin n)) (hI : 2 ≤ I.card) {b : P} {x : U N}
@@ -244,7 +248,8 @@ theorem projectExtreme (I : Finset (Fin n)) (hI : 2 ≤ I.card) {b : P} {x : U N
     Submodule.subset_span (mem_image_of_mem _ ((mem_face_iff_le hf hx M).2 le_sup_left))
   have hqM : liftPt q ∈ spanLift (hf M).1 :=
     Submodule.subset_span (mem_image_of_mem _ ((mem_face_iff_le hf hq M).2 le_sup_right))
-  -- every pair-hyperplane functional sees `x` as `c` times `q`
+  -- every functional `h_s` of a pair in `I` has value at `(1, x)` equal to `c` times its
+  -- value at `(1, q)`
   have hcross : ∀ i j : Fin n, i ∈ I → j ∈ I → i ≠ j → ∀ s ∈ (edge ℒ p i j : Set P), ∀ g,
       IsExposing K (hf (hypFlat ℒ p i j s)).1 g → g (liftPt x) = c * g (liftPt q) := by
     intro i j hi hj _ s _ g hg

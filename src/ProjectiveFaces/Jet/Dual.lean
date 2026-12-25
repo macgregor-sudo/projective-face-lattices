@@ -9,7 +9,8 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 The Hessian map `e ↦ e ∘ D²f(0)` (`ProjectiveFacesTargets.pencilMat`) is linear on the full dual
 of `ℝ^b`. Its kernel is the annihilator of the first normal space `W` (the span of the values of
 `D²f(0)`), so it factors through the restriction `e ↦ e|_W` and induces a linear isomorphism of
-the dual of `W` onto the pencil, the span of all Hessians (`normalDualRange`). Consequently the
+the dual of `W` onto the pencil, the span of all Hessians (the space `𝓛_p` in the paper;
+`normalDualRange`). Consequently the
 pencil and the first normal space have the same dimension, and condition (iii) holds exactly when
 the first normal space is the whole normal space.
 -/

@@ -14,13 +14,13 @@ consists of extreme points of `K` (`lineFace_frontier_subset`), so `L` is a stri
 (`lineFace_isStrictBody`).
 
 The proof is the open midpoint argument. Suppose a non-extreme point `y` lies in the relative
-boundary of `L`. Choose a supporting functional `h` of `L` vanishing at `y` and an extreme point
-`q ∈ L` with `h q > 0`, and a second maximal face `H` through `q`. On the set of non-extreme
+boundary of `L`. Choose a supporting functional `f` of `L` vanishing at `y` and an extreme point
+`q ∈ L` with `f q > 0`, and a second maximal proper face `H` through `q`. On the set of non-extreme
 relative boundary points of `K` outside `H` the map `x ↦ (x + z x)/2`, where `z x` is the point
-where the unique maximal face through `x` meets `H`, is continuous and injective, so by invariance
-of domain on the boundary sphere its image is relatively open. The image contains `(y + q)/2`,
-where `h = h q / 2`, but points of `L` of the image satisfy `h ≥ h q / 2`, while points of `L`
-just beyond `(y + q)/2` towards `y` have smaller `h`.
+where the unique maximal proper face through `x` meets `H`, is continuous and injective, so by
+invariance of domain on the boundary sphere its image is relatively open. The image contains
+`(y + q)/2`, where `f = f q / 2`, but points of `L` of the image satisfy `f ≥ f q / 2`, while points
+of `L` just beyond `(y + q)/2` towards `y` have smaller `f`.
 -/
 
 @[expose] public section
@@ -48,7 +48,7 @@ theorem half_add_mem_openSegment (a b : V) : (1 / 2 : ℝ) • (a + b) ∈ openS
 
 variable [FiniteDimensional ℝ V] {K : Set V}
 
-/-- **Strictness of the maximal faces.** Under `LineAxioms`, the relative boundary of every
+/-- **Strictness of the maximal proper faces.** Under `LineAxioms`, the relative boundary of every
 maximal proper face of a compact convex set consists of extreme points of the set. -/
 theorem lineFace_frontier_subset (hK : IsCompact K) (hcv : Convex ℝ K) (hA : LineAxioms K)
     {L : Set V} (hL : IsLineFace K L) : intrinsicFrontier ℝ L ⊆ K.extremePoints ℝ := by
@@ -73,7 +73,7 @@ theorem lineFace_frontier_subset (hK : IsCompact K) (hcv : Convex ℝ K) (hA : L
     rw [lf_convexHull_eq hL hK] at this
     exact absurd (this hz0L) (not_le.mpr hz0)
   have hyq : y ≠ q := fun e => hyM (e ▸ hqM)
-  -- a second maximal face through `q`
+  -- a second maximal proper face through `q`
   obtain ⟨H, hH, hqH, hHL⟩ := hA.exists_other_line hK hcv hL hqL hqM
   have hLH := meet_spec hA hL hH hHL.symm
   have hmLH : meet L H = q := by

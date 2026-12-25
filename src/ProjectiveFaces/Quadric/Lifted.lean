@@ -5,10 +5,10 @@ public import ProjectiveFaces.Graph.Calculus
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
-# The first derivative of the moving quadric
+# The first derivative of the quadratic forms `Q_a`
 
-Second step of the proof of the paper's Lemma 6.5. Differentiating `Q_a(π_a v) = 0` at `a = 0`
-in a direction `b`, with `D²f(0)(s, b) = 2 J(s, b)` and `2 β(H, J(s, b)) = ⟨H♯ s, b⟩`
+Paragraph "The shear" of the proof of the paper's Lemma 6.5. Differentiating `Q_a(π_a v) = 0` at
+`a = 0` in a direction `b`, with `D²f(0)(s, b) = 2 J(s, b)` and `2 β(H, J(s, b)) = ⟨H♯ s, b⟩`
 (`SpinBasic.two_beta_Jpair`), gives `Q̇₀[b](H) = 2 ⟨H♯ s, b⟩` on `P`. Hence `H♯ s = R(H)` on `P`
 for a homogeneous quadratic map `R`, and `H R(H) = (det H) s = 0` there. Dividing the values on
 `f(t s)` by `t⁶` gives `J(s) R(J(s)) = 0`, so `R(H) = H♯ τ(H)` for a linear map `τ`
@@ -65,10 +65,10 @@ def actRight (c : C × C) : Herm2 C →ₗ[ℝ] C × C where
   map_add' n m := act_add_left n m c
   map_smul' r n := act_smul_left r n c
 
-/-- **The lifted null equations** (paper, proof of Lemma 6.5, second paragraph). Under the
-hypotheses of `finiteQuadric`, there is a linear map `τ : N → S` such that every point
-`(w, s, H)` of `P` satisfies `det H = 0` and `H♯ (s - τ H) = 0`, with `H♯` acting on `D²` by left
-multiplication. -/
+/-- **The equations `det H = 0` and `H♯ (s - τ H) = 0`** (paper, proof of Lemma 6.5,
+paragraph "The shear"). Under the hypotheses of `finiteQuadric`, there is a linear map `τ : N → S`
+such that every point `(w, s, H)` of `P` satisfies `det H = 0` and `H♯ (s - τ H) = 0`, with `H♯`
+acting on `D²` by left multiplication. -/
 theorem liftedNull [Nontrivial C] [FiniteDimensional ℝ S] [FiniteDimensional ℝ N]
     (γ : S ≃ₗ[ℝ] C × C) (h : N ≃ₗ[ℝ] Herm2 C) {f : S → N} {U : Set S} (hU : IsOpen U)
     (hU0 : (0 : S) ∈ U) (hf : ContDiffOn ℝ 2 f U) (hf0 : f 0 = 0) (hDf : fderiv ℝ f 0 = 0)

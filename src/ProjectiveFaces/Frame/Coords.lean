@@ -5,14 +5,16 @@ public import ProjectiveFaces.Frame.Defs
 /-!
 # Vertex coordinates and the separating functionals `h_s`
 
-For a frame `e` with vertex coordinates `a` (proof of Theorem 5.2):
+For a frame `e`, that is, `r + 1` projectively independent points, with vertex coordinates `a`
+(proof of Theorem 5.2):
 
 * `exists_vertexCoords`: vertex coordinates exist (Lemma 2.1 for each opposite hyperplane face).
 * `a_vertex`: `a_i (1, e_j) = δ_{ij}`; `a_sideSp`: every `a_k` vanishes on every side space
   ("`a_i` vanishes on `X_{iℓ}` by definition and on `X_{kℓ}` for `i ∉ {k, ℓ}`").
 * For `i ≠ j`, a point `s` of `L_{ij}` and an exposing functional `g` of the hyperplane face
-  `s ⊔ F_{[n]∖{i,j}}` (the paper's `h_s`): `g` kills `(1, e_k)` for `k ∉ {i,j}` and every side
-  space other than `X_{ij}` (`g_vertex`, `g_side`), hence `g_assemble`.
+  `s ⊔ F_{[n]∖{i,j}}` (the paper's `h_s`; `[n]` is the set of all indices): `g` kills `(1, e_k)`
+  for `k ∉ {i,j}` and every side space other than `X_{ij}` (`g_vertex`, `g_side`), hence
+  `g_assemble`.
 * `pair_zero`: if all these `g` kill an assembled vector, its `e_i`, `e_j` and `X_{ij}` components
   vanish (the directness argument of the paper).
 -/

@@ -4,17 +4,20 @@ public import ProjectiveFaces.Variation.Nonneg
 public import ProjectiveFaces.Variation.Coalesce
 
 /-!
-# Conditions (ii) and (iii) of Proposition 6.3 at an exposed point
+# Conditions (ii) and (iii) of Proposition 6.3 at a point of the set `U` of Lemma 6.6
 
-Under the hypotheses of Theorem 6.1, at an exposed point `p` and in a `C²` local graph:
+The set `U` consists of the extreme points with a normalized supporting functional whose only zero
+is that point and whose Hessian there is positive definite.
+Under the hypotheses of Theorem 6.1, at a point `p` of `U` and in a `C²` local graph:
 
-* (iii) `ν ↦ ν ∘ D²f(0)` is injective (`condIII_of_exposed`): if the Hessian pencil vanishes at
-  `ν`, then the functionals `±(x ↦ ν((A (x - p))₂))` both have positive semidefinite Hessian, hence
-  are both nonnegative on `K` (the Hessian criterion), hence vanish on `K`, and `ν = 0` since `K`
-  has full affine hull;
+* (iii) `ν ↦ ν ∘ D²f(0)` is injective (`condIII_of_exposed`): if the Hessian pencil (the space
+  `𝓛_p` of Hessians at `p` in the paper) vanishes at `ν`, then the functionals
+  `±(x ↦ ν((A (x - p))₂))` both have positive semidefinite Hessian, hence are both nonnegative on
+  `K` (the Hessian criterion), hence vanish on `K`, and `ν = 0` since `K` has full affine hull;
 * (ii) every vector is in the kernel of a nonzero singular positive semidefinite member of the
-  pencil (`condII_of_exposed`): for `v ≠ 0`, the limit support `F` of coalescing zeros along `v`
-  vanishes at `p`, its Hessian is positive semidefinite and kills `v`, and it is nonzero by (iii).
+  pencil (`condII_of_exposed`): for `v ≠ 0`, the limit `F` of members of `E` with zeros coalescing
+  along `v` vanishes at `p`, its Hessian is positive semidefinite and kills `v`, and it is nonzero
+  by (iii).
 
 Both rest on `nonneg_of_psd`, hence on `variation`.
 -/
@@ -52,8 +55,8 @@ theorem crit_normalFun {M : Set (U N)} {p : U N} {m b : ℕ} {A : U N ≃L[ℝ] 
     (ν : Module.Dual ℝ (U b)) : Crit M p (normalFun A p ν) :=
   crit_of_chart hg (by rw [affEval_normalFun]; simp) (fun u => by rw [linEval_normalFun]; simp)
 
-/-- A support vanishing at `p` has nonzero normal part: its linear part vanishes on the tangent
-space, and it is not constant since it equals `1` at `c` and `0` at `p`. -/
+/-- A normalized supporting functional vanishing at `p` has nonzero normal part: its linear part
+vanishes on the tangent space, and it is not constant since it equals `1` at `c` and `0` at `p`. -/
 theorem normalDual_ne_zero {m b : ℕ} {K : Set (U N)} {c p : U N} {A : U N ≃L[ℝ] U m × U b}
     {Ω : Set (U m)} {f : U m → U b} {W : Set (U N)}
     (hg : IsGraphAt 1 (K.extremePoints ℝ) p A Ω f W) {g : ℝ × U N} (hgE : g ∈ supportFamily K c)
@@ -70,7 +73,7 @@ theorem normalDual_ne_zero {m b : ℕ} {K : Set (U N)} {c p : U N} {A : U N ≃L
   rw [hgc, hgp, hsplit, linEval_add, hgcrit, ← normalDual_apply, h0] at this
   norm_num at this
 
-/-- **Condition (iii) at an exposed point.** -/
+/-- **Condition (iii) at a point of `U`.** -/
 theorem condIII_of_exposed {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
     (hM : Embedded 2 (K.extremePoints ℝ) m) (hm : 0 < m) (ha : NearPairs K c)
@@ -106,7 +109,7 @@ theorem condIII_of_exposed {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.None
     exact LinearMap.ext fun k => by simp [normalDual_apply, linEval]
   exact sub_eq_zero.1 hμ0
 
-/-- **Condition (ii) at an exposed point.** -/
+/-- **Condition (ii) at a point of `U`.** -/
 theorem condII_of_exposed {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
     (hM : Embedded 2 (K.extremePoints ℝ) m) (hm : 0 < m) (ha : NearPairs K c)

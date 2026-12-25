@@ -9,8 +9,9 @@ public import ProjectiveFaces.Jet.Taylor
 # The first normal form of a pencil satisfying (i) and (ii)
 
 For a map `f : ℝ^m → ℝ^b` of class `C²` near `0`, let `B = D²f(0)`, let the first normal space be
-the span of the values of `B`, and let the pencil be the family of Hessians `e ∘ B`, `e` in the
-dual of `ℝ^b`. If (i) every nonzero singular positive semidefinite Hessian has kernel of
+the span of the values of `B`, and let the pencil (the space `𝓛_p` of Hessians at `p` in the paper)
+be the family of Hessians `e ∘ B`, `e` in the dual of `ℝ^b`.
+If (i) every nonzero singular positive semidefinite Hessian has kernel of
 dimension `k` and (ii) these kernels cover `ℝ^m`, then `m = 2k`, `k ∈ {1, 2, 4, 8}`, the first
 normal space and the pencil both have dimension `k + 2`, and there are a linear isomorphism `σ`
 of `ℝ^m` onto the columns `D²` of the composition algebra `D` of dimension `k` and a linear map
@@ -18,12 +19,12 @@ of `ℝ^m` onto the columns `D²` of the composition algebra `D` of dimension `k
 `χ ((σ s)(σ s)*) = ½ B(s, s)` (`firstNormalForm`).
 
 The algebraic core (the Clifford relations of the traceless Hessians and Hurwitz's theorem) is
-`ProjectiveFaces.Clifford.firstNormalType`; this file transports it from the abstract carrier
-`Herm2 D` to the Hermitian `2 × 2` matrices with entries in `coef k`.
+`ProjectiveFaces.Clifford.firstNormalType`; this file transports it from `Herm2 D`,
+for an abstract composition algebra `D`, to the Hermitian `2 × 2` matrices with entries in `coef k`.
 
 References: N. H. Kuiper, *Minimal total absolute curvature for immersions*, Invent. Math. 10
-(1970), Lemma 5B; A. Hurwitz, *Über die Composition der quadratischen Formen von beliebig vielen
-Variablen*, Nachr. Ges. Wiss. Göttingen (1898).
+(1970), Lemma 5B; A. Hurwitz, *Ueber die Composition der quadratischen Formen von beliebig vielen
+Variabeln*, Nachr. Ges. Wiss. Göttingen (1898).
 -/
 
 @[expose] public section
@@ -75,9 +76,10 @@ theorem range_colLin (e : CoefEmb D d) : Set.range (colLin e) = Col 2 d := by
 theorem herm2Equiv_coe (e : CoefEmb D d) (h : Herm2 D) :
     ((herm2Equiv e h : hermSub 2 d) : Mat 2) = toMat2 e h := rfl
 
-/-- **Transport of a `J`-form to the matrix carrier.** If `q = χ₀ ∘ J ∘ σ₀` for linear
-isomorphisms `σ₀ : ℝ^m ≃ D²` and `χ₀ : Herm2 D ≃ W`, and `m = 2k`, then `D` has dimension `k`
-and the same identity holds with the columns `Col 2 k` and the Hermitian matrices `Herm 2 k`. -/
+/-- **Transport of a `J`-form to the matrices over `Coef` (pairs of quaternions).** If
+`q = χ₀ ∘ J ∘ σ₀` for linear isomorphisms `σ₀ : ℝ^m ≃ D²` and `χ₀ : Herm2 D ≃ W`, and `m = 2k`, then
+`D` has dimension `k` and the same identity holds with the columns `Col 2 k` and the Hermitian
+matrices `Herm 2 k`. -/
 theorem caseBridge (hd : d = 1 ∨ d = 2 ∨ d = 4 ∨ d = 8) (e : CoefEmb D d) {m b k : ℕ}
     (hm : m = 2 * k) {W : Submodule ℝ (U b)} (q : U m → U b) (σ₀ : U m ≃ₗ[ℝ] D × D)
     (χ₀ : Herm2 D ≃ₗ[ℝ] W) (hq : ∀ v, q v = (χ₀ (J (σ₀ v)) : U b)) :

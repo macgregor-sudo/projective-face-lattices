@@ -3,16 +3,17 @@ module
 public import ProjectiveFaces.Reverse.Basic
 
 /-!
-# Affine copies of the order-three models: the family of supports
+# Affine copies of the order-three models: the family `E` of supporting functionals
 
 Keep the affine isomorphism `f, g` of `K ⊆ ℝ^N` (full affine hull) with `S₃(D)` and an interior
-point `c`. For a trace-one idempotent `R` the affine function `x ↦ ⟨f x, R⟩ / ⟨f c, R⟩` is a
-normalized supporting functional vanishing at the two other idempotents of a frame through `R`;
-conversely every member of the family `E` is of this form (`ModelFaces.support_eq`). So `E` is the
-image of the idempotents under the smooth map `Ψ`, with a smooth left inverse built from a linear
-left inverse of `R ↦ ⟨f ·, R⟩` and the pivot inverse, which is invariant under positive scaling.
-Two distinct extreme points share the support of the idempotent orthogonal to both
-(`ModelFaces.join`).
+point `c`. Let `E` be the family of normalized supporting functionals with two distinct zeros among
+the extreme points. For a trace-one idempotent `R` the affine function `x ↦ ⟨f x, R⟩ / ⟨f c, R⟩` is
+a normalized supporting functional vanishing at the two other idempotents of a Jordan frame through
+`R`; conversely every member of the family `E` is of this form (`ModelFaces.support_eq`). So `E` is
+the image of the idempotents under the smooth map `Ψ`, with a smooth left inverse built from a
+linear left inverse of `R ↦ ⟨f ·, R⟩` and the inverse of an idempotent chart, which is invariant
+under nonzero scaling. Two distinct extreme points share the supporting functional of the idempotent
+orthogonal to both (`ModelFaces.join`).
 
 Reference: the paper's converse part of Theorem 6.1, with Lemma 2.7(i)–(iii).
 -/
@@ -119,7 +120,7 @@ theorem den_pos (h : Allowed 3 d) {c : U N} (hc : c ∈ interior K) {R : Mat 3}
   · rw [affEval_Λ, Pf.hfg R (pkg.idem_subset_st hR)]
     exact (hinner_self_pos (idem_ne_zero Pf hR)).ne'
 
-/-- The family of supports is the image of the trace-one idempotents under `Ψ`. -/
+/-- The family `E` is the image of the trace-one idempotents under `Ψ`. -/
 theorem family_eq (h : Allowed 3 d) (hfull : affineSpan ℝ K = ⊤) {c : U N}
     (hc : c ∈ interior K) : supportFamily K c = Pf.Ψ c '' Idem 3 d := by
   have pkg := allowedPackage h
@@ -216,7 +217,7 @@ theorem Λinv_Λ (h : Allowed 3 d) {R : Mat 3} (hR : R ∈ Herm 3 d) : Pf.Λinv 
 
 end Pres
 
-/-- The pivot inverse is unchanged by a nonzero scaling. -/
+/-- The inverse `pivotInv` of an idempotent chart is unchanged by a nonzero scaling. -/
 theorem pivotInv_smul (k : Fin 3) {t : ℝ} (ht : t ≠ 0) (x : Mat 3) :
     pivotInv (d := d) k (t • x) = pivotInv k x := by
   funext j
@@ -231,7 +232,7 @@ namespace Pres
 variable (Pf : Pres d N K)
 include Pf
 
-/-- The family of supports is an embedded `C^j` submanifold of dimension `2d`. -/
+/-- The family `E` is an embedded `C^j` submanifold of dimension `2d`. -/
 theorem embedded_family (h : Allowed 3 d) (hfull : affineSpan ℝ K = ⊤) {c : U N}
     (hc : c ∈ interior K) (j : WithTop ℕ∞) (hj : 1 ≤ j) :
     Embedded j (supportFamily K c) (2 * d) := by
@@ -302,7 +303,7 @@ theorem embedded_family (h : Allowed 3 d) (hfull : affineSpan ℝ K = ⊤) {c : 
         exact this.2) (mem_univ s)
   exact this
 
-/-- The family of supports is compact and connected. -/
+/-- The family `E` is compact and connected. -/
 theorem family_compact_connected (h : Allowed 3 d) (hfull : affineSpan ℝ K = ⊤) {c : U N}
     (hc : c ∈ interior K) :
     IsCompact (supportFamily K c) ∧ IsConnected (supportFamily K c) := by

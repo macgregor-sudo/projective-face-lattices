@@ -5,26 +5,27 @@ public import ProjectiveFaces.Chords
 public import ProjectiveFaces.TwoCentre
 
 /-!
-# Moving quadrics on a patch (proof of Theorem 7.1)
+# Quadratic forms on a patch (proof of Theorem 7.1)
 
 Setting: the extreme points `M` of a compact convex body `K ⊆ ℝ^N` with full affine hull form a
 compact connected embedded `C²` manifold whose second fundamental form has type `D`
-(`d = 2, 4, 8`) on the first normal space at every point. By the reduction lemma (Lemma 7.4,
-`Reduction.smoothReduction`) `N = 3d + 2`, `M` is smooth and every nonempty relatively open part
+(`d = 2, 4, 8`) on the first normal space at every point. By Lemma 7.4
+(`Reduction.smoothReduction`) `N = 3d + 2`, `M` is smooth and every nonempty relatively open part
 of `M` spans `ℝ^N`.
 
-Here we produce the cover of `M` by patches required by the two-centre lemma (Lemma 6.5,
-`TwoCentre.twoCentre`). Around each point take a smooth local graph `f`. Its Hessian `D²f(a)` has
-model type `D` at every base point `a` and its values fill the whole normal space (`b = d + 2`).
-The chord lemma (Lemma 7.6, `Chords.chords`) gives a smaller patch on which every projected chord
-`f c − f a − Df(a)(c − a)` lies on a line `ℝ D²f(a)(x, x)`. In the chart re-centred at the image of
-`a` (`Graph.recentre`) the normal coordinate of a point of the patch is exactly this projected
-chord. The determinant form `β`, transported by the model coordinates at `a`, is a nondegenerate
-quadratic form on the normal space vanishing on every `D²f(a)(x, x)`, since `det J(s) = 0`;
-hence it vanishes on the image of the patch. These are the moving quadrics of the paper's proof.
+Here we produce the cover of `M` by patches required by Lemma 6.5 (two centres of
+projection, `TwoCentre.twoCentre`). Around each point take a smooth local graph `f`. Its Hessian
+`D²f(a)` has model type `D` at every base point `a`: it has type `D` and its values span the whole
+normal space (`b = d + 2`). The chord lemma (Lemma 7.6, `Chords.chords`) gives a smaller patch on
+which every projected chord `f c − f a − Df(a)(c − a)` lies on a line `ℝ D²f(a)(x, x)`. In the chart
+recentred at the image of `a` (`Graph.recentre`) the normal coordinate of a point of the patch is
+exactly this projected chord. The determinant form `β`, transported by the model coordinates at `a`,
+is a nondegenerate quadratic form on the normal space vanishing on every `D²f(a)(x, x)`, since
+`det J(s) = 0`; hence it vanishes on the image of the patch. These are the forms on the quotients
+`V / T̂_q` in Lemma 6.5.
 
 Reference for the determinant identity: J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. 39
-(2002), §3.4 (`det (s s*) = 0` for a column `s` over a normed division algebra).
+(2002), §3.3 (`det (s s*) = 0` for a column `s` over a normed division algebra).
 -/
 
 @[expose] public section
@@ -127,7 +128,7 @@ theorem modelAlong (e : CoefEmb D d) (hd : d = 2 ∨ d = 4 ∨ d = 8) {N m b : �
     ext u v; simp
   rwa [heq] at hmt
 
-/-- The normal coordinate of a point in the re-centred chart is the projected chord. -/
+/-- The normal coordinate of a point in the recentred chart is the projected chord. -/
 theorem recentre_normal {N m b : ℕ} (x : U N) (A : U N ≃L[ℝ] U m × U b) (f : U m → U b)
     (a c : U m) :
     ((A.trans (shearEquiv (fderiv ℝ f a))) (graphParam x A f c - graphParam x A f a)).2 =
@@ -139,11 +140,11 @@ theorem recentre_normal {N m b : ℕ} (x : U N) (A : U N ≃L[ℝ] U m × U b) (
   rw [h1, ContinuousLinearEquiv.trans_apply, ContinuousLinearEquiv.apply_symm_apply]
   rfl
 
-/-- **The patch cover.** Under the conclusions of the reduction lemma (`N = 3d + 2`, `M`
+/-- **The patch cover.** Under the conclusions of Lemma 7.4 (`N = 3d + 2`, `M`
 smooth, every nonempty relatively open part spans), every point of `M` lies in a patch in the
-sense of the two-centre lemma: a relatively open part of `M` carrying a model chart at its centre
-and, at every point `q` of it, a nondegenerate quadratic form on the normal space at `q` vanishing
-on the image of the patch. -/
+sense of Lemma 6.5: a relatively open part of `M` with a `CentreChart` at its centre (a `C²` local
+graph with leading term `J`) and, at every point `q` of `M` near the centre, a nondegenerate
+quadratic form on the normal space at `q` vanishing on the image of the patch. -/
 theorem patchCover (e : CoefEmb D d) (hd : d = 2 ∨ d = 4 ∨ d = 8) {N : ℕ} {M : Set (U N)}
     (hN : N = 3 * d + 2) (m : ℕ) (hM : Embedded ∞ M m) (htype : ∀ p ∈ M, SecondFormType M p d)
     (hspan : ∀ O : Set (U N), IsOpen O → (O ∩ M).Nonempty → affineSpan ℝ (O ∩ M) = ⊤) :
@@ -166,7 +167,7 @@ theorem patchCover (e : CoefEmb D d) (hd : d = 2 ∨ d = 4 ∨ d = 8) {N : ℕ} 
     have heq : O' ∩ (O ∩ M) = (O' ∩ O) ∩ M := (Set.inter_assoc _ _ _).symm
     rw [heq] at hne ⊢
     exact hspan _ (hO'.inter hOo) hne
-  · -- the model chart at the centre
+  · -- the `CentreChart` at the centre
     obtain ⟨σ, χ, hσ, hσr, hχ, hχr, hJ⟩ := hessType_of_graph hG2 htype hG.2.1
     have hval := (hmod 0 hG.2.1).1
     refine ⟨m, b, f, ⟨A, Ω, W, hG2⟩, σ, (1 / 2 : ℝ) • χ, hσ, hσr, ?_, ?_, ?_⟩
@@ -185,7 +186,7 @@ theorem patchCover (e : CoefEmb D d) (hd : d = 2 ∨ d = 4 ∨ d = 8) {N : ℕ} 
     · intro s
       rw [LinearMap.smul_apply, hJ]
       rfl
-  · -- the moving quadrics
+  · -- the quadratic forms at the points near the centre
     have hmem : M ∩ O ∈ 𝓝[M] x := inter_mem_nhdsWithin M (hOo.mem_nhds hxO)
     filter_upwards [hmem] with q hq
     obtain ⟨hqM, hqW, hqU⟩ := hq

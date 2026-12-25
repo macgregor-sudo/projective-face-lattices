@@ -11,10 +11,10 @@ perturbation `ε u₁⁴ (E₂₃ + E₃₂)` is, in this numbering, `ε u₀⁴
 `M_ε` is the image of the unit sphere `S² ⊂ ℝ³` under
 `Y(u) = (u₀², u₁², u₀u₁, u₀u₂, u₁u₂ + ε u₀⁴)`, and `K_ε` is its convex hull in `ℝ⁵`.
 
-This file: the polynomial diffeomorphism `x ↦ x + ε x₀² e₄` carrying the unperturbed surface (the
-extreme points of `St₃(ℝ)` in these coordinates) onto `M_ε`; the exposing affine functions
-`f_w`; compactness, connectedness and the affine span of `K_ε`; and the homogeneous extension
-`Ŷ(u) = Y(u/|u|)`.
+This file: the polynomial diffeomorphism `x ↦ x + ε x₀² e₄` carrying the unperturbed surface (in
+these coordinates the extreme points of `S₃(ℝ)`, as the paper notes; not proved here) onto `M_ε`;
+the exposing affine functions `f_w`; compactness, connectedness and the affine hull of `K_ε`; and
+the homogeneous extension `Ŷ(u) = Y(u/|u|)`.
 -/
 
 @[expose] public section
@@ -49,7 +49,7 @@ def yhat (ε : ℝ) (u : U 3) : U 5 :=
   ![u 0 ^ 2 / rr u, u 1 ^ 2 / rr u, u 0 * u 1 / rr u, u 0 * u 2 / rr u,
     u 1 * u 2 / rr u + ε * u 0 ^ 4 / rr u ^ 2]
 
-/-- The exposing affine function `f_w(Y) = 1 − wᵀYw + 2ε w₁w₂(2w₀²Y₀₀ − w₀⁴)`, as the pair
+/-- The affine function `f_w(Y) = 1 − wᵀYw + 2ε w₁w₂(2w₀²Y₀₀ − w₀⁴)`, exposing `Y(w)`, as the pair
 (constant term, linear part) in the coordinates above. -/
 def expo (ε : ℝ) (w : U 3) : ℝ × U 5 :=
   (1 - w 2 ^ 2 - 2 * ε * w 1 * w 2 * w 0 ^ 4,
@@ -80,7 +80,7 @@ theorem continuous_shift (ε : ℝ) : Continuous (shift ε) := by
   refine continuous_pi fun i => ?_
   fin_cases i <;> simp <;> fun_prop
 
-/-! ### The Frobenius identity and the exposing functions -/
+/-! ### The Frobenius identity and the functions `f_w` -/
 
 /-- `‖uuᵀ − wwᵀ‖²_F = |u|⁴ + |w|⁴ − 2 (u · w)²`, written out. -/
 theorem frob (u w : U 3) :
@@ -101,7 +101,7 @@ theorem dot_sq_le {u w : U 3} (hu : rr u = 1) (hw : rr w = 1) : dot3 u w ^ 2 ≤
     sq_nonneg (u 2 ^ 2 - w 2 ^ 2), sq_nonneg (u 0 * u 1 - w 0 * w 1),
     sq_nonneg (u 0 * u 2 - w 0 * w 2), sq_nonneg (u 1 * u 2 - w 1 * w 2)]
 
-/-- On `M_ε` the exposing function takes the values `1 − (u·w)² − 2ε w₁w₂ (u₀² − w₀²)²`. -/
+/-- On `M_ε` the function `f_w` takes the values `1 − (u·w)² − 2ε w₁w₂ (u₀² − w₀²)²`. -/
 theorem affEval_expo (ε : ℝ) (w : U 3) {u : U 3} (hu : rr u = 1) :
     affEval (expo ε w) (ymap ε u) =
       1 - dot3 u w ^ 2 - 2 * ε * w 1 * w 2 * (u 0 ^ 2 - w 0 ^ 2) ^ 2 := by
@@ -110,7 +110,7 @@ theorem affEval_expo (ε : ℝ) (w : U 3) {u : U 3} (hu : rr u = 1) :
   simp
   linear_combination (w 2 ^ 2) * hu
 
-/-- The lower bound `(1 − 2|ε|)(1 − (u·w)²)` for the values of the exposing function. -/
+/-- The lower bound `(1 − 2|ε|)(1 − (u·w)²)` for the values of `f_w`. -/
 theorem expo_lower (ε : ℝ) {u w : U 3} (hu : rr u = 1) (hw : rr w = 1) :
     (1 - 2 * |ε|) * (1 - dot3 u w ^ 2) ≤ affEval (expo ε w) (ymap ε u) := by
   rw [affEval_expo ε w hu]

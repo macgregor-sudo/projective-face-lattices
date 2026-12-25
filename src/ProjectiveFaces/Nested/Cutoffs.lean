@@ -11,7 +11,7 @@ public import ProjectiveFaces.LocalSmooth.Leibniz
 
 * `norm_fwdDiff_iter_le_of_iteratedFDeriv`: the iterated mean value inequality
   `‖δ_h^k f₀ (y)‖ ≤ ‖h‖^k sup ‖D^k f₀‖` for a smooth map.
-* `exists_scaled_cutoff`: near a ball of radius between `ρ` and `2ρ`, a smooth cutoff
+* `exists_scaled_cutoff`: for radii `ρ ≤ r' < R' ≤ 2ρ` with `R' - r' ≤ 1`, a smooth cutoff
   `χ = σ((R'² - ‖y - x₀‖²)/(R'² - r'²))`, with `σ` the smooth transition function, equal to `1` on
   `closedBall x₀ r'`, supported in `closedBall x₀ R'`, with values in `[0, 1]` and
   `‖D^a χ‖ ≤ C (R' - r')^(-a)` for `a ≤ m`, where `C` depends only on `x₀`, `ρ` and `m`.

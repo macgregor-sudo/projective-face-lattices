@@ -20,8 +20,7 @@ namespace ProjectiveFaces.Supports
 open Set ProjectiveFacesTargets
 open scoped ContDiff
 
-/-- An affine copy of a nonempty compact convex set in a finite-dimensional space is nonempty,
-compact and convex. -/
+/-- A nonempty affine copy of `S₃(D)` is nonempty, compact and convex. -/
 theorem affIso_body {N d : ℕ} (h : Allowed 3 d) {K : Set (U N)} (hiso : AffIsoOn K (St 3 d))
     (hKne : K.Nonempty) : K.Nonempty ∧ IsCompact K ∧ Convex ℝ K := by
   obtain ⟨f, g, hf, hg, hgf, hfg⟩ := hiso

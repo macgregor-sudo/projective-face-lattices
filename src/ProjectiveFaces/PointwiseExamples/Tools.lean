@@ -10,7 +10,6 @@ public import ProjectiveFaces.Faces.Support
 * `unitSphere n`: the unit sphere of `ℝⁿ` for the Euclidean norm (written with coordinates).
 * Extreme points of the convex hull of a compact set each of whose points is exposed by an
   affine function (`extremePoints_hull`).
-* Second derivative from a quadratic Taylor expansion (`secondDeriv_of_isLittleO`).
 -/
 
 @[expose] public section
@@ -145,7 +144,7 @@ theorem dual_apply_two (e : Module.Dual ℝ (U 2)) (x : U 2) :
     ext i; fin_cases i <;> simp]
   simp [map_add, map_smul]
 
-/-- If every standard basis vector lies in the vector span, the affine span is everything. -/
+/-- If every standard basis vector lies in the vector span, the affine hull is everything. -/
 theorem affineSpan_eq_top_of_single {N : ℕ} {S : Set (U N)} (hne : S.Nonempty)
     (h : ∀ j, (Pi.single j 1 : U N) ∈ vectorSpan ℝ S) : affineSpan ℝ S = ⊤ := by
   rw [AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty ℝ (U N) (U N) hne,

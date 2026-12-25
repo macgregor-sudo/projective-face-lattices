@@ -11,9 +11,9 @@ off `L₁₂` has a unique representative
   `φ(x, y) = q_X(x) (1, e 0) + q_Y(y) (1, e 1) + (1, e 2) + x + y + μ(x, y)`
 
 with `(x, y) ∈ X × Y`, every pair occurs, and `μ : X × Y → Z` is bilinear (`bilinear_core`). As in
-the paper, the point for `(x, y)` is the meet of the line faces `e₂σ_x` and `e₁τ_y`, its readings
-through the deletion maps are `s_x` and `t_y`, and linearity in `y` (resp. `x`) comes from the
-injectivity of `P₁` on the lifted span of `e₂σ_x` (resp. of `P₂` on that of `e₁τ_y`).
+the paper, the point for `(x, y)` is the meet of the line faces `e₂σ_x` and `e₁τ_y`, its images
+under the projections `P₂` and `P₁` are `s_x` and `t_y`, and linearity in `y` (resp. `x`) comes from
+the injectivity of `P₁` on the lifted span of `e₂σ_x` (resp. of `P₂` on that of `e₁τ_y`).
 -/
 
 @[expose] public section
@@ -54,7 +54,7 @@ theorem eq_of_mem_two_lines {L L' : Set V} (hL : IsLineFace K L) (hL' : IsLineFa
   rw [hm] at ha hb
   exact ha.trans hb.symm
 
-/-- A vector of `E_K` with known readings through `P₂` and `P₁` and `a₃ = 1`. -/
+/-- A vector of `E_K` with known images under `P₂` and `P₁` and `a₃ = 1`. -/
 theorem decomp_of_readings {r : ℝ × V} (hr : r ∈ spanLift K) {c c' : ℝ} {x y : ℝ × V}
     (hx : x ∈ sideSpace K h e 1) (hy : y ∈ sideSpace K h e 0)
     (h1 : deletion K h e 1 r = c • liftPt (e 0) + liftPt (e 2) + x)

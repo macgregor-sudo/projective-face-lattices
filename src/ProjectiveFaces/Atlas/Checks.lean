@@ -5,11 +5,12 @@ public import ProjectiveFaces.Atlas.Sign
 public import ProjectiveFaces.Minors.Checks
 
 /-!
-# Checks for the pivot atlas and the polynomial continuation
+# Checks for the charts `P_kk > 0` and the polynomial continuation
 
 Non-vacuity: every main statement of `AnalyticContinuation` and `Atlas` is applied to concrete data
 satisfying all its hypotheses (the octonionic plane `(3, 8)` or the real plane `(3, 1)`, the open
-set of all matrices, the identity map, the trace-one idempotents themselves as the extreme set).
+set of all matrices, the identity map, the trace-one idempotents themselves as the
+set of extreme points).
 Boundary cases: the dimension `(n - 1) d` at order one is `0` (no truncated subtraction, since
 `Allowed` forces `n ≥ 1`), the chart normalizer `tr(ξξ*)` is at least one, and the empty set is
 excluded from the continuation hypothesis by the nonemptiness assumption (without it the
@@ -44,7 +45,8 @@ empty set. -/
 example : ¬ ∀ x : Fin 1 → ℝ, (fun _ : Fin 1 → ℝ => (1 : ℝ)) x = 0 := by
   intro h; simpa using h 0
 
-/-- `pivotContinue` and `openSpan` apply at `(3, 8)` with `W` all matrices. -/
+/-- `openSpan` applies at `(3, 8)` with `W` all matrices. In the example after this one
+`pivotContinue` applies at `(3, 1)`, again with `W` all matrices. -/
 example : Submodule.span ℝ (Idem 3 8 ∩ univ) = hermSub 3 8 :=
   openSpan allowed38 isOpen_univ ⟨_, e00_idem allowed38, mem_univ _⟩
 
@@ -58,7 +60,7 @@ example : ∀ A : hermSub 3 8, (A : Mat 3) ∈ rankOne 3 8 →
   minorsContinue allowed38 LinearMap.id isOpen_univ ⟨_, e00_idem allowed38, mem_univ _⟩
     fun A hA => ⟨1, A, hA.1, (one_smul ℝ _).symm⟩
 
-/-- The pivot atlas at `(3, 8)`: the octonionic projective plane has dimension `16`. -/
+/-- The charts `P_kk > 0` at `(3, 8)`: the octonionic projective plane has dimension `16`. -/
 example : Embedded ⊤ (Idem 3 8) 16 := (pivotAtlas allowed38).2.2.1 ⊤
 
 /-- At order one the trace-one idempotents form a manifold of dimension `0`. -/

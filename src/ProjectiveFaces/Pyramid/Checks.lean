@@ -4,13 +4,13 @@ public import ProjectiveFaces.Pyramid.Main
 public import ProjectiveFaces.CompactLines.Checks
 
 /-!
-# Checks for the pyramid proposition
+# Checks for Proposition 2.3
 
 * Non-vacuity: the triangle (the standard simplex in `ℝ³`) is compact, convex, of positive
   dimension and satisfies (a) and (b); its faces do not form a projective plane, so by
   `midpointMeetIff` it is a pyramid over a strictly convex body (`triangle_isPyramid`). This
   exhibits witnesses for the hypotheses of every main statement.
-* Junk check (dimension zero): a single point satisfies (a) and (b) vacuously but is neither a
+* Degenerate case (dimension zero): a single point satisfies (a) and (b) vacuously but is neither a
   projective plane of faces nor a pyramid (`point_conditions`, `point_not_planeFaces`,
   `point_not_pyramid`), so the hypothesis of positive dimension cannot be dropped.
 -/
@@ -55,7 +55,7 @@ theorem triangle_not_planeFaces : ¬ PlaneFaces T := by
   have hjk : j ≠ k := fun e => hyz (e ▸ rfl)
   fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
 
-/-- The triangle is a pyramid over a strictly convex body (a segment), as the pyramid proposition
+/-- The triangle is a pyramid over a strictly convex body (a segment), as Proposition 2.3
 predicts. -/
 theorem triangle_isPyramid : ∃ B a, IsStrictBody B ∧ IsPyramid T B a :=
   ((midpointMeetIff T_isCompact T_convex triangle_dim).mp triangle_conditions).resolve_left

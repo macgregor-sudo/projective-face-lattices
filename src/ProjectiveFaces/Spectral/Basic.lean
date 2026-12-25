@@ -5,18 +5,18 @@ public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
-# Frames, and the positive cone from a spectral package
+# Jordan frames, and the positive cone from a spectral package
 
-For the Hermitian models `Herm n d` of the shared carrier:
+For the spaces `Herm n d` of Hermitian matrices over `Coef` (pairs of quaternions):
 
-* `hone n` is the identity matrix (unit `cone` on the diagonal; the default `1` of `Mat n` uses the
-  componentwise unit of pairs and is never used);
+* `hone n` is the identity matrix (the unit `(1, 0)` of the coefficients, `cone` in Lean, on the
+  diagonal; the default `1` of `Mat n` uses the componentwise unit of pairs and is never used);
 * `IsFrame n d P`: `P 0, …, P (n-1)` are trace-one idempotents of `Herm n d`, pairwise orthogonal
   for the Jordan product, with sum the identity (a Jordan frame);
 * `SpectralPackage n d` collects the facts proved separately for each model: the Jordan product
-  preserves `Herm n d`, every Hermitian matrix is `∑ tᵢ Pᵢ` over a frame, the positive cone is a
-  convex cone containing the trace-one idempotents, its elements pair nonnegatively with them, and
-  idempotents orthogonal for the pairing are orthogonal for the Jordan product.
+  preserves `Herm n d`, every Hermitian matrix is `∑ tᵢ Pᵢ` over a Jordan frame, the positive cone
+  is a convex cone containing the trace-one idempotents, its elements pair nonnegatively with them,
+  and idempotents orthogonal for the pairing are orthogonal for the Jordan product.
 
 From a package we derive, for that model: positivity iff nonnegative spectral coefficients, the
 positive cone as the nonnegative combinations of trace-one idempotents and as the dual of those
@@ -125,7 +125,7 @@ theorem continuous_htr : Continuous (htr : Mat n → ℝ) :=
 theorem isClosed_herm : IsClosed (Herm n d) :=
   (hermSub n d).isClosed_of_finiteDimensional
 
-/-! ### Frames -/
+/-! ### Jordan frames -/
 
 theorem idem_herm {P : Mat n} (hP : P ∈ Idem n d) : P ∈ Herm n d := hP.1
 
@@ -192,7 +192,7 @@ theorem mem_posCone_iff_frame {A : Mat n} {t : Fin n → ℝ} {P : Fin n → Mat
   refine ⟨fun h i => ?_, fun h => hA ▸ pkg.sum_mem _ _ _ (fun i _ => h i) fun i _ => hP.1 i⟩
   rw [← hP.hinner_sum_eq t i, ← hA]; exact pkg.pair_nonneg A h _ (hP.1 i)
 
-/-- Every positive element is `∑ tᵢ Pᵢ` over a frame with all `tᵢ ≥ 0`. -/
+/-- Every positive element is `∑ tᵢ Pᵢ` over a Jordan frame with all `tᵢ ≥ 0`. -/
 theorem spectral_pos {A : Mat n} (hA : A ∈ PosCone n d) :
     ∃ (t : Fin n → ℝ) (P : Fin n → Mat n), IsFrame n d P ∧ A = ∑ i, t i • P i ∧ ∀ i, 0 ≤ t i := by
   obtain ⟨t, P, hP, rfl⟩ := pkg.spectral A hA.1

@@ -8,8 +8,8 @@ public import ProjectiveFaces.Charts.Bilinear
 `bilinearChart` is Proposition 4.2 of the paper for a triangle `e` (the paper's `e₁, e₂, e₃` are
 `e 0, e 1, e 2`; its `X, Y, Z` are `sideSpace K h e 1, 0, 2`):
 
-* (i) the side charts `q_X` of `L₁₃ = side K e 1` (pole `e 0`) and `q_Y` of `L₂₃ = side K e 0`
-  (pole `e 1`), both normalized by `a₃ = 1`;
+* (i) the side charts `q_X` of `L₁₃ = side K e 1` (for its points other than `e 0`) and `q_Y` of
+  `L₂₃ = side K e 0` (for its points other than `e 1`), both normalized by `a₃ = 1`;
 * (ii) the representatives `φ(x, y)` of the extreme points off `L₁₂ = side K e 2`, with `μ`
   bilinear.
 
@@ -83,8 +83,8 @@ theorem bilinearChart {e : Fin 3 → V} (hT : IsTriangle K e) :
 
 * interchanging `e₁` and `e₃` (here `e 0` and `e 2`): the extreme points off `L₂₃ = side K e 0`
   have unique representatives with `a₁ = 1`,
-  `q'_X(x) (1, e 2) + q_Z'(z) (1, e 1) + (1, e 0) + x + z + ν(x, z)`, `(x, z) ∈ X × Z`, for a bilinear
-  map `ν : X × Z → Y`, and every pair occurs;
+  `q_X'(x) (1, e 2) + q_Z'(z) (1, e 1) + (1, e 0) + x + z + ν(x, z)`, `(x, z) ∈ X × Z`, for some
+  functions `q_X'`, `q_Z'` and a bilinear map `ν : X × Z → Y`, and every pair occurs;
 * interchanging `e₂` and `e₃` (here `e 1` and `e 2`): the extreme points of `L₁₂ = side K e 2` other
   than `e 0`, normalized by `a₂ = 1`, are the vectors `q_Z(z) (1, e 0) + (1, e 1) + z`, one for each
   `z ∈ Z`, where `q_Z(0) = 0` and `q_Z > 0` elsewhere. -/

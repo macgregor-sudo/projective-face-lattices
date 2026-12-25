@@ -9,9 +9,10 @@ public import ProjectiveFaces.MomentCurve.Main
 `rankBoundary` (Example 8.7): for `𝕜 = ℝ` or `ℂ` and `c = I/4`, the normalized nonnegative
 functionals are `ρ ↦ Re tr (P ρ)` with `P` positive semidefinite of trace four; such a
 functional vanishes at the pure state `ξ ξ*` exactly when `P ξ = 0`, and a positive definite `P`
-vanishes at no state. The family `E` is the compact set of such `P` with an orthonormal pair in
-the kernel (rank one or two), condition (a) holds, and `E` is not a `C¹` manifold without
-boundary at `4 e₀ e₀*` in any dimension.
+vanishes at no state (element of the state space).
+The family `E` is the compact set of such `P` with an orthonormal pair in
+the kernel (rank one or two), hypothesis (a) of Theorem 6.1 holds, and `E` is not a `C¹` manifold
+without boundary at `4 e₀ e₀*` in any dimension.
 
 `properFamily` (Example 8.8): over `ℝ` the rank-one members `4 ψ ψᵀ` form a compact embedded
 smooth `3`-manifold (`ℝP³`) inside `E`, and already contain a common zero for every pair of

@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.Graph.Chart
 
 /-!
-# Tangent space, normal quotient, ambient graph map and re-centring
+# Tangent space, normal quotient, ambient graph map and recentring
 
 For a local graph `s ↦ p + A⁻¹ (s, f s)` of `M` at `p`:
 
@@ -211,7 +211,7 @@ theorem ambientGraph (h : IsGraphAt j M p A Ω f W) :
 
 end AmbientGraph
 
-/-! ### Re-centring at a nearby point -/
+/-! ### Recentring at a nearby point -/
 
 section Recentre
 
@@ -232,10 +232,10 @@ theorem shearEquiv_symm_apply (L : U m →L[ℝ] U b) (s : U m) (k : U b) :
 variable {j : WithTop ℕ∞} {M : Set X} {p : X}
   {A : X ≃L[ℝ] U m × U b} {Ω : Set (U m)} {f : U m → U b} {W : Set X}
 
-/-- **Re-centring a local graph.** If `f` is a `C^j` (`j ≥ 1`) local graph of `M` at `p` and
+/-- **Recentring a local graph.** If `f` is a `C^j` (`j ≥ 1`) local graph of `M` at `p` and
 `a ∈ Ω`, then at the nearby point `q = p + A⁻¹(a, f a)` of `M` the set `M` is the graph of
 `f_a(s) = f(a + s) - f(a) - Df(a) s` over the same tangent plane, after the shear
-`(s, k) ↦ (s, k - Df(a) s)`, on the translated domain and the same window. -/
+`(s, k) ↦ (s, k - Df(a) s)`, on the translated domain and the same open set `W`. -/
 theorem recentre (hj : 1 ≤ j) (h : IsGraphAt j M p A Ω f W) {a : U m} (ha : a ∈ Ω) :
     IsGraphAt j M (graphParam p A f a) (A.trans (shearEquiv (fderiv ℝ f a)))
       ((fun s => a + s) ⁻¹' Ω) (fun s => f (a + s) - f a - fderiv ℝ f a s) W := by
@@ -270,7 +270,7 @@ theorem recentre (hj : 1 ≤ j) (h : IsGraphAt j M p A Ω f W) {a : U m} (ha : a
     · rintro ⟨s, hs, rfl⟩
       exact ⟨a + s, hs, (key s).symm⟩
 
-/-- The re-centred graph functions depend jointly smoothly on the base point:
+/-- The recentred graph functions depend jointly smoothly on the base point:
 `(a, s) ↦ f(a + s) - f(a) - Df(a) s` is `C^n` wherever `a, a + s ∈ Ω`, for `n + 1 ≤ j` (one
 derivative is spent on `Df(a)`). -/
 theorem recentre_contDiffOn {n : WithTop ℕ∞} (hn : n + 1 ≤ j) (h : IsGraphAt j M p A Ω f W) :

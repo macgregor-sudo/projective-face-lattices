@@ -13,13 +13,13 @@ public import ProjectiveFaces.Canonical.Local
   identities hold in all of `Coef`: `Jmap s` is Hermitian, `Jmap s ∘ Jmap s = |s|² Jmap s`
   (`jprod_Jmap_self`) and `htr (Jmap s) = |s|²`.
 * `herm2Equiv`: for an embedding `e : CoefEmb D d` of a composition algebra, the real-linear
-  equivalence of the two-by-two carrier `Herm2 D = ℝ × ℝ × D`, `(a, b, z) ↦ [[a, z̄], [z, b]]`,
+  equivalence of the space `Herm2 D = ℝ × ℝ × D`, `(a, b, z) ↦ [[a, z̄], [z, b]]`,
   with `Herm 2 d`. It carries `J` to `Jmap` (`toMat2_J`: the `(1,0)` entry of `Jmap` is
   `s₁ s̄₀`, matching `J (x, y) = (|x|², |y|², y x̄)`), the trace `tr` to `htr`, the pairing to
   `a a' + b b' + 2⟨z, z'⟩`, and satisfies `A² = (tr A) A - (det A) I` (`mmul_toMat2_self`).
 
-Reference: J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. 39 (2002), §3.4 (the
-two-by-two octonionic Hermitian matrices, the projector `s s*` for a unit column, and the
+Reference: J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. 39 (2002), §3.1 (the
+projector `s s*` for a unit column) and §3.3 (the two-by-two octonionic Hermitian matrices and the
 identification of `Herm₂(𝕆)` with a spin factor).
 -/
 
@@ -107,8 +107,9 @@ theorem quadForm_Jmap_nonneg {s ξ : Fin 2 → Coef} (hs : ∀ i, s i ∈ coef 4
     ring
   rw [key, Quaternion.star_mul_self]; simp [Quaternion.normSq_nonneg]
 
-/-- **Rank-one rays** (paper, Section 2): for `d = 1, 2, 4, 8` and a column `s` with entries in
-`coef d`, `s s*` is positive, and for `|s₀|² + |s₁|² = 1` it is a trace-one idempotent. -/
+/-- **Rank-one rays** (the paper's `J(s)`, Section 6, before Proposition 6.3): for `d = 1, 2, 4, 8`
+and a column `s` with entries in `coef d`, `s s*` is positive, and for `|s₀|² + |s₁|² = 1` it is a
+trace-one idempotent. -/
 theorem rankRay {d : ℕ} (hd : d = 1 ∨ d = 2 ∨ d = 4 ∨ d = 8) {s : Fin 2 → Coef}
     (hs : s ∈ Col 2 d) :
     Jmap s ∈ PosCone 2 d ∧ (csq (s 0) + csq (s 1) = 1 → Jmap s ∈ Idem 2 d) := by
@@ -132,7 +133,7 @@ theorem rankRay {d : ℕ} (hd : d = 1 ∨ d = 2 ∨ d = 4 ∨ d = 8) {s : Fin 2 
     have h4 : d ≤ 4 := by omega
     exact quadForm_Jmap_nonneg (fun i => coef_mono h4 (hs i)) (fun i => coef_mono h4 (hξ i))
 
-/-! ### The bridge to `Herm2 D` -/
+/-! ### The equivalence with `Herm2 D` -/
 
 section Bridge
 

@@ -7,7 +7,7 @@ public import ProjectiveFaces.Faces.Support
 # Two incidence conditions and pyramids: definitions
 
 Let `K` be a compact convex set of positive dimension in a finite-dimensional real normed space,
-with extreme points `M`. This file names the two incidence conditions of the pyramid proposition
+with extreme points `M`. This file names the two incidence conditions of Proposition 2.3
 and the pyramids that occur in it.
 
 * `MidpointsInFrontier K`: (a) the midpoint of any two distinct extreme points lies in the
@@ -93,7 +93,7 @@ theorem exists_lineFace_of_mem_frontier (hKc : IsCompact K) (hKv : Convex ℝ K)
     ProjectiveFaces.Faces.exists_nonempty_maximal_face hKc hN hF hFc hFK
   exact ⟨L, ⟨⟨hLc, hL⟩, hLne, hLK, fun G hG hLG => hmax G hG.1 hG.2 hLG⟩, hFL hxF⟩
 
-/-- First step of the pyramid proposition: conditions (a) and (b), for a compact convex set of
+/-- First step of the proof of Proposition 2.3: conditions (a) and (b), for a compact convex set of
 positive dimension, give the incidence properties `LineAxioms K`. Two distinct extreme points
 `p, q` lie in the maximal proper face containing their midpoint. -/
 theorem lineAxioms_of (hKc : IsCompact K) (hKv : Convex ℝ K)

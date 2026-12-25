@@ -11,9 +11,9 @@ Let `f` be a `C²` local graph of `M_ε` at `p = Y(w)` and `e` a linear form on 
 with `e ∘ D²f(0) = 0`. Then `λ = e ∘ (normal coordinate)` satisfies `λ(x − p) = o(|x − p|²)` along
 `M_ε` (`graph_littleO`); along the curves `τ ↦ Ŷ(w + τv)` this makes the quartic
 `G(w + τv) = |w + τv|⁴ λ(Ŷ(w + τv) − p)` vanish to second order at `τ = 0` for every `v`, and
-`alg_pencil` gives `λ = 0`, hence `e = 0`. This is (iii); with `m = 2`, `b = 3` the pencil is all of
-`Sym₂`, which gives (i) with `k = 1` and (ii). Proposition 6.3 (`Pencil.pencilAtPoint`) then
-gives the second fundamental form type `ℝ`.
+`alg_pencil` gives `λ = 0`, hence `e = 0`. This is (iii); with `m = 2`, `b = 3` the pencil `𝓛_p` of
+Hessians is all of `Sym₂`, which gives (i) with `k = 1` and (ii). Proposition 6.3
+(`Pencil.pencilAtPoint`) then shows that the second fundamental form has type `ℝ`.
 -/
 
 @[expose] public section

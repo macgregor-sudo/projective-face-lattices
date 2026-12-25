@@ -22,7 +22,7 @@ theorem gives `∫ |e^{2πi⟨h,ξ⟩} - 1|^{2j} |û|² ≤ C ‖h‖^{2j}`. Sin
 `∫ |⟨e,ξ⟩|^{2j} |û|² < ∞` (monotone convergence). Summing over an orthonormal basis gives
 `∫ ‖ξ‖^{2j} |û|² < ∞` for all `j`, hence `‖ξ‖^n û ∈ L¹` for all `n` (Cauchy–Schwarz against
 `(1 + ‖ξ‖)^{-N}` with `2N > dim V`), and Fourier inversion together with differentiation under the
-integral sign shows that `u` is smooth. This is the classical argument behind the characterisation
+integral sign shows that `u` is smooth. This is the classical argument behind the characterization
 of Sobolev spaces by differences and the embedding `⋂ₖ Hᵏ ⊆ C^∞` (L. Hörmander, *The Analysis of
 Linear Partial Differential Operators I*, Section 7.9; E. M. Stein, *Singular Integrals and
 Differentiability Properties of Functions*, Chapter V, Section 4).

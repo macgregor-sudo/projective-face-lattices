@@ -12,7 +12,7 @@ property. If on the support of `η` the first difference `δ_h D²u (y) = D²u (
 `‖A δ_h D²u (y)‖ ≤ ε ‖δ_h D²u (y)‖ + κ ‖h‖` (this is what the equation gives near a point where the
 coefficient is frozen), then `∫ ‖η δ_h D²u‖² ≤ K ‖h‖²` with `K` independent of `h`.
 
-Proof: apply the frozen estimate `ProjectiveFaces.Plancherel.frozenL2_integral` to
+Proof: apply the constant-coefficient estimate `ProjectiveFaces.Plancherel.frozenL2_integral` to
 `w = η (u (· + h) - u)`; the commutator `D²w - η δ_h D²u` is `O(‖h‖)` pointwise with a compactly
 supported profile (`norm_hessian_smul_sub_le` and the mean value inequality), and the term
 `ε ‖η δ_h D²u‖` is absorbed into the left side.
@@ -44,7 +44,7 @@ theorem hessian_norm_bound {u : V → W} (hu : ContDiff ℝ 2 u) (huc : HasCompa
   exact ⟨K, hK0, fun y => by have := hK y; rw [Real.norm_eq_abs] at this; exact (le_abs_self _).trans this⟩
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ W] in
-/-- Bound on the first derivative of a compactly supported `C¹` map. -/
+/-- Bound on the first derivative of a compactly supported `C²` map. -/
 theorem fderiv_norm_bound {u : V → W} (hu : ContDiff ℝ 2 u) (huc : HasCompactSupport u) :
     ∃ K, 0 ≤ K ∧ ∀ y, ‖fderiv ℝ u y‖ ≤ K := by
   have hc : Continuous fun y => ‖fderiv ℝ u y‖ :=
@@ -57,7 +57,7 @@ theorem fderiv_norm_bound {u : V → W} (hu : ContDiff ℝ 2 u) (huc : HasCompac
 
 set_option maxSynthPendingDepth 3 in
 set_option maxHeartbeats 1000000 in
-/-- **Frozen-coefficient estimate for first differences.** -/
+/-- **Constant-coefficient estimate for first differences.** -/
 theorem firstOrder_core (A : (V →L[ℝ] V →L[ℝ] W) →L[ℝ] G)
     (hA : ∀ ξ : V →L[ℝ] ℝ, ξ ≠ 0 →
       Function.Injective fun c : W => A (ξ.smulRight (ξ.smulRight c))) :
@@ -112,7 +112,7 @@ theorem firstOrder_core (A : (V →L[ℝ] V →L[ℝ] W) →L[ℝ] G)
   set Iρ := ∫ y, ρ y ^ 2
   set Iη := ∫ y, η y ^ 2
   refine ⟨2 * (6 * C * κ ^ 2 * Iη + 6 * C * ‖A‖ ^ 2 * Iρ + 2 * Iρ), fun h hloc => ?_⟩
-  -- the cut-off difference
+  -- the cutoff difference
   set f : V → W := fun z => u (z + h) - u z with hf
   have hfC : ContDiff ℝ 2 f := (hu.comp (contDiff_id.add contDiff_const)).sub hu
   have hDf : fderiv ℝ f = fun y => Du (y + h) - Du y := fderiv_fwdDiff_eq hu1 h

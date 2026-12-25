@@ -7,8 +7,9 @@ public import ProjectiveFaces.Glue.Algebra
 # Frame coordinates and the block matrices of the first `m` frame indices
 
 Setting of the proof of Theorem 5.2: the faces of a compact convex set `K` form the flats of a
-projective space of dimension `r ≥ 2`, `e₀, …, e_r` is a frame of extreme points with vertex
-coordinates `a_i`, and `E_K = ⊕_i ℝ (1, e_i) ⊕ ⊕_{i<j} X_{ij}` is the frame decomposition
+projective space of dimension `r ≥ 2`, `e₀, …, e_r` is a frame of extreme points, that is,
+`r + 1` projectively independent ones, with vertex coordinates `a_i`, and
+`E_K = ⊕_i ℝ (1, e_i) ⊕ ⊕_{i<j} X_{ij}` is the frame decomposition
 (`ProjectiveFaces.Frame.frameDecomp`). `Ctx` collects these hypotheses.
 
 * `Ctx.crd` reads the coordinates of a vector of `E_K`; `crd_fst` identifies the vertex entries
@@ -146,7 +147,8 @@ def Gs (n m : ℕ) : Finset (Fin n) := Finset.univ.filter fun i => i.val < m
 
 theorem mem_Gs {m : ℕ} {i : Fin n} : i ∈ Gs n m ↔ i.val < m := by simp [Gs]
 
-/-- A gauge on the first `m` indices: linear maps `X_{st} → D` for the side spaces of the frame. -/
+/-- A gauge on the first `m` indices: linear maps `X_{st} → D` for the side spaces of the frame;
+they glue the first `m` indices when `Glued` holds. -/
 abbrev Gauge (hf : Flat ℒ ≃o Face K) (p : Fin n → P) (a : Fin n → (ℝ × U N →ₗ[ℝ] ℝ)) {m : ℕ}
     (hm : m ≤ n) :=
   ∀ s t : Fin m, sideSp hf p a (Fin.castLE hm s) (Fin.castLE hm t) →ₗ[ℝ] Coef
@@ -215,10 +217,10 @@ variable {N : ℕ} {K : Set (U N)} {P : Type} {ℒ : Set (Set P)} {r : ℕ} {n :
   {hf : Flat ℒ ≃o Face K} {p : Fin n → P} {e : Fin n → U N} {a : Fin n → (ℝ × U N →ₗ[ℝ] ℝ)}
 
 /-- **The induction statement of the proof of Theorem 5.2** for the first `m` frame indices: the
-gauge `y` identifies every side space `X_{st}` (`s < t < m`) with `D = coef d`; the block array of
-the lift of every extreme point of the face `F_{[m]}` is a real multiple of a trace-one idempotent;
-and every trace-one idempotent of order `m` is the block array of a vector of the cone over
-`F_{[m]}`. -/
+coordinate maps `y_{st}` identify every side space `X_{st}` (`s < t < m`) with `D = coef d`; the
+block array of the lift of every extreme point of the face `F_{[m]}` is a real multiple of a
+trace-one idempotent; and every trace-one idempotent of order `m` is the block array of a vector of
+the cone over `F_{[m]}`. -/
 def Glued (C : Ctx hf r p e a) {m : ℕ} (hm : m ≤ n) (d : ℕ) (y : Gauge hf p a hm) : Prop :=
   (∀ s t : Fin m, s < t → Function.Injective (y s t) ∧ Set.range (y s t) = coef d) ∧
   (∀ (b : P) (x : U N) (hx : (hf (pt ℒ b)).1 = {x}), pt ℒ b ≤ cflatP ℒ p (Gs n m) →

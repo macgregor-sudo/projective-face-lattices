@@ -22,7 +22,7 @@ containing the unit and closed under `cmul` and `cconj`. `octWitness` and `coef_
 transport the failure of the conjugation identity and of associativity from the octonions.
 
 References: J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. 39 (2002), §§1.1, 2.2;
-A. Hurwitz, *Über die Composition der quadratischen Formen von beliebig vielen Variablen*,
+A. Hurwitz, *Ueber die Composition der quadratischen Formen von beliebig vielen Variabeln*,
 Nachr. Ges. Wiss. Göttingen (1898) (the four normed division algebras).
 -/
 
@@ -222,8 +222,8 @@ def coefEquivQuat : coefSub 4 ≃ₗ[ℝ] ℍ[ℝ] := embQuat.equiv.symm
 def coefEquivOct : coefSub 8 ≃ₗ[ℝ] Octonion := embOct.equiv.symm
 
 /-- For `d = 1, 2, 4, 8`, `coef d` is a real subspace of dimension `d` containing the unit
-`(1, 0)` and closed under the Cayley–Dickson product and conjugation (paper, Section 2: the
-coefficient algebras `ℝ, ℂ, ℍ, 𝕆` inside the pairs of quaternions). -/
+`(1, 0)` and closed under the Cayley–Dickson product and conjugation (README, Conventions:
+the algebras `ℝ, ℂ, ℍ, 𝕆` inside the pairs of quaternions). -/
 theorem subalgebra {d : ℕ} (hd : d = 1 ∨ d = 2 ∨ d = 4 ∨ d = 8) :
     Module.finrank ℝ (coefSub d) = d ∧ cone ∈ coef d ∧
       (∀ x ∈ coef d, ∀ y ∈ coef d, cmul x y ∈ coef d) ∧ (∀ x ∈ coef d, cconj x ∈ coef d) := by

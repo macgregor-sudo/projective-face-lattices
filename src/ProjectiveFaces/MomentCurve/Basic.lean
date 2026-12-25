@@ -11,12 +11,12 @@ public import ProjectiveFaces.Hull.Compact
 /-!
 # The trigonometric moment curve of degree two: body, interior and extreme points
 
-`gam t = (cos t, sin t, cos 2t, sin 2t)` and `curveHull` is the convex hull of its image, a
-compact convex body in `ℝ⁴`. An affine function `e` restricts to the trigonometric polynomial
-`trig e` of degree at most two whose mean is the constant term `e.1 = e(0)`. The functional
-`1 - cos(t - a)` exposes `gam a`; the origin, the mean of the curve, is an interior point, since a
-nonnegative trigonometric polynomial of mean zero vanishes; and the extreme points are exactly the
-points of the curve.
+`gam t = (cos t, sin t, cos 2t, sin 2t)` is the paper's `γ(t)`, and `curveHull` is the convex hull
+of its image, a compact convex body in `ℝ⁴`. An affine function `e` restricts to the trigonometric
+polynomial `trig e` of degree at most two whose mean is the constant term `e.1 = e(0)`. The
+functional `1 - cos(t - a)` exposes `gam a`; the origin, the mean of the curve, is an interior
+point, since a nonnegative trigonometric polynomial of mean zero vanishes; and the extreme points
+are exactly the points of the curve.
 
 Reference: for the convex hulls of trigonometric moment curves, R. Sanyal, F. Sottile and
 B. Sturmfels, *Orbitopes*, Mathematika 57 (2011), §5.1, (5.1) and Corollary 5.4.
@@ -233,7 +233,8 @@ theorem zero_mem_curveHull : (0 : U 4) ∈ curveHull := by
     (hc (gam_mem _) (gam_mem _) (by norm_num) (by norm_num) (by norm_num))
     (by norm_num) (by norm_num) (by norm_num)
 
-/-- The four points of `ℝ⁴` spanned by differences of points of the curve. -/
+/-- Each standard basis vector of `ℝ⁴` lies in the span of the differences of points of the
+curve. -/
 theorem single_mem_vectorSpan (i : Fin 4) :
     (Pi.single i 1 : U 4) ∈ vectorSpan ℝ (range gam) := by
   have m : ∀ s t, gam s - gam t ∈ vectorSpan ℝ (range gam) := fun s t =>

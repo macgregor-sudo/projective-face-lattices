@@ -11,16 +11,18 @@ public import ProjectiveFaces.ModelFaces.Flats
 # The face lattices of the models `Sₙ(D)` of every order
 
 For `D = ℝ, ℂ, ℍ` (`d = 1, 2, 4`) and every `n ≥ 1`, the faces of `St n d` correspond to the
-subspaces of `Dⁿ` (`faceIsoSt`): the matrix bridge `matMap` identifies `St n d` affinely with the
-trace-one positive matrices over `D` (`affIso_stA`), whose faces are the states supported on a
-subspace (`ProjectiveFaces.ModelFacesN.faceIsoA`, `mem_faceOf`). Since the subspaces of `Dⁿ`
-form a projective geometry of dimension `n - 1` (`subspaceProjective`), the model, put in
+subspaces of `Dⁿ` (`faceIsoSt`): the embedding `matMap` identifies `St n d` affinely with the
+trace-one positive matrices over `D` (`affIso_stA`),
+whose faces are the states (elements of this set)
+supported on a subspace (`ProjectiveFaces.ModelFacesN.faceIsoA`, `mem_faceOf`). Since the subspaces
+of `Dⁿ` form a projective geometry of dimension `n - 1` (`subspaceProjective`), the model, put in
 coordinates `ℝ^N` (`bodyN`), is a nonempty compact convex body whose face lattice is the lattice
 of flats of a projective space of dimension `n - 1` with at least three points on each line
 (`modelFlatsN`), and is modular (`modelModularN`). With the octonionic plane of order three
 (`ProjectiveFaces.ModelFaces.modelFlats`) this covers every allowed model (`modelFlatsAll`).
-`modelHyp4` and `modelHyp3` are, the model hypotheses `hModel4` and `hModel` of
-`ProjectiveFaces.Modular` (Theorem B).
+`modelHyp4` is the model hypothesis `hModel4` of `ProjectiveFaces.Modular` (Theorem B). The
+hypothesis `hModel` there has the form of `modelFlatsAll`; `modelHyp3` says only that for `n ≥ 3`
+the faces of `St n d` are the flats of a projective space.
 
 References: E. M. Alfsen and F. W. Shultz, *State spaces of operator algebras*, Birkhäuser 2001,
 Chapter 4; G. Birkhoff, *Lattice Theory*, revised edition, 1948, Chapter VIII; the paper's remark
@@ -41,7 +43,8 @@ set_option linter.unusedSectionVars false
 variable {D : Type} [NormedDivisionRing D] [NormedAlgebra ℝ D] [StarRing D] [AssocScalar D]
   [FiniteDimensional ℝ D] {n d : ℕ}
 
-/-- The matrix bridge identifies `St n d` affinely with the trace-one positive matrices over `D`
+/-- The embedding `matMap` identifies `St n d` affinely with the trace-one positive matrices
+over `D`
 (for `d ≠ 8`). -/
 theorem affIso_stA (f : MatEmb D d) (hd : d ≠ 8) : AffIsoOn (stA n D) (St n d) := by
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective (matMap (n := n) f)
@@ -100,7 +103,7 @@ theorem bodyN_compact (h : Allowed n d) : IsCompact (bodyN n d) :=
 theorem bodyN_convex (h : Allowed n d) : Convex ℝ (bodyN n d) :=
   (allowedPackage h).convex_st.linear_image (coordN n).toLinearMap
 
-/-- The faces of `bodyN n d` as a lattice of flats, given a matrix bridge (`d ≠ 8`). -/
+/-- The faces of `bodyN n d` as a lattice of flats, given an embedding `MatEmb D d` (`d ≠ 8`). -/
 theorem flats_of_emb (f : MatEmb D d) (hd : d ≠ 8) (hn : 1 ≤ n) :
     ∃ (P : Type) (ℒ : Set (Set P)), IsProjectiveSpace ℒ ∧ HasProjDim ℒ (n - 1) ∧
       Nonempty (Flat ℒ ≃o Face (bodyN n d)) := by
@@ -156,8 +159,9 @@ theorem modelHyp4 : ∀ n d : ℕ, 4 ≤ n → Allowed n d →
         Nonempty (Flat ℒ ≃o Face L) :=
   fun _ _ _ h => modelFlatsAll h
 
-/-- **The model hypothesis `hModel` of `ProjectiveFaces.Modular.Main`** (orders
-`n ≥ 3`, the octonionic plane included). -/
+/-- **For `n ≥ 3` the faces of `St n d` are the flats of a projective space** (the octonionic plane
+included). The statement with the form of `hModel` in `ProjectiveFaces.Modular.Main` is
+`modelFlatsAll`. -/
 theorem modelHyp3 : ∀ n d : ℕ, 3 ≤ n → Allowed n d → ∃ (P : Type) (ℒ : Set (Set P)),
     IsProjectiveSpace ℒ ∧
       Nonempty (Flat ℒ ≃o {F : Set (Mat n) // Convex ℝ F ∧ IsExtreme ℝ (St n d) F}) := by

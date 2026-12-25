@@ -9,8 +9,9 @@ public import ProjectiveFaces.SpinBasic.Defs
 Given the frame of `Clifford.Frame` (an involution `Γ ∈ L` with eigenspaces `F`, `E`, and the
 space `offDiag L Γ`) and isometric identifications of `offDiag L Γ`, `F` and `E` with a
 composition algebra `C` turning the action `(X, x) ↦ X x` into multiplication, the pencil is the
-space of quadratic forms `s ↦ ⟨h, J(s)⟩`, `h ∈ Herm₂(C)`, where `J(x, y) = s s*` and `⟨,⟩` is the
-trace pairing `⟨h, n⟩ = tr(h n)`. This is the last display of the proof of Proposition 6.3.
+space of quadratic forms `s ↦ ⟨h, J(s)⟩`, `h ∈ Herm₂(C)`, where `J(s) = s s*` for `s = (x, y)` and
+`⟨,⟩` is the trace pairing `⟨h, n⟩ = tr(h n)`. This is the description of the pencil (the space
+`𝓛_p` of Hessians at `p` in the paper) by `J(s)` near the end of the proof of Proposition 6.3.
 -/
 
 @[expose] public section
@@ -33,7 +34,7 @@ def hpair {C : Type*} [NonAssocRing C] [Module ℝ C] [IsScalarTower ℝ C C]
 
 variable {T : Type*} [NormedAddCommGroup T] [InnerProductSpace ℝ T] [FiniteDimensional ℝ T]
 
-/-- An offdiagonal member applied to a vector of `F`, as a vector of `E`. -/
+/-- An off-diagonal member applied to a vector of `F`, as a vector of `E`. -/
 def offApply {L : Submodule ℝ (T →ₗ[ℝ] T)} {Γ : T →ₗ[ℝ] T}
     (hmaps : ∀ X ∈ offDiag L Γ, ∀ x ∈ Fpos Γ, X x ∈ Eneg Γ)
     (X : offDiag L Γ) (x : Fpos Γ) : Eneg Γ :=

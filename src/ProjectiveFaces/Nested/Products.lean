@@ -12,8 +12,10 @@ If nonnegative functions `qᵢ` (`0 ≤ i ≤ j`) satisfy `‖qᵢ‖_{2j/i} ≤
 satisfies `‖tupleWeight q k n‖_{2j/n} ≤ (j + 1)^k Λ^(k - n/j) Y^(n/j)`. This is Hölder's inequality
 with the exponents `2j/a` and `2j/(n - a)`, applied once per factor. Combined with the discrete
 interpolation inequality (`ProjectiveFaces.Interpolation.stepNorm_le_interpolate`), it is the
-Gagliardo–Nirenberg product estimate behind L. Nirenberg's difference-quotient method
-(*On elliptic partial differential equations*, Ann. Sc. Norm. Pisa 13 (1959), Lecture II).
+Gagliardo–Nirenberg product estimate used here with L. Nirenberg's difference-quotient method
+(*Remarks on strongly elliptic partial differential equations*, Comm. Pure Appl. Math. 8 (1955)).
+For the interpolation inequalities see L. Nirenberg, *On elliptic partial differential equations*,
+Ann. Sc. Norm. Pisa 13 (1959), Lecture II.
 -/
 
 @[expose] public section

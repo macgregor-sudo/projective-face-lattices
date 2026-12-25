@@ -5,22 +5,23 @@ public import ProjectiveFaces.Reduction.Alpha
 public import ProjectiveFaces.Reduction.Constant
 
 /-!
-# The reduction lemma near one point
+# Lemma 7.4 near one point
 
-The local half of the reduction lemma (Lemma 7.4). Let `M ⊆ ℝ^N` be an embedded `C²`
+The local half of Lemma 7.4. Let `M ⊆ ℝ^N` be an embedded `C²`
 submanifold of dimension `m` whose second fundamental form has type `D` (`d = 2, 4, 8`) on the
 first normal space at every point. Then near each point `p`:
 
 * `M` is a `C^∞` graph (`localSmooth`);
 * there are an open set `O ∋ p` and an affine subspace `L` of dimension `3d + 2` containing
-  `M ∩ O`, and `L` is contained in the affine span of every relatively open subset of `M` that
+  `M ∩ O`, and `L` is contained in the affine hull of every relatively open subset of `M` that
   meets `O` (`localAffine`).
 
 Proof (paper, Lemma 7.4): write `M` near `p` as a graph `(f, g)` over the tangent space with the
 first normal space at `p` split off. The first normal spaces have constant dimension `d + 2`, so
-the projection onto it stays injective nearby, the first component has model type and the second
-is `α ∘ B`. The tensor system of the symbol computation and the regularity lemma (Lemma 7.3) make
-both smooth; differentiating `C = α B` gives `Dα = 0` (`constantFactor`), so `g = α f`.
+the projection onto it stays injective nearby, the first component `B` has model type (type `D` with
+values spanning the target) and the second is `B' = α ∘ B`. The tensor system of the symbol
+computation and Lemma 7.3 (regularity) make both smooth; differentiating `B' = α B` gives `Dα = 0`
+(`constantFactor`), so `g = α f` (in the paper also `α = 0`).
 -/
 
 @[expose] public section
@@ -33,7 +34,7 @@ open ProjectiveFacesTargets ProjectiveFaces.Scalar CompositionAlgebra Module
 open scoped ContDiff Quaternion
 
 /-- The local conclusion at one point: an open set `O ∋ p`, an affine subspace `L` of dimension
-`3d + 2` containing `M ∩ O`, contained in the affine span of `O' ∩ M` for every open `O'`
+`3d + 2` containing `M ∩ O`, contained in the affine hull of `O' ∩ M` for every open `O'`
 meeting `M ∩ O`. -/
 def LocalAffine {N : ℕ} (M : Set (U N)) (p : U N) (d : ℕ) : Prop :=
   ∃ O : Set (U N), IsOpen O ∧ p ∈ O ∧ ∃ L : AffineSubspace ℝ (U N),
@@ -92,7 +93,7 @@ theorem localSmooth {N : ℕ} {M : Set (U N)} (d : ℕ) (hd : d = 2 ∨ d = 4 �
   · exact localSmooth_of_emb embQuat (by norm_num) m hM htype hp
   · exact localSmooth_of_emb embOct (by norm_num) m hM htype hp
 
-/-- Local affine span for a fixed coefficient algebra. -/
+/-- Local affine hull for a fixed coefficient algebra. -/
 theorem localAffine_of_emb {D : Type*} [NonAssocRing D] [Module ℝ D] [IsScalarTower ℝ D D]
     [SMulCommClass ℝ D D] [CompositionAlgebra D] [Nontrivial D] {d : ℕ} (e : CoefEmb D d)
     (hd : d = 2 ∨ d = 4 ∨ d = 8) {N : ℕ} {M : Set (U N)} (m : ℕ)
@@ -224,7 +225,7 @@ theorem localAffine_of_emb {D : Type*} [NonAssocRing D] [Module ℝ D] [IsScalar
     have := AffineSubspace.vadd_mem_of_mem_direction hyq hq
     simpa using this
 
-/-- **Lemma 7.4, local affine span.** Under the type hypothesis at every point, near each point
+/-- **Lemma 7.4, local affine hull.** Under the type hypothesis at every point, near each point
 `M` lies in an affine subspace of dimension `3d + 2` spanned by every open part. -/
 theorem localAffine {N : ℕ} {M : Set (U N)} (d : ℕ) (hd : d = 2 ∨ d = 4 ∨ d = 8) (m : ℕ)
     (hM : Embedded 2 M m) (htype : ∀ p ∈ M, SecondFormType M p d) {p : U N} (hp : p ∈ M) :

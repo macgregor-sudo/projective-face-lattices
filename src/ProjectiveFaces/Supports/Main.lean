@@ -21,13 +21,15 @@ open ProjectiveFacesTargets
 open _root_.Topology
 open scoped ContDiff
 
-/-- **Theorem 6.1.** For any relative interior point `c` take the full set `E` of affine
+/-- **Theorem 6.1.** Let `K` be nonempty, compact and convex, `M` its set of extreme points and
+`d = dim D`. For any relative interior point `c` take the full set `E` of affine
 functions on the affine hull that are nonnegative on `K`, have value one at `c` and vanish on at
 least two distinct members of `M`. Suppose `M` is compact, connected, `C²` and of positive
 dimension `m`. Suppose `E` is a compact `C¹` submanifold of the affine function space with all
-components of the same dimension `e`. Assume there is a neighbourhood of the diagonal in `M × M`
-in which each pair of distinct points has some member of `E` vanishing at both. Then `K` is
-affinely isomorphic to `S₃(D)` for some `D`, with `dim M = dim E = 2d`.
+components of one and the same dimension (`e` in the Lean statement). Assume there is a
+neighbourhood of the diagonal in `M × M` in which each pair of distinct points has some member of
+`E` vanishing at both. Then `K` is affinely isomorphic to `S₃(D)` for some `D`, with
+`dim M = dim E = 2d`.
 
 Conversely, for each `S₃(D)` and every relative interior `c`, `M` and `E` are smooth, compact and
 connected of dimension `2d`, and for every distinct pair in `M` some member of `E` vanishes at both

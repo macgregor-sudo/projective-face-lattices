@@ -7,7 +7,7 @@ public import ProjectiveFaces.Plane
 /-!
 # Pairwise intersections of zero sets
 
-The paper's proposition on pairwise intersections of zero sets (in the section of Theorem B). Let
+The paper's Proposition 5.5 (pairwise intersections of zero sets). Let
 `K ⊆ ℝ^N`, `N > 0`, be compact and convex with full affine hull, `M = ext K`, `c` an interior
 point, and `E = supportFamily K c` the normalized supporting functionals with two or more distinct
 zeros in `M`. Suppose
@@ -22,7 +22,7 @@ boundary point; conversely all these bodies satisfy (i) and (ii) for every inter
 (`commonZeroIff_noIsolated`), whose extreme points indeed have no isolated points
 (`model_noIsolated`).
 
-Ingredients: the pyramid proposition (`Pyramid.midpointMeetIff`), Theorem 4.7 (`Plane.planeState`),
+Ingredients: Proposition 2.3 (`Pyramid.midpointMeetIff`), Theorem 4.7 (`Plane.planeState`),
 the description of the supports of the models (`Reverse`, `ModelFaces.join`).
 -/
 
@@ -34,9 +34,9 @@ open Set Module ProjectiveFacesTargets ProjectiveFaces.SupportBase ProjectiveFac
 
 variable {N : ℕ}
 
-/-- **Proposition (pairwise intersections of zero sets).** For a compact convex `K ⊆ ℝ^N`, `N > 0`,
-with full affine hull and an interior point `c`: conditions (i) and (ii) on the normalized supporting
-functionals hold exactly when `K` is affinely isomorphic to `S₃(D)` for `D = ℝ, ℂ, ℍ, 𝕆`
+/-- **Proposition 5.5 (pairwise intersections of zero sets).** For a compact convex `K ⊆ ℝ^N`,
+`N > 0`, with full affine hull and an interior point `c`: conditions (i) and (ii) on the normalized
+supporting functionals hold exactly when `K` is affinely isomorphic to `S₃(D)` for `D = ℝ, ℂ, ℍ, 𝕆`
 (`d = dim D`), or `K` is a pyramid `conv(B ∪ {a})`, `a ∉ aff B`, over a compact convex body `B` of
 positive dimension whose relative boundary consists of extreme points and which has a unique
 supporting hyperplane in `aff B` at each of them. -/
@@ -59,7 +59,7 @@ theorem commonZeroIff {K : Set (U N)} (hKc : IsCompact K) (hcv : Convex ℝ K)
     · exact ⟨model_shared hd hfull hiso hc, model_oneCommonZero hd hfull hiso hc⟩
     · exact ⟨pyramid_shared hB hP hfull hc, pyramid_oneCommonZero hB hP hfull hc hU⟩
 
-/-- **The proposition, last sentence.** When the extreme points have no isolated points,
+/-- **Proposition 5.5, last sentence.** When the extreme points have no isolated points,
 conditions (i) and (ii) hold exactly for the affine copies of `S₃(D)`. -/
 theorem commonZeroIff_noIsolated {K : Set (U N)} (hKc : IsCompact K) (hcv : Convex ℝ K)
     (hfull : affineSpan ℝ K = ⊤) (hN : 0 < N) {c : U N} (hc : c ∈ interior K)

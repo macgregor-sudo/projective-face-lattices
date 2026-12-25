@@ -12,8 +12,8 @@ polynomial (`q_μ` the quadratic form of `μ` on `uuᵀ`). Along a line, `G(w + 
 coefficients `G(w), g₁, g₂, g₃, g₄` written out below.
 
 * `alg_pencil`: if `G` vanishes at a unit vector `w` to second order in every direction, the
-  affine function is zero. This is the paper's computation of the `23` entry of the Hessian,
-  `2A₂₃(1 + 8ε w₁⁴w₂w₃)`, with `|8ε w₁⁴w₂w₃| < 1`.
+  affine function is zero. This is the paper's computation of the `23` entry of the Hessian (paper's
+  numbering), `2A₂₃(1 + 8ε w₁⁴w₂w₃)`, with `|8ε w₁⁴w₂w₃| < 1`.
 * `alg_support`: if `G` is critical at `a = (1,0,0)` and at `b = (1,t,t)`, `t ≠ 0`, `ε ≠ 0`, the
   affine function is zero (the determinant of the system is `−256 ε t⁶(2t² + 1)`).
 -/

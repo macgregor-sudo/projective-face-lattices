@@ -6,9 +6,10 @@ public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.Analysis.Analytic.Linear
 
 /-!
-# Pivot charts of the trace-one idempotents
+# The charts `P_kk > 0` of the trace-one idempotents
 
-For an allowed pair `(n, d)` and an index `k`, the `k`-th pivot chart parametrizes the trace-one
+Write `Jₙ(D)` for the set of trace-one idempotents.
+For an allowed pair `(n, d)` and an index `k`, the `k`-th chart parametrizes the trace-one
 idempotents `P` with `Re P_{kk} > 0` by columns `ξ` over `D` with `ξ_k = 1`:
 `s ↦ ξξ*/tr(ξξ*)`, where `ξ_j = s_j` for `j ≠ k`. The parameter space `D^{n-1}` is
 `{j // j ≠ k} → coefSub d`.
@@ -38,7 +39,7 @@ set_option linter.unusedSectionVars false
 
 variable {n d : ℕ}
 
-/-- The parameter space `D^{n-1}` of the `k`-th pivot chart: columns over `D` indexed by the
+/-- The parameter space `D^{n-1}` of the `k`-th chart: columns over `D` indexed by the
 indices different from `k`. -/
 abbrev Param (n d : ℕ) (k : Fin n) := {j : Fin n // j ≠ k} → coefSub d
 
@@ -46,7 +47,7 @@ abbrev Param (n d : ℕ) (k : Fin n) := {j : Fin n // j ≠ k} → coefSub d
 def pivotVec (k : Fin n) (s : Param n d k) : Fin n → Coef :=
   fun j => if h : j = k then cone else (s ⟨j, h⟩ : Coef)
 
-/-- The `k`-th pivot parametrization `s ↦ ξξ*/tr(ξξ*)` with `ξ = pivotVec k s`. -/
+/-- The `k`-th parametrization `s ↦ ξξ*/tr(ξξ*)` with `ξ = pivotVec k s`. -/
 def pivotParam (k : Fin n) (s : Param n d k) : Mat n :=
   (htr (dyad (pivotVec k s)))⁻¹ • dyad (pivotVec k s)
 
@@ -95,8 +96,8 @@ theorem pivotParam_mem_chart (h : Allowed n d) (k : Fin n) (s : Param n d k) :
     pivotParam k s ∈ chart n d k :=
   ⟨pivotParam_mem h k s, by rw [re_pivotParam_self]; exact inv_pos.2 (htr_dyad_pos k s)⟩
 
-/-- **Pivot charts** (Lemma 2.7(iii)): the image of the `k`-th parametrization is exactly the set
-of trace-one idempotents with positive `(k,k)` entry. -/
+/-- **The charts `P_kk > 0`** (Lemma 2.7(iii)): the image of the `k`-th parametrization is exactly
+the set of trace-one idempotents with positive `(k,k)` entry. -/
 theorem range_pivotParam (h : Allowed n d) (k : Fin n) :
     Set.range (pivotParam (d := d) k) = chart n d k := by
   ext P
@@ -203,7 +204,7 @@ theorem analyticAt_dyad (k : Fin n) (s : Param n d k) :
   analyticAt_mat fun i j =>
     analyticAt_cmul (analyticAt_pivotVec k s i) (analyticAt_cconj (analyticAt_pivotVec k s j))
 
-/-- Each pivot parametrization is real analytic. -/
+/-- Each parametrization is real analytic. -/
 theorem analyticAt_pivotParam (k : Fin n) (s : Param n d k) :
     AnalyticAt ℝ (pivotParam (d := d) k) s := by
   have ht : AnalyticAt ℝ (fun t : Param n d k => htr (dyad (pivotVec k t))) s :=

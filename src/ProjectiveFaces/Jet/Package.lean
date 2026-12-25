@@ -8,8 +8,8 @@ public import ProjectiveFaces.Jet.Dual
 
 `PencilAt M p` packages one `C²` local graph of `M` at `p`. Every quantity computed from it that
 appears in the paper (conditions (i)-(iii), the dimension of the first normal space and of the
-pencil, the type of the second fundamental form) is independent of the choice
-(`ProjectiveFaces.Jet.chartIndependent`).
+pencil (the space `𝓛_p` of Hessians at `p` in the paper), the type of the second fundamental form)
+is independent of the choice (`ProjectiveFaces.Jet.chartIndependent`).
 -/
 
 @[expose] public section

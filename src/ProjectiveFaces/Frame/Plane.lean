@@ -6,7 +6,9 @@ public import ProjectiveFaces.Frame.Unique
 # Plane faces inside a projective space of faces
 
 Setting of Section 5: the faces of a compact convex set `K` form the flats of a projective space of
-dimension `r ≥ 2` (order isomorphism `hf`).
+dimension `r ≥ 2` (order isomorphism `hf`). The face of a line, plane or hyperplane of
+the projective space is called a line, plane or hyperplane face; for `r ≥ 3` a line face is not a
+maximal proper face.
 
 * `lineFace_of_plane`: the line faces of a plane face are the faces of the lines in the plane.
 * `lineDim_eq`, `exists_lineDim`: all line faces have the same dimension `d + 1`, `d ≥ 1` (meeting
@@ -14,9 +16,9 @@ dimension `r ≥ 2` (order isomorphism `hf`).
 * `sep_line`: **the hyperplanes through a line point and a fixed complement separate the lifted
   span of the line.** Let `S` be a line and `C` a flat with `S ⊓ C = ⊥`, `S ⊔ C = ⊤`. A vector of
   the lifted span `E_S` killed by every exposing functional of every hyperplane face
-  `s ⊔ C`, `s ∈ S`, is zero. This is the step "their half-spaces cut out `C_L` in `E_L` by the
-  segment argument of Proposition 3.2, and by pointedness their restrictions span `E_L^*`" of the
-  proof of Theorem 5.2.
+  `s ⊔ C`, `s ∈ S`, is zero. This is the step of the proof of Theorem 5.2
+  where the half-spaces of these functionals cut out `C_L` in `E_L` by the segment argument of
+  Proposition 3.2, and by pointedness their restrictions span `E_L^*`.
 -/
 
 @[expose] public section

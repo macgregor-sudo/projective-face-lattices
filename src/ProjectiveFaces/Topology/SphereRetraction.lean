@@ -9,8 +9,8 @@ public import Mathlib.Topology.Homotopy.Contractible
 From Brouwer's fixed-point theorem (in the form `BrouwerFixedPoint`) we derive the
 no-retraction theorem for the closed unit ball of a finite-dimensional real inner product space,
 and from it that the unit sphere is not contractible.  These are classical consequences of
-Brouwer's theorem; see for instance A. Hatcher, *Algebraic Topology*, Corollary 2.15 and the proof
-of Theorem 2.14 (via the no-retraction theorem).
+Brouwer's theorem; see for instance A. Hatcher, *Algebraic Topology*, Corollary 2.15 (the
+no-retraction theorem).
 
 When the space is zero-dimensional the sphere is empty, and the empty space is not contractible,
 so no dimension hypothesis is needed.

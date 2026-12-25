@@ -8,7 +8,7 @@ public import ProjectiveFaces.Higher.Main
 An affine isomorphism `K ≅ L` (affine maps of the ambient spaces, mutually inverse on the two sets)
 carries faces to faces and so identifies the face lattices (`faceIsoOfAffIso`). By Theorems 4.7
 and 5.2 (`ProjectiveFaces.Higher.higherState`), a compact convex body whose faces form a projective
-space of dimension `r ≥ 2` is affinely isomorphic to `St_{r+1}(D)`; in the plane case `r = 2`
+space of dimension `r ≥ 2` is affinely isomorphic to `S_{r+1}(D)`; in the plane case `r = 2`
 the dimension `3d + 2` determines `D`, so two such bodies of equal dimension are affinely
 isomorphic and have isomorphic planes (`projectiveConsequences`).
 
@@ -52,8 +52,8 @@ end Aff
 
 variable {N M : ℕ}
 
-/-- The image of a face under an affine map with a left inverse on `K` mapping `L` back into `K`
-is a face of `L`. -/
+/-- The image of a face under an affine map `f` from `K` to `L` with an affine inverse `g` on both
+sets is a face of `L`. -/
 theorem isFace_image {K : Set (U N)} {L : Set (U M)} {f : U N →ᵃ[ℝ] U M} {g : U M →ᵃ[ℝ] U N}
     (hf : MapsTo f K L) (hg : MapsTo g L K) (hgf : ∀ x ∈ K, g (f x) = x)
     (hfg : ∀ y ∈ L, f (g y) = y) {F : Set (U N)} (hF : IsFace K F) : IsFace L (f '' F) := by
@@ -91,7 +91,7 @@ theorem faceIsoOfAffIso {K : Set (U N)} {L : Set (U M)} (h : AffIsoOn K L) :
 
 /-- **Corollary 5.3.** (i) Two compact convex bodies of the same dimension whose faces form
 projective planes have isomorphic planes and are affinely isomorphic. (ii) A compact convex body
-whose faces form a projective space of dimension `r ≥ 2` is affinely isomorphic to `St_{r+1}(D)`
+whose faces form a projective space of dimension `r ≥ 2` is affinely isomorphic to `S_{r+1}(D)`
 for `D = ℝ, ℂ, ℍ`, or `D = 𝕆` when `r = 2`. -/
 theorem projectiveConsequences :
     (∀ {N M : ℕ} (K : Set (U N)) (K' : Set (U M)), IsCompact K → Convex ℝ K →

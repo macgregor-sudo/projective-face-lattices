@@ -84,7 +84,7 @@ theorem segment_isLineFace (hB : IsStrictBody B) (hP : IsPyramid K B a) {b : V}
   have hBG : B ⊆ G := fun z hz => (hGB.symm ▸ hz : z ∈ G ∩ B).1
   exact le_antisymm hG.2.subset (pyramid_subset_of hP hG.1 haG hBG)
 
-/-- **Maximal faces of a pyramid.** The nonempty maximal proper faces of the pyramid over a
+/-- **Maximal proper faces of a pyramid.** The nonempty maximal proper faces of the pyramid over a
 strictly convex body `B` with apex `a` are exactly `B` and the segments `[a, b]` with `b` an
 extreme point of `B`. -/
 theorem pyramid_lineFace_iff (hB : IsStrictBody B) (hP : IsPyramid K B a) {L : Set V} :

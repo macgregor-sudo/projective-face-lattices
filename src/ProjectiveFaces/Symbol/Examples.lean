@@ -6,9 +6,10 @@ public import CompositionAlgebras.Composition.Instances
 /-!
 # Non-vacuity checks for the tensor system
 
-Over the complex numbers (`dim_ℝ ℂ = 2`) the polarized map `J(·,·)` on `ℂ²` has model type, the
-hypotheses of `tensorSystem` hold, and a Hessian satisfying the hypotheses of its conclusion
-exists (first component `J(·,·)`, second component zero).
+Over the complex numbers (`dim_ℝ ℂ = 2`) the polarized map `J(·,·)` on `ℂ²` has model type
+(type `ℂ`, with values spanning the whole target space), the hypotheses of `tensorSystem` hold, and
+a Hessian satisfying the hypotheses of its conclusion exists (first component `J(·,·)`, second
+component zero).
 -/
 
 @[expose] public section

@@ -6,7 +6,8 @@ public import ProjectiveFaces.Homogeneous.Lift
 /-!
 # Smoothness is carried along linear automorphisms of a lifted cone
 
-Let `B` be a convex set in a real vector space `V`, placed at height one in `ℝ × V`, with lifted cone
+Let `B` be a convex set in a real vector space `V`, placed at height one (first coordinate one) in
+`ℝ × V`, with lifted cone
 `C_B`. A linear map `Φ` of `ℝ × V` that maps `C_B` onto itself and sends the ray of `(1, x)` into
 the ray of `(1, y)` (`x, y ∈ B`) transports supporting functionals: if `g` supports `B` at `y`, then
 the affine function `v ↦ (g_lift ∘ Φ)(1, v)` supports `B` at `x`, where `g_lift (s, v) = g v - s g y`.
@@ -74,7 +75,7 @@ theorem smoothAt_of_coneMap {B : Set V} (hB : Convex ℝ B) {x y : V} (hx : Smoo
   -- every element of `C_B` with value at height one
   have hcone : ∀ w ∈ liftCone B, ∃ s : ℝ, 0 ≤ s ∧ ∃ u ∈ B, w = s • liftPt u :=
     fun w hw => (mem_liftCone_of_nonempty hB hne).1 hw
-  -- pulled-back supports
+  -- pulled-back supporting functionals
   have hsupp : ∀ g, IsSupportAt B y g → IsSupportAt B x (F g) := by
     intro g hg
     refine ⟨fun w hw => ?_, ?_⟩

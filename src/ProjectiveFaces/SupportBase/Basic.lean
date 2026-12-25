@@ -13,12 +13,12 @@ linear part. This file sets up:
 
 * `IsSupport K c e`: `e` is a *normalized supporting functional*: nonnegative on `K`, equal to one
   at `c`, and vanishing at some point of `K`;
-* `supportAt K c p`: the normalized supports vanishing at `p`;
+* `supportAt K c p`: the normalized supporting functionals vanishing at `p`;
 * `zeros K e`: the extreme points of `K` at which `e` vanishes (the set `Z(e)`);
 * `SharedSupport K c p q`: some member of the family `E = supportFamily K c` vanishes at `p` and
   at `q`;
 * `NearPairs K c`: some neighbourhood of the diagonal of `M × M`, `M` the extreme points, has the
-  property that each of its pairs of distinct points shares a support.
+  property that each of its pairs of distinct points shares a supporting functional.
 
 Main facts: `fullFamily` (`E` is exactly the set of normalized supports with two distinct zeros
 on `M`), `zeros_nonempty` (every normalized support of a compact convex set vanishes at an extreme
@@ -115,13 +115,14 @@ def supportAt (K : Set (U N)) (c p : U N) : Set (ℝ × U N) :=
 def zeros (K : Set (U N)) (e : ℝ × U N) : Set (U N) :=
   K.extremePoints ℝ ∩ {x | affEval e x = 0}
 
-/-- `p` and `q` share a support: some member of `E = supportFamily K c` vanishes at both. -/
+/-- `p` and `q` share a supporting functional: some member of `E = supportFamily K c` vanishes at
+both. -/
 def SharedSupport (K : Set (U N)) (c p q : U N) : Prop :=
   ∃ ε ∈ supportFamily K c, affEval ε p = 0 ∧ affEval ε q = 0
 
 /-- Some neighbourhood of the diagonal of `M × M`, `M` the extreme points of `K`, has each of its
-pairs of distinct points sharing a support. This is hypothesis (a) of the theorem on nearby
-supports, written exactly as there. -/
+pairs of distinct points sharing a supporting functional. This is hypothesis (a) of Theorem 6.1,
+written exactly as there. -/
 def NearPairs (K : Set (U N)) (c : U N) : Prop :=
   ∃ O : Set (U N × U N), IsOpen O ∧ (∀ p ∈ Set.extremePoints ℝ K, (p, p) ∈ O) ∧
     ∀ p ∈ Set.extremePoints ℝ K, ∀ q ∈ Set.extremePoints ℝ K, (p, q) ∈ O → p ≠ q →
@@ -203,7 +204,7 @@ theorem pos_of_interior {K : Set (U N)} {e : ℝ × U N} (hnn : ∀ x ∈ K, 0 �
 
 /-- For compact `M`, the neighbourhood condition on pairs near the diagonal is equivalent to a
 uniform one: some `δ > 0` such that any two distinct extreme points at distance less than `δ`
-share a support. -/
+share a supporting functional. -/
 theorem nearPairs {K : Set (U N)} {c : U N} (hM : IsCompact (K.extremePoints ℝ)) :
     NearPairs K c ↔ ∃ δ > 0, ∀ p ∈ K.extremePoints ℝ, ∀ q ∈ K.extremePoints ℝ,
       dist p q < δ → p ≠ q → SharedSupport K c p q := by

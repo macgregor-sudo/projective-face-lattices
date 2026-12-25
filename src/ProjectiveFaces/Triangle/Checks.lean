@@ -6,12 +6,13 @@ public import ProjectiveFaces.AllCentres.Checks
 /-!
 # Checks for Lemma 4.1
 
-Non-vacuity: for the real model `St_3(ℝ)` in coordinates, an exposing family and a triangle
+Non-vacuity: for the real model `S₃(ℝ)` in coordinates, an exposing family and a triangle
 exist, so the hypotheses of `triangleCoordinates`, `deletionMaps` and `triangleEquiv` are jointly
-satisfiable. Junk values: `side K e k` is `join` of two vertices and `vcoord` divides by the value
+satisfiable. Default values (those a Lean definition takes outside its intended domain):
+`side K e k` is `join` of two vertices and `vcoord` divides by the value
 of an exposing functional at a vertex; for a triangle that value is positive (`expose_pos`), so no
-junk value enters the statements. Without the triangle hypothesis (e.g. three equal points) these
-definitions are junk, which is why every statement assumes `IsTriangle K e`.
+default value enters the statements. Without the triangle hypothesis (e.g. three equal points) these
+definitions have no intended meaning, which is why every statement assumes `IsTriangle K e`.
 -/
 
 @[expose] public section
@@ -23,7 +24,7 @@ open ProjectiveFacesTargets ProjectiveFaces.ModelFaces
 open ProjectiveFaces.Incidence (IsLineFace PlaneFaces)
 open ProjectiveFaces.Projection (IsExposingFamily spanLift exists_exposingFamily)
 
-/-- The hypotheses of Lemma 4.1 are jointly satisfiable, by `St_3(ℝ)`. -/
+/-- The hypotheses of Lemma 4.1 are jointly satisfiable, by `S₃(ℝ)`. -/
 theorem hyps_satisfiable :
     ∃ (K : Set (U matDim)) (h : Set (U matDim) → (ℝ × U matDim →ₗ[ℝ] ℝ)) (e : Fin 3 → U matDim),
       IsCompact K ∧ Convex ℝ K ∧ PlaneFaces K ∧ IsExposingFamily K h ∧ IsTriangle K e := by
@@ -34,7 +35,7 @@ theorem hyps_satisfiable :
   obtain ⟨e, he⟩ := exists_triangle hK hcv hP
   exact ⟨_, h, e, hK, hcv, hP, hh, he⟩
 
-/-- Lemma 4.1 applied to `St_3(ℝ)`: the coordinate equivalence exists, and the three side spaces
+/-- Lemma 4.1 applied to `S₃(ℝ)`: the coordinate equivalence exists, and the three side spaces
 have a common positive dimension `d` with `dim K = 3d + 2`. -/
 example : ∃ (K : Set (U matDim)) (h : Set (U matDim) → (ℝ × U matDim →ₗ[ℝ] ℝ))
     (e : Fin 3 → U matDim), Nonempty (spanLift K ≃ₗ[ℝ]

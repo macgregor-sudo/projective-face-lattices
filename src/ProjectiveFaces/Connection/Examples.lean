@@ -10,6 +10,7 @@ Over the complex numbers, `f(s) = ½ J(s, s)` on `ℂ²` with values in `Herm₂
 Hessian `J(·, ·)` of model type and vanishing third derivative, so `G = 0` satisfies
 `D³f + Λ_B(G) = 0` on all of `ℂ²`. Straight lines `σ(t) = a + t x` with constant velocity are then
 geodesics, and the hypotheses of `gauss`, `gauss_plane` and `stableSpan` hold together.
+Model type is the paper's type `D` with values that also span the whole target space.
 -/
 
 @[expose] public section

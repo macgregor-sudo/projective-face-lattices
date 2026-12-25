@@ -6,7 +6,7 @@ public import ProjectiveFaces.JoinODE.Geodesic
 /-!
 # Non-vacuity checks for the main statements
 
-Each example instantiates every hypothesis of an main statement with a concrete witness.
+Each example instantiates every hypothesis of a main statement with a concrete witness.
 -/
 
 @[expose] public section

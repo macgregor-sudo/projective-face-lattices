@@ -12,14 +12,14 @@ Elementary facts about a closed convex set `C` in a finite-dimensional real norm
   from every point `y ∈ C`.
 * `line_lineality`: if `C` contains a full line `x + ℝ v`, it contains every parallel line through
   a point of `C`.
-* `exists_boundary_on_ray`: walking from a point of `C` along a direction of its affine hull, the
-  last point of `C` lies outside the relative interior.
+* `exists_boundary_on_ray`: walking from a point of `C` along a direction of its affine hull, if
+  the walk leaves `C`, the last point of `C` lies outside the relative interior.
 * `exists_extremePoint`: a nonempty closed convex set containing no line has an extreme point.
-* `norm_le_of_frontier`: if a closed convex set has two distinct extreme points, every one of its
-  points lies on a chord whose endpoints are relative boundary points.
+* `norm_le_of_frontier`: if a closed convex set has two distinct extreme points, a bound on the
+  norm of its points outside the relative interior bounds the norm of every point.
 * `exists_extremePoint_norm_gt`: an unbounded closed convex set with two distinct extreme points
   whose proper faces are all bounded has extreme points of arbitrarily large norm.
-* `exists_limit_direction`: a sequence escaping to infinity has a limiting unit direction `u`
+* `exists_limit_direction`: a sequence tending to infinity has a limiting unit direction `u`
   such that every closed set containing all segments from a point `q` to the sequence contains
   the ray `q + [0, ∞) u`.
 
@@ -212,9 +212,9 @@ theorem norm_le_of_frontier {F : Set V} (hF : IsClosed F) (hcv : Convex ℝ F) {
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Escaping extreme points.** Let `F` be an unbounded closed convex set with two distinct
-extreme points, all of whose proper faces are bounded. Then `F` has extreme points of arbitrarily
-large norm. -/
+/-- **Extreme points tending to infinity.** Let `F` be an unbounded closed convex set with two
+distinct extreme points, all of whose proper faces are bounded. Then `F` has extreme points of
+arbitrarily large norm. -/
 theorem exists_extremePoint_norm_gt {F : Set V} (hF : IsClosed F) (hcv : Convex ℝ F) {a b : V}
     (ha : a ∈ F.extremePoints ℝ) (hb : b ∈ F.extremePoints ℝ) (hab : a ≠ b)
     (hfaces : ∀ Φ : Set V, Convex ℝ Φ → IsExtreme ℝ F Φ → Φ ≠ F → Bornology.IsBounded Φ)

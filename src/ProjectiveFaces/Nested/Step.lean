@@ -15,9 +15,10 @@ Proof (the estimate is `stepCore`, closed here by `absorbSup`): freeze the coeff
 apply `δ_h^j` to the equation and expand by Taylor's formula with a telescoped remainder; the
 leading term is `a · δ^j D²v`, the products of lower differences are controlled by the discrete
 interpolation inequalities (`ProjectiveFaces.Interpolation.stepNorm_le_interpolate`) with constants
-times `ε`; two cutoffs between radii `r < R` and the frozen estimate
-`ProjectiveFaces.Plancherel.frozenL2` give `X(r) ≤ C ε X(R) + C (R - r)^(-max j 2)` for
-`X(t) = ‖h‖^(-j) ‖δ_h^j D²v‖_{L²(B_t)}`, and `ProjectiveFaces.Nested.absorbSup` closes the estimate.
+times `ε`; two cutoffs between radii `r < R` and the constant-coefficient estimate
+`ProjectiveFaces.Plancherel.frozenL2` give `X(r) ≤ θ X(R) + A / (R - r)^(2j)` with `θ 4^j < 1`, for
+the squared ratio `X(t) = ‖h‖^(-2j) ‖δ_h^j D²v‖²_{L²(B_t)}`,
+and `ProjectiveFaces.Nested.absorbSup` closes the estimate.
 -/
 
 @[expose] public section
@@ -33,7 +34,7 @@ variable {V W G : Type*}
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
 
-/-- **Induction step** (part of the paper's Lemma 7.3). Under the hypotheses of the regularity lemma,
+/-- **Induction step** for the paper's Lemma 7.3 (regularity). Under the hypotheses of that lemma,
 if the Hessian `D²v` satisfies local `L²` difference bounds of every order `1 ≤ i < j`, where `j ≥ 2`,
 then it satisfies the local bound of order `j`. -/
 theorem nestedStep {F : V × (V →L[ℝ] V →L[ℝ] W) → G} {v : V → W} {Ω : Set V}

@@ -3,12 +3,12 @@ module
 public import ProjectiveFaces.SupportBase.Basic
 
 /-!
-# Change of normalizing point and of affine presentation
+# Change of normalizing point and of affine copy
 
 * `E_change_c`: for two interior points `c, c'` of `K`, rescaling `e ↦ e / e(c')` is a
   homeomorphism of the family `E` normalized at `c` onto the family normalized at `c'`, and it
-  keeps the zero sets on the extreme points. Shared supports and the condition on pairs near the
-  diagonal therefore do not depend on the normalizing point (`sharedSupport_change`,
+  keeps the zero sets on the extreme points. Shared supporting functionals and the condition on
+  pairs near the diagonal therefore do not depend on the normalizing point (`sharedSupport_change`,
   `nearPairs_change`).
 * `affPullEquiv F`: for an affine isomorphism `F : ℝ^N → ℝ^{N'}`, composition `e ↦ e ∘ F` on
   coefficients, a continuous linear isomorphism. It carries the family of `F(K)` normalized at
@@ -113,7 +113,7 @@ theorem nearPairs_change {K : Set (U N)} {c c' : U N} (hc : c ∈ interior K)
       (sharedSupport_change ha hb).1 (h p hp q hq hpq hne)⟩
   exact ⟨key hc hc', key hc' hc⟩
 
-/-! ### Affine change of presentation -/
+/-! ### Change of affine copy -/
 
 /-- The linear part as a linear form. -/
 noncomputable def linForm (e : ℝ × U N) : U N →ₗ[ℝ] ℝ where
@@ -190,7 +190,7 @@ theorem zeros_affine (F : U N ≃ᵃ[ℝ] U N') (K : Set (U N)) (e : ℝ × U N'
     obtain ⟨x', hx', rfl⟩ := hy
     simp only [AffineEquiv.symm_apply_apply]; exact ⟨hx', h0⟩
 
-/-- **Affine change of presentation.** Pullback by `F` carries the family of `F(K)` normalized at
+/-- **Change of affine copy.** Pullback by `F` carries the family of `F(K)` normalized at
 `F(c)` onto the family of `K` normalized at `c`. -/
 theorem supportFamily_affine (F : U N ≃ᵃ[ℝ] U N') (K : Set (U N)) (c : U N) :
     affPullEquiv F '' supportFamily (F '' K) (F c) = supportFamily K c := by
@@ -247,7 +247,7 @@ theorem embedded_map {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   exact ⟨b, f, L.symm.trans A, Ω, L '' W, isGraphAt_map L hg⟩
 
 /-- Compactness, connectedness and embeddedness of the family `E` are independent of the affine
-presentation. -/
+copy. -/
 theorem familyTransport (F : U N ≃ᵃ[ℝ] U N') (K : Set (U N)) (c : U N) (j : WithTop ℕ∞)
     (m : ℕ) :
     (IsCompact (supportFamily K c) ↔ IsCompact (supportFamily (F '' K) (F c))) ∧

@@ -18,7 +18,7 @@ octonions*) then identifies `Z` isometrically with `ℝ`, `ℂ`, `ℍ` or `𝕆`
 
 The classification itself is imported: `CompositionAlgebra.hurwitz_classification` of the package
 albert-sequential-measurements v3.0.1 (`4bdf217`), adapted there from ehrlich-b/composition-algebras.
-This file only supplies the bridge from bilinear compositions on inner product spaces.
+This file only supplies the passage to it from bilinear compositions on inner product spaces.
 
 The norm on each of the four models is the square root of the norm form `CompositionAlgebra.nf`
 of the dependency (the sum of squares of the real coordinates); statements use `nf` directly.
@@ -30,8 +30,8 @@ of the dependency (the sum of squares of the real coordinates); statements use `
   to one of `ℝ`, `ℂ`, `ℍ`, `𝕆` (Hurwitz's theorem, part (ii) of the paper's quoted statement).
 * `normalizeIsotope`: the two unit maps are isometric equivalences and the transported product is
   unital and norm-multiplicative.
-* `compositionClassification`: the isotope of a composition is one of the four models, with the
-  chosen unit pair sent to `1`.
+* `compositionClassification`: the unital product obtained from a composition is that of one of the
+  four algebras, with the chosen unit pair sent to `1`.
 * `compositionDim`: the common dimension is `1`, `2`, `4` or `8` (part (i)).
 -/
 
@@ -69,7 +69,7 @@ variable (P : UnitalData Z)
 instance : AddCommGroup P.Carrier := inferInstanceAs (AddCommGroup Z)
 instance : Module ℝ P.Carrier := inferInstanceAs (Module ℝ Z)
 
-/-- The identity of the underlying space, from the carrier to `Z`. -/
+/-- The identity of the underlying space, from `P.Carrier` to `Z`. -/
 def equiv : P.Carrier ≃ₗ[ℝ] Z := LinearEquiv.refl ℝ Z
 
 instance : Mul P.Carrier := ⟨fun a b => P.equiv.symm (P.m (P.equiv a) (P.equiv b))⟩
@@ -114,7 +114,7 @@ theorem nf_carrier (z : P.Carrier) : nf z = ‖P.equiv z‖ ^ 2 := by
 instance [h : FiniteDimensional ℝ Z] : FiniteDimensional ℝ P.Carrier := h
 instance [h : Nontrivial Z] : Nontrivial P.Carrier := h
 
-/-- Transport of a composition-algebra isomorphism out of the carrier. -/
+/-- Transport of a composition-algebra isomorphism out of `P.Carrier`. -/
 theorem iso_props {D : Type*} [NonAssocRing D] [Module ℝ D] [IsScalarTower ℝ D D]
     [SMulCommClass ℝ D D] [CompositionAlgebra D] {g : P.Carrier ≃ₗ[ℝ] D} (hg : IsCompIso g) :
     ∃ f : Z ≃ₗ[ℝ] D, (∀ z, nf (f z) = ‖z‖ ^ 2) ∧ (∀ a b, f (P.m a b) = f a * f b) ∧ f P.e = 1 := by

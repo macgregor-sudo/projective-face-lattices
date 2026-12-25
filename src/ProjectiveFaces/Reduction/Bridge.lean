@@ -10,14 +10,15 @@ public import Mathlib.Tactic.Module
 /-!
 # From a second fundamental form of type `D` to a bilinear map of model type
 
-The canonical condition `SecondFormType M p d` says that in a local graph `f` at `p` there are a
-linear isomorphism `σ` of the tangent coordinates onto the columns `D²` and a linear map `χ`,
-injective on `Herm₂(D)` with image the first normal space, such that
+The condition `SecondFormType M p d` of the compared statements says that in a local graph `f` at
+`p` there are a linear isomorphism `σ` of the tangent coordinates onto the columns `D²` and a linear
+map `χ`, injective on `Herm₂(D)` with image the first normal space, such that
 `D²f(0)(s, s) = χ (J (σ s))`. For an embedding `e : CoefEmb D d` of a composition algebra `D`
-onto the coefficients of dimension `d`, this file translates the condition into the form used by
-the symbol computation: after composing with any linear map `π` that is injective on the first
+onto the coefficients of dimension `d`, this file translates the condition into the form used in
+`ProjectiveFaces.Symbol`: after composing with any linear map `π` that is injective on the first
 normal space and maps it onto `W`, the second derivative is `h (J(γ x, γ y))` for linear
 isomorphisms `γ : ℝ^m ≃ D²` and `h : Herm₂(D) ≃ W` (`Symbol.IsModelType D`).
+*Model type* `D` is thus type `D` with values spanning the whole target space.
 
 The quadratic identity is polarized with the symmetry of the second derivative of a `C²` map
 (H. A. Schwarz; Mathlib's `ContDiffAt.isSymmSndFDerivAt`).
@@ -102,7 +103,7 @@ end Coord
 variable {V Y W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- Linear-algebra form of the bridge. Let `B` be a symmetric bilinear map with
+/-- Linear-algebra form of the passage to model type. Let `B` be a symmetric bilinear map with
 `B(s, s) = χ (J (σ s))`, where `σ` is a linear isomorphism onto the columns `Col 2 d` and `χ` is
 injective on `Herm 2 d`. If `π` is injective on `χ(Herm 2 d)` and maps it onto `W`, then
 `π ∘ B` has model type `D`. -/
@@ -147,7 +148,7 @@ theorem isModelType_of_formData (e : CoefEmb D d) (B : V →L[ℝ] V →L[ℝ] Y
     Function.comp_apply, ContinuousLinearMap.coe_coe]
   rw [hP]
 
-/-- **Bridge to model type.** If the second fundamental form of a local graph `f` has type `D`
+/-- **Passage to model type.** If the second fundamental form of a local graph `f` has type `D`
 (`FormTypeIn f d`, for an embedding `e : CoefEmb D d`), `f` is `C²` at the origin, and the
 continuous linear map `π` is injective on the first normal space and maps it onto `W`, then
 `π ∘ D²f(0)` has model type `D`: `π (D²f(0)(x, y)) = h (J(γ x, γ y))` for linear isomorphisms
@@ -165,8 +166,8 @@ theorem isModelType_of_formTypeIn (e : CoefEmb D d) {m b : ℕ} {f : U m → U b
     obtain ⟨y, hy, hw⟩ := hπs w
     exact ⟨y, by rw [himage]; exact hy, hw⟩
 
-/-- **Bridge to model type, canonical form.** If `M` has second fundamental form of type `D` at
-`p` (`SecondFormType M p d`), then in every `C^j` local graph `f` at `p` (`j ≥ 2`) and for every
+/-- **Passage from `SecondFormType` to model type.** If `M` has second fundamental form of type `D`
+at `p` (`SecondFormType M p d`), then in every `C^j` local graph `f` at `p` (`j ≥ 2`) and for every
 continuous linear `π` injective on the first normal space of `f` and onto `W`, the bilinear map
 `π ∘ D²f(0)` has model type `D`. -/
 theorem isModelType_of_secondFormType (e : CoefEmb D d) {N : ℕ} {M : Set (U N)} {p : U N}

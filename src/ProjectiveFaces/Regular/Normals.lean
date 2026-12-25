@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 Fix a linear isomorphism `e` of a finite-dimensional real normed space `V` onto a Euclidean space
 `E`. For a set `L ⊆ V` and `p ∈ L`, `normals e L p` is the set of unit vectors `u` in the image of
 the direction space of `L` with `⟪u, e (y - p)⟫ ≥ 0` for all `y ∈ L` (inner unit normals of `L` at
-`p`, in the affine hull of `L`).
+`p`, in the affine hull of `L`; the paper uses the opposite, outward normals).
 
 * `smoothAt_iff_normals`: `p` is smooth on `L` exactly when `L` has a supporting functional at
   `p` and at most one unit normal there.

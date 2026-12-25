@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.Incidence.Flats
 
 /-!
-# Two incidence facts about lines in a projective space
+# Three incidence facts about lines in a projective space
 
 For a projective space with points `P` and lines `ℒ`:
 

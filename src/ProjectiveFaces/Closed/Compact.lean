@@ -13,12 +13,13 @@ projective space of projective dimension `r ≥ 2` onto its faces. Then `K` is c
 The proof follows the paper. Faces corresponding to points are singletons of extreme points
 (`flatIso_singleton`), because every nonempty closed line-free convex set has an extreme point.
 If `K` were unbounded, take an unbounded face `F` of least dimension. Its proper faces are
-compact, so `F` has extreme points `x_j` escaping to infinity; their directions converge to a
-unit vector `u` that recedes from every point of `F`. Choose an extreme point `q` outside `F` (or
+compact, so `F` has extreme points `x_j` tending to infinity; their directions converge to a
+unit vector `u` that is a recession direction of `F`. Choose an extreme point `q` outside `F` (or
 any extreme point if `F = K`) and let `G` be the face joining `F` and `q`. The segments `[q, x_j]`
 lie in the line faces `q x_j`, which are proper faces of `G`, so the ray `q + [0, ∞) u` lies in
 `G` and `q + u` lies in its relative boundary. A proper face of `G` containing `q + u` contains the
-whole ray; so does a maximal proper face `B` of `G` containing it, and `u` recedes from `B`. In the
+whole ray; so does a maximal proper face `B` of `G` containing it, and `u` is a recession
+direction of `B`. In the
 projective space of faces of `G`, the hyperplane `B` meets the line spanned by two extreme points
 of `F`, so `F ∩ B` is nonempty; it is a proper face of `F` (otherwise `G ⊆ B`), and it contains a
 ray in direction `u`. This contradicts the minimality of `F`.
@@ -216,7 +217,7 @@ theorem isCompact_of_flatIso (hK : IsClosed K) (hcv : Convex ℝ K) (hline : Lin
     have h4 := e.monotone h3
     rwa [e.apply_symm_apply] at h4
   have hGc : IsClosed G.1 := isClosed_face hK G.2.2 G.2.1
-  -- extreme points of `F` escaping to infinity
+  -- extreme points of `F` tending to infinity
   have hesc := exists_extremePoint_norm_gt hFc F.2.1 ha hb hab hFfaces hFunb
   choose xs hxs_ext hxs_norm using fun n : ℕ => hesc (n + ‖pt q‖)
   have hxsK : ∀ n, xs n ∈ K.extremePoints ℝ :=

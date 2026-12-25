@@ -36,7 +36,8 @@ instance instBrouwerFixedPoint : BrouwerFixedPoint E where
       ⟨0, by simp⟩
       ⟨f, hf⟩
 
-/-- Unconditional invariance of domain, requiring continuity only on the domain. -/
+/-- Invariance of domain, requiring continuity only on the domain. The fixed-point hypothesis
+`BrouwerFixedPoint E` of the general statement is discharged by the instance above. -/
 theorem isOpen_image_of_continuousOn_injOn (f : E → E) (U : Set E)
     (hU : IsOpen U) (hf : ContinuousOn f U) (hinj : Set.InjOn f U) :
     IsOpen (f '' U) :=

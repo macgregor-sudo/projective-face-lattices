@@ -3,9 +3,9 @@ module
 public import ProjectiveFaces.Projection.Defs
 
 /-!
-# The supports through a point cut out the cone over a line face missing it
+# The supporting functionals through a point cut out the cone over a line face missing it
 
-First paragraph of the proof of Proposition 3.2. Let `p` be an extreme point of `K` and `B` a
+Second paragraph of the proof of Proposition 3.2. Let `p` be an extreme point of `K` and `B` a
 line face missing `p`. For each line face `G ∋ p` the exposing functional `h G` restricts on `E_B`
 to a support of `C_B` vanishing exactly along the ray of `G ∩ B`. These supports cut out `C_B` in
 `E_B` (`cutOut`): a segment from a relative interior vector to an exterior vector leaves the cone

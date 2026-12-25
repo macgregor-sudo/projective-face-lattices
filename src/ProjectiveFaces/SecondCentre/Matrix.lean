@@ -6,18 +6,19 @@ public import ProjectiveFaces.Minors.Main
 /-!
 # The three-by-three matrix of the second centre
 
-Last part of the proof of the paper's Lemma 6.5 before the trace normalization. With linear
-coordinates `(w, s, H)` on `V = ℝ × S × N`, `γ s = (x, y)` and `h H = [[H₁₁, z̄], [z, H₂₂]]`,
-and a linear function `w'` on `V` with `w'(1, 0, 0) = 1`, the map
-`Φ(w, s, H) = [[H, s], [s*, w']]` is a linear isomorphism of `V` onto `Herm₃(D)`
-(`bigEquiv`). At points where `det H = 0`, `H₂₂ x = z̄ y`, `H₂₂ w' = |y|²` and `H₂₂ ≠ 0`,
-`Φ = H₂₂ ξ ξ*` with `ξ = (z̄/H₂₂, 1, ȳ/H₂₂)`, the entry `(1, 3)` being `z̄ y / H₂₂ = x`; only
-products of two elements of `D` occur. Hence `Φ` lies in the set `R₃(D)` of real multiples of
-trace-one idempotents (`Minors.pivotDyad`). If every nonempty relatively open part of `P` spans
-`V`, the points with `H₂₂ = 0` lie in a hyperplane and contain no such part, so by closedness of
-`R₃(D)` (`Minors.rankConeClosed`) all of `Φ(P)` lies in `R₃(D)` (`bigMat_mem_rankOne`).
+Paragraph "The last diagonal entry" of the proof of the paper's Lemma 6.5. With linear coordinates
+`(w, s, H)` on `V = ℝ × S × N`, `γ s = (x, y)` and `h H = [[H₁₁, z̄], [z, H₂₂]]`, and a linear
+function `w'` on `V` with `w'(1, 0, 0) = 1`, the map `Φ(w, s, H) = [[H, s], [s*, w']]` is a linear
+isomorphism of `V` onto `Herm₃(D)` (`bigEquiv`). At points where `det H = 0`, `H₂₂ x = z̄ y`,
+`H₂₂ w' = |y|²` and `H₂₂ ≠ 0`, `Φ = H₂₂ ξ ξ*` with `ξ = (z̄/H₂₂, 1, ȳ/H₂₂)`, the entry `(1, 3)`
+being `z̄ y / H₂₂ = x`; only products of two elements of `D` occur. Hence `Φ` lies in the set
+`R₃(D)` of real multiples of trace-one idempotents (`Minors.pivotDyad`). If every nonempty
+relatively open part of `P` spans `V`, the points with `H₂₂ = 0` lie in a hyperplane and contain no
+such part, so by closedness of `R₃(D)` (`Minors.rankConeClosed`) all of `Φ(P)` lies in `R₃(D)`
+(`bigMat_mem_rankOne`).
 
-Reference: the paper's Lemma 2.7(ii) for the pivot dyads and the closedness of `R₃(D)`.
+Reference: the paper's Lemma 2.7(ii) for the outer products `ξ ξ*` with an entry of `ξ`
+equal to `1` and the closedness of `R₃(D)`.
 -/
 
 @[expose] public section
@@ -66,15 +67,15 @@ theorem bigMat_apply (e : CoefEmb C d) (γ : S ≃ₗ[ℝ] C × C) (h : N ≃ₗ
     (w' : (ℝ × S × N) →ₗ[ℝ] ℝ) (v : ℝ × S × N) (i j : Fin 3) :
     bigMat e γ h w' v i j = e.toLin (matD γ h w' v i j) := rfl
 
-/-- A dyad of embedded entries is the embedding of the dyad in `D`. -/
+/-- The outer product of embedded entries is the embedding of the outer product in `D`. -/
 theorem dyad_emb (e : CoefEmb C d) (ξ : Fin 3 → C) :
     dyad (fun i => e.toLin (ξ i)) = fun i j => e.toLin (ξ i * cstar (ξ j)) := by
   funext i j
   simp [dyad, ← e.map_cstar, ← e.map_mul]
 
-/-- The signed dyad in `D`: if `|z|² = a b`, `z̄ y = b x`, `b W = |y|²` and `b ≠ 0`, then
-`[[a, z̄, x], [z, b, y], [x̄, ȳ, W]] = b ξ ξ*` for `ξ = (z̄/b, 1, ȳ/b)`. Only products of two
-elements occur. -/
+/-- A real multiple of an outer product in `D`: if `|z|² = a b`, `z̄ y = b x`, `b W = |y|²` and
+`b ≠ 0`, then `[[a, z̄, x], [z, b, y], [x̄, ȳ, W]] = b ξ ξ*` for `ξ = (z̄/b, 1, ȳ/b)`. Only products
+of two elements occur. -/
 theorem dyadD (a b W : ℝ) (z x y : C) (hdet : nf z = a * b) (hx : cstar z * y = b • x)
     (hw : b * W = nf y) (hb : b ≠ 0) (i j : Fin 3) :
     (!![a • (1 : C), cstar z, x; z, b • (1 : C), y; cstar x, cstar y, W • (1 : C)] : Matrix _ _ C)
@@ -94,8 +95,8 @@ theorem dyadD (a b W : ℝ) (z x y : C) (hdet : nf z = a * b) (hx : cstar z * y 
   · field_simp; simp
   · rw [← hw]; congr 1; field_simp
 
-/-- The signed dyad for `Φ`: where `det H = 0`, `H₂₂ x = z̄ y`, `H₂₂ w' = |y|²` and `H₂₂ ≠ 0`,
-`Φ = H₂₂ ξ ξ*` for `ξ = (z̄/H₂₂, 1, ȳ/H₂₂)`. -/
+/-- `Φ` as a real multiple of an outer product: where `det H = 0`, `H₂₂ x = z̄ y`,
+`H₂₂ w' = |y|²` and `H₂₂ ≠ 0`, `Φ = H₂₂ ξ ξ*` for `ξ = (z̄/H₂₂, 1, ȳ/H₂₂)`. -/
 theorem matD_eq_dyad (γ : S ≃ₗ[ℝ] C × C) (h : N ≃ₗ[ℝ] Herm2 C) (w' : (ℝ × S × N) →ₗ[ℝ] ℝ)
     (v : ℝ × S × N) (hdet : det (h v.2.2) = 0)
     (hx : cstar (h v.2.2).2.2 * (γ v.2.1).2 = (h v.2.2).2.1 • (γ v.2.1).1)
@@ -109,14 +110,14 @@ theorem matD_eq_dyad (γ : S ≃ₗ[ℝ] C × C) (h : N ≃ₗ[ℝ] Herm2 C) (w'
     linarith
   exact dyadD _ _ _ _ _ _ hdet' hx hw hb i j
 
-/-- The trace of a dyad with one entry equal to `1` is at least one. -/
+/-- The trace of an outer product `ξ ξ*` with `ξ₁ = 1` (counting from 0) is at least one. -/
 theorem one_le_htr_dyad (ξ : Fin 3 → Coef) (h1 : ξ 1 = cone) : 1 ≤ htr (dyad ξ) := by
   have hd : ∀ i, (dyad ξ i i).1.re = csq (ξ i) := fun i => re_cmul_cconj _ _
   simp only [htr, Fin.sum_univ_three, hd, h1, csq_cone]
   linarith [csq_nonneg (ξ 0), csq_nonneg (ξ 2)]
 
-/-- **Signed dyad.** At a point where `det H = 0`, `H₂₂ x = z̄ y`, `H₂₂ w' = |y|²` and
-`H₂₂ ≠ 0`, `Φ` is a real multiple of a trace-one idempotent. -/
+/-- **Real multiple of an idempotent.** At a point where `det H = 0`, `H₂₂ x = z̄ y`,
+`H₂₂ w' = |y|²` and `H₂₂ ≠ 0`, `Φ` is a real multiple of a trace-one idempotent. -/
 theorem bigMat_mem_rankOne_of_ne (hd : Allowed 3 d) (e : CoefEmb C d) (γ : S ≃ₗ[ℝ] C × C)
     (h : N ≃ₗ[ℝ] Herm2 C) (w' : (ℝ × S × N) →ₗ[ℝ] ℝ) (v : ℝ × S × N)
     (hdet : det (h v.2.2) = 0)

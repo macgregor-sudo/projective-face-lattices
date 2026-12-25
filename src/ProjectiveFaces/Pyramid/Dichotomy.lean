@@ -4,20 +4,20 @@ public import ProjectiveFaces.Pyramid.Strict
 public import ProjectiveFaces.Faces.Basic
 
 /-!
-# Thick lines or a pyramid
+# Three extreme points on every line face, or a pyramid
 
-Let `K` be a compact convex set satisfying `LineAxioms K`. By strictness of the maximal faces
+Let `K` be a compact convex set satisfying `LineAxioms K`. By strictness of the maximal proper faces
 (`lineFace_frontier_subset`), the nonempty proper faces of `K` are extreme points and maximal
 proper faces. Hence:
 
 * if every maximal proper face contains at least three extreme points, the faces of `K` form a
   projective plane (`planeFaces_of_thick`);
-* otherwise some maximal face `pq` has exactly the two extreme points `p, q`, and `K` is a pyramid
-  with apex `p` or `q` over a maximal proper face, which is a strictly convex body
+* otherwise some maximal proper face `pq` has exactly the two extreme points `p, q`, and `K` is a
+  pyramid with apex `p` or `q` over a maximal proper face, which is a strictly convex body
   (`thickOrApex_of_lineAxioms`).
 
-For a third extreme point `s`, every maximal face through `s` meets `pq` in `p` or `q`, so every
-extreme point lies in `ps ∪ qs`, and at most one of `ps, qs` has a third extreme point.
+For a third extreme point `s`, every maximal proper face through `s` meets `pq` in `p` or `q`, so
+every extreme point lies in `ps ∪ qs`, and at most one of `ps, qs` has a third extreme point.
 -/
 
 @[expose] public section
@@ -111,9 +111,9 @@ theorem pyramid_of_cover (hK : IsCompact K) (hcv : Convex ℝ K) {B : Set V} {a 
     · refine convexHull_min ?_ hcv
       exact insert_subset (extremePoints_subset ha) (lf_subset hB)
 
-/-- **Thick lines or an apex**, under `LineAxioms`: either every maximal proper face has three
-extreme points, or `K` is the pyramid over a maximal proper face `B`, a strictly convex body, with
-an extreme apex. -/
+/-- **Three extreme points or an apex**, under `LineAxioms`: either every maximal proper face has
+three extreme points, or `K` is the pyramid over a maximal proper face `B`, a strictly convex body,
+with an extreme apex. -/
 theorem thickOrApex_of_lineAxioms (hK : IsCompact K) (hcv : Convex ℝ K) (hA : LineAxioms K) :
     (∀ L, IsLineFace K L → ThreePoints K L) ∨
       ∃ B a, IsLineFace K B ∧ a ∈ K.extremePoints ℝ ∧ IsStrictBody B ∧ IsPyramid K B a := by

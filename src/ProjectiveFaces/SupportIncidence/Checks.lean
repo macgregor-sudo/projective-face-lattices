@@ -3,13 +3,13 @@ module
 public import ProjectiveFaces.SupportIncidence.Main
 
 /-!
-# Checks for the proposition on pairwise intersections of zero sets
+# Checks for Proposition 5.5 (pairwise intersections of zero sets)
 
 * Non-vacuity: an affine copy of `S₃(ℝ)` with full affine hull in some `ℝ^N` is compact, convex,
   has an interior point and `N > 0`, so all hypotheses of `commonZeroIff` and
   `commonZeroIff_noIsolated` hold simultaneously, and both sides of the equivalences are true
   (`model_instance`, `model_conditions`).
-* Junk check (dimension zero): in `ℝ⁰` the whole space is compact, convex, has full affine hull
+* Degenerate case (dimension zero): in `ℝ⁰` the whole space is compact, convex, has full affine hull
   and an interior point, and satisfies (i) and (ii) vacuously, yet it is neither a model nor a
   pyramid (`dim_zero_conditions`, `dim_zero_not_rhs`); so the hypothesis `0 < N` cannot be
   dropped.
@@ -54,7 +54,9 @@ theorem model_instance :
     · exact h0
   exact ⟨N, _, c, hKc, hcv, hfull, hN, hc, hiso'⟩
 
-/-- On that instance both sides of `commonZeroIff` and of `commonZeroIff_noIsolated` hold. -/
+/-- On that instance the extreme points have no isolated points and conditions (i) and (ii) hold,
+the left-hand side of `commonZeroIff` and of `commonZeroIff_noIsolated`. The next example adds the
+right-hand side of `commonZeroIff`. -/
 theorem model_conditions :
     ∃ (N : ℕ) (K : Set (U N)) (c : U N), IsCompact K ∧ Convex ℝ K ∧ affineSpan ℝ K = ⊤ ∧
       0 < N ∧ c ∈ interior K ∧ NoIsolatedPoints (K.extremePoints ℝ) ∧

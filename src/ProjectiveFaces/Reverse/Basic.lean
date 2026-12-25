@@ -11,8 +11,8 @@ Let `K ⊆ ℝ^N` have affine hull all of `ℝ^N` and be affinely isomorphic to 
 maps `f : ℝ^N → Mat 3` and `g : Mat 3 → ℝ^N` (`Pres`). Because the hull of `K` is everything,
 `g ∘ f` is the identity of `ℝ^N` and every `f x` is a Hermitian matrix of trace one. The extreme
 points of `K` are the images under `g` of the trace-one idempotents, and form a compact connected
-embedded smooth submanifold of dimension `2d`, charted through the pivot parametrizations of the
-idempotents composed with `g`.
+embedded smooth submanifold of dimension `2d`, charted through the parametrizations of the
+idempotents in Lemma 2.7(iii) composed with `g`.
 
 Reference: the paper's Lemma 2.7(iii) and the converse part of Theorem 6.1. For extreme points
 under affine isomorphisms see R. T. Rockafellar, *Convex analysis*, Princeton 1970, §18.

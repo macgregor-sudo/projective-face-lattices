@@ -22,12 +22,12 @@ example : Allowed 2 4 ∧ Allowed 3 8 := ⟨Or.inl ⟨by norm_num, by norm_num�
 example : ¬ Allowed 0 1 ∧ ¬ Allowed 2 8 := by
   refine ⟨?_, ?_⟩ <;> rintro (⟨h1, h2⟩ | ⟨h1, h2⟩) <;> omega
 
-/-- Frames exist in every model (so the frame hypotheses of `jordanAutomorphism` are satisfiable,
-including in the octonionic model). -/
+/-- Jordan frames exist, for instance in `Herm 3 8` and `Herm 4 4` (so the frame hypotheses of
+`jordanAutomorphism` are satisfiable, including in the octonionic model). -/
 example : IsFrame 3 8 (diagUnit 3) ∧ IsFrame 4 4 (diagUnit 4) :=
   ⟨diagFrame (by norm_num), diagFrame (by norm_num)⟩
 
-/-- `jordanAutomorphism` applies to the octonionic diagonal frame against itself. -/
+/-- `jordanAutomorphism` applies to the octonionic diagonal Jordan frame against itself. -/
 example : ∃ g : hermSub 3 8 ≃ₗ[ℝ] hermSub 3 8, IsJordanAut g :=
   let ⟨g, hg, _⟩ := jordanAutomorphism (Or.inr ⟨rfl, rfl⟩) (diagFrame (by norm_num))
     (diagFrame (by norm_num))
@@ -52,8 +52,8 @@ example : ∃ Ψ : hermSub 3 8 ≃ₗ[ℝ] hermSub 3 8,
       )
   exact ⟨Ψ, hΨ⟩
 
-/-- A positive diagonal scaling that is not a Jordan automorphism still preserves the cone:
-`diag(1, 2)` scales `E₁₁` to `4 E₁₁`. -/
+/-- A positive diagonal scaling need not be a Jordan automorphism: `diag(1, 2)` scales `E₁₁` to
+`4 E₁₁`. It still preserves the cone (`scale_mem_posCone`). -/
 example : scaleMat ![1, 2] (diagUnit 2 1) = (4 : ℝ) • diagUnit 2 1 := by
   funext a b; fin_cases a <;> fin_cases b <;> norm_num [scaleMat_apply, diagUnit]
 

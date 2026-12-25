@@ -138,7 +138,8 @@ theorem strict_zero_two {B : Set (U N)} (hB : IsStrictBody B) {e : ℝ × U N}
   push Not at h
   exact hpq ((strict_zero hB hnn hq hq0 h).2 p hp hp0)
 
-/-- Membership in the family `E` from a normalized support and two distinct extreme zeros. -/
+/-- Membership in the family `E` from a normalized supporting functional and two distinct extreme
+zeros. -/
 theorem mem_family {K : Set (U N)} {c : U N} {e : ℝ × U N} (he : IsSupport K c e) {p q : U N}
     (hp : p ∈ K.extremePoints ℝ) (hq : q ∈ K.extremePoints ℝ) (hpq : p ≠ q)
     (hp0 : affEval e p = 0) (hq0 : affEval e q = 0) : e ∈ supportFamily K c :=

@@ -14,12 +14,12 @@ open Matrix Quaternion ProjectiveFaces.Assoc
 /-- A Hermitian quaternionic matrix that is not real: `x x*` for `x = (1, i)`. -/
 noncomputable def qx : Fin 2 → ℍ[ℝ] := ![1, ⟨0, 1, 0, 0⟩]
 
--- the spectral theorem applies to a genuinely quaternionic Hermitian matrix
+-- the spectral theorem applies to a Hermitian matrix with quaternion entries that is not real
 example : ∃ (U : Matrix (Fin 2) (Fin 2) ℍ[ℝ]) (t : Fin 2 → ℝ), Uᴴ * U = 1 ∧ U * Uᴴ = 1 ∧
     vecMulVec qx (star qx) = U * diagonal (fun i => algebraMap ℝ ℍ[ℝ] (t i)) * Uᴴ :=
   assocSpectral (isHermitian_vecMulVec qx)
 
--- the off-diagonal entry of that matrix is not real, so it is not a complex matrix in disguise
+-- the off-diagonal entry of that matrix is not real, so it is not a real matrix
 example : (vecMulVec qx (star qx)) 1 0 ≠ algebraMap ℝ ℍ[ℝ] ((vecMulVec qx (star qx) 1 0).re) := by
   intro h
   have := congrArg QuaternionAlgebra.imI h

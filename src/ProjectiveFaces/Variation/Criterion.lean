@@ -3,19 +3,22 @@ module
 public import ProjectiveFaces.Variation.Move
 
 /-!
-# The Hessian criterion (proof of Lemma 6.6, "Consequently, for `b ∈ 𝓕_p` ...")
+# The Hessian criterion (proof of Lemma 6.6, paragraph "Testing nonnegativity on `K`")
 
-At an exposed point `p`, under the hypotheses of Theorem 6.1:
+The set `U` consists of the extreme points with a normalized supporting functional whose only zero
+is that point and whose Hessian there is positive definite.
+At a point `p` of `U`, under the hypotheses of Theorem 6.1:
 
-* `boundary_not_posDef`: a support in `E` vanishing at `p` does not have a positive definite
-  Hessian at `p`. Otherwise every functional vanishing at `c`, `p` and a second zero `q` would be
-  tangent to `E` (`variation`), giving `N ≤ dim E + 2`, against `dim E + 3 ≤ N`
+* `boundary_not_posDef`: a normalized supporting functional in `E` vanishing at `p` does not have a
+  positive definite Hessian at `p`. Otherwise every functional vanishing at `c`, `p` and a second
+  zero `q` would be tangent to `E` (`variation`), giving `N ≤ dim E + 2`, against `dim E + 3 ≤ N`
   (`dim_add_three_le`).
-* `nonneg_of_posDef`, `nonneg_of_psd`: a functional critical at `p` with positive (semi)definite
-  Hessian is nonnegative on `K`. Along the segment from the exposing support `h` to it, the first
-  functional that fails to stay nonnegative would be a positive multiple of a support with a positive
-  definite Hessian, either with the single zero `p` (then nearby functionals remain supports, by
-  `singleZeroOpen`) or in `E` (excluded by `boundary_not_posDef`).
+* `nonneg_of_posDef`, `nonneg_of_psd` (in `Variation/Nonneg.lean`): a functional critical at `p`
+  with positive (semi)definite Hessian is nonnegative on `K`. Along the segment from a
+  normalized supporting functional `h` as in the definition of `U` to it, the last functional
+  nonnegative on `K` would otherwise be a positive multiple of a normalized supporting functional
+  with a positive definite Hessian, either with the single zero `p` (then nearby functionals remain
+  nonnegative on `K`, by `singleZeroOpen`) or in `E` (excluded by `boundary_not_posDef`).
 -/
 
 @[expose] public section
@@ -68,7 +71,8 @@ theorem psd_iff_quad {M : Set (U N)} {p : U N} {m b : ℕ} {A : U N ≃L[ℝ] U 
     exact Matrix.PosSemidef.of_dotProduct_mulVec_nonneg (pencil_herm hg ν) fun x => by
       rw [dot_pencilMat]; exact h x
 
-/-- The bilinear form `(v, u) ↦ A_g(v, u)` as a map into the dual. -/
+/-- The bilinear form `(v, u) ↦ A_g(v, u)` as a map into the dual, `A_g` the Hessian of `g` along
+`M` at `p` (Definition 6.2). -/
 noncomputable def hessMap {m b : ℕ} (f : U m → U b) (ν : Module.Dual ℝ (U b)) :
     U m →ₗ[ℝ] Module.Dual ℝ (U m) where
   toFun v := ν ∘ₗ ((secondDeriv f v : U m →L[ℝ] U b) : U m →ₗ[ℝ] U b)
@@ -101,8 +105,8 @@ theorem exists_hess_solution {M : Set (U N)} {p : U N} {m b : ℕ} {A : U N ≃L
   obtain ⟨v, hv⟩ := hsurj ψ
   exact ⟨v, fun u => by rw [← hv, hessMap_apply]⟩
 
-/-- **Boundary supports have singular Hessians** (proof of Lemma 6.6: `rank A_e ≤ m − 1` on
-`bd D_p`). -/
+/-- **Functionals in `E` have singular Hessians at their zeros in `U`** (proof of Lemma 6.6:
+`rank A_e ≤ m − 1` on `bd D_p`). -/
 theorem boundary_not_posDef {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
     (hM : Embedded 2 (K.extremePoints ℝ) m) (hm : 0 < m) (ha : NearPairs K c)

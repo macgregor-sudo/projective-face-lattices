@@ -12,7 +12,7 @@ public import ProjectiveFaces.ModelFacesN
 `ProjectiveFaces.Closed.closedProjective_of_projectiveFaces` and of
 `ProjectiveFaces.Modular.modularIffFreeJoin_of'`; with the models `modelHyp4` this gives the
 theorems `closedProjective` and `modularIffFreeJoin`, with the statements of
-`ProjectiveFacesTargets`. Non-vacuity of Theorem A on a model of `St₄(ℝ)` is checked as well.
+`ProjectiveFacesTargets`. Non-vacuity of Theorem A on an affine copy of `S₄(ℝ)` is checked as well.
 -/
 
 @[expose] public section
@@ -44,7 +44,7 @@ theorem modularIffFreeJoin {N : ℕ} (K : Set (U N)) (hne : K.Nonempty) (hK : Is
   exact ProjectiveFaces.Modular.modularIffFreeJoin_of' ProjectiveFaces.Global.projectiveFaces
     ProjectiveFaces.ModelFacesN.modelHyp4 K hne hK hcv
 
-/-- Non-vacuity of Theorem A: its hypotheses hold for a model of `St₄(ℝ)` with `r = 3`. -/
+/-- Non-vacuity of Theorem A: its hypotheses hold for an affine copy of `S₄(ℝ)` with `r = 3`. -/
 example : ∃ (M : ℕ) (L : Set (U M)) (P : Type) (ℒ : Set (Set P)), L.Nonempty ∧ IsCompact L ∧
     Convex ℝ L ∧ IsProjectiveSpace ℒ ∧ 2 ≤ 3 ∧ HasProjDim ℒ 3 ∧
       Nonempty (Flat ℒ ≃o Face L) := by

@@ -8,10 +8,10 @@ public import ProjectiveFaces.Nested.StepSmall
 /-!
 # The one-step inequality on nested balls
 
-`diffRatio g x₀ j h t = ‖h‖^(-2j) ∫_{B(x₀,t)} ‖δ_h^j g‖²`. Under the hypotheses of the regularity
-lemma and the bounds of orders `< j`, near each point the ratio for the Hessian satisfies
+`diffRatio g x₀ j h t = ‖h‖^(-2j) ∫_{B(x₀,t)} ‖δ_h^j g‖²`. Under the hypotheses of Lemma 7.3
+(regularity) and the bounds of orders `< j`, near each point the ratio for the Hessian satisfies
 `X(r) ≤ θ X(R) + A (R - r)^(-2j)` on nested radii with `θ 4^j < 1`, uniformly in the step `h`
-(`stepCore`). The proof: the frozen estimate
+(`stepCore`). The proof: the constant-coefficient estimate
 on `η δ_h^j ṽ`, the leading-term expansion `norm_fderiv_fwdDiff_le`, Hölder and interpolation
 (`eLpNorm_tupleWeight_le`, `Interpolation.stepNorm_le_interpolate`) for the products of differences,
 and cutoffs with derivative bounds `C (R - r)^(-a)`.
@@ -157,9 +157,10 @@ theorem stepEstimate {F : V × (V →L[ℝ] V →L[ℝ] W) → G} {v : V → W} 
 
 set_option maxSynthPendingDepth 3 in
 set_option maxHeartbeats 1000000 in
-/-- **One step on nested balls** (part of the paper's Lemma 7.3). Under the hypotheses of the
-regularity lemma and the local bounds of orders `1 ≤ i < j` (`j ≥ 2`), every `x₀ ∈ Ω` has a radius
-`ρ` with `closedBall x₀ (2ρ) ⊆ Ω` and constants `θ`, `A` with `θ 4^j < 1` such that for every step
+/-- **One step on nested balls** (a step in the Lean proof of the paper's Lemma 7.3). Under the
+hypotheses of the regularity lemma and the local bounds of orders `1 ≤ i < j` (`j ≥ 2`), every
+`x₀ ∈ Ω` has a radius `ρ` with `closedBall x₀ (2ρ) ⊆ Ω` and constants `θ`,
+`A` with `θ 4^j < 1` such that for every step
 `0 < ‖h‖ ≤ ρ` the ratio `X = diffRatio (D²v) x₀ j h` is bounded on `[ρ, 2ρ]` and satisfies
 `X r ≤ θ X R + A / (R - r)^(2j)` for `ρ ≤ r < R ≤ 2ρ`. -/
 theorem stepCore {F : V × (V →L[ℝ] V →L[ℝ] W) → G} {v : V → W} {Ω : Set V}

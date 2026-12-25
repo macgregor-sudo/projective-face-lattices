@@ -107,11 +107,11 @@ theorem pivotParam_pivotInv (hd : Allowed 3 d) {k : Fin 3} {X : Mat 3} (hX : X �
   obtain ⟨t, rfl⟩ := hX
   rw [pivotInv_pivotParam]
 
-/-- **Trace normalization is open** (paper's Lemma 6.5, paragraph "Trace normalization gives open
-maps"). Let `M` be, near `x₀`, a local graph over `ℝ^{2d}`, and let `B` carry the lifts of the
-points of `M` in an open set `O ∋ x₀` into `R₃(D)`. Then the trace normalization of `B` maps
+/-- **Trace normalization is open** (paper's Lemma 6.5, "Trace normalization (division by the trace)
+gives open maps"). Let `M` be, near `x₀`, a local graph over `ℝ^{2d}`, and let `B` carry the lifts
+of the points of `M` in an open set `O ∋ x₀` into `R₃(D)`. Then the trace normalization of `B` maps
 `O ∩ M` onto a neighbourhood of `normal B x₀` in `J₃(D)`. The proof uses invariance of domain
-between `ℝ^{2d}` and a pivot chart of `J₃(D)`. -/
+between `ℝ^{2d}` and one of the charts `P_kk > 0` of `J₃(D)` in Lemma 2.7(iii). -/
 theorem normOpen (hd : Allowed 3 d) (B : (ℝ × U N) ≃ₗ[ℝ] hermSub 3 d) {M : Set (U N)}
     {j : WithTop ℕ∞} {x₀ : U N} {b : ℕ} {A : U N ≃L[ℝ] U (2 * d) × U b}
     {Ω : Set (U (2 * d))} {f : U (2 * d) → U b} {W : Set (U N)}
@@ -168,8 +168,8 @@ theorem normOpen (hd : Allowed 3 d) (B : (ℝ × U N) ≃ₗ[ℝ] hermSub 3 d) {
 
 /-- **Overlap of two patches.** If `B` and `B'` both carry the lifts of the points of `M` in an
 open set `O` meeting `M` into `R₃(D)`, and `M` is a `2d`-dimensional embedded manifold, then
-`B ∘ B'⁻¹` carries all of `R₃(D)` into itself (paper's Lemma 6.5, closedness step, with
-Lemma 2.7(iii)). -/
+`B ∘ B'⁻¹` carries all of `R₃(D)` into itself (paper's Lemma 6.5, paragraph
+"From one patch to all of `M`", with Lemma 2.7(iii)). -/
 theorem transfer (hd : Allowed 3 d) (B B' : (ℝ × U N) ≃ₗ[ℝ] hermSub 3 d) {M : Set (U N)}
     {j : WithTop ℕ∞} (hM : Embedded j M (2 * d)) {O : Set (U N)} (hO : IsOpen O) {y : U N}
     (hy : y ∈ O ∩ M) (hB : ∀ z ∈ O ∩ M, (B (lift z) : Mat 3) ∈ rankOne 3 d)
@@ -190,10 +190,10 @@ theorem transfer (hd : Allowed 3 d) (B B' : (ℝ × U N) ≃ₗ[ℝ] hermSub 3 d
   rw [this, Submodule.coe_smul]
   exact rankOne_smul (hB z hz) c
 
-/-- **Propagation between patches** (paper's Lemma 6.5, last paragraph before the sign). Let `M`
-be a compact connected embedded manifold of dimension `2d` in `ℝ^N`, near each point of which
-some linear isomorphism `ℝ × ℝ^N ≃ Herm₃(D)` carries the lifts `(1, y)` into `R₃(D)`. If `B` does
-so on one nonempty open part of `M`, then `B` carries the lift of every point of `M` onto a
+/-- **Propagation between patches** (paper's Lemma 6.5, last paragraph, up to the choice of
+sign). Let `M` be a compact connected embedded manifold of dimension `2d` in `ℝ^N`, near each point
+of which some linear isomorphism `ℝ × ℝ^N ≃ Herm₃(D)` carries the lifts `(1, y)` into `R₃(D)`. If
+`B` does so on one nonempty open part of `M`, then `B` carries the lift of every point of `M` onto a
 nonzero multiple of a trace-one idempotent, and every trace-one idempotent is reached: `B` maps
 the lines over `M` bijectively onto the lines over `J₃(D)`. -/
 theorem propagateRayCharts (hd : Allowed 3 d) {M : Set (U N)} (hMc : IsCompact M)

@@ -7,8 +7,9 @@ public import ProjectiveFaces.Norm.Main
 
 Non-vacuity: the hypotheses of `chartComposition` and `reverseComposition` (a compact convex body
 whose faces form a projective plane, an exposing family, a triangle) hold for the real model
-`St₃(ℝ)` in coordinates, and the conclusions then hold at nonzero vectors. Junk values: the
-statements contain no division; positive definiteness excludes the zero form; the side spaces
+`S₃(ℝ)` in coordinates, and the conclusions then hold at nonzero vectors. Default values (those a
+Lean definition takes outside its intended domain): the statements contain no division;
+positive definiteness excludes the zero form; the side spaces
 are nonzero (`exists_ne_zero_sideSpace`), so `quadratic_of_reverse` is applied to a nonzero `y₀`.
 -/
 
@@ -23,8 +24,8 @@ open ProjectiveFaces.Incidence (IsLineFace PlaneFaces)
 open ProjectiveFaces.Projection
 open ProjectiveFaces.Triangle
 
-/-- On `St₃(ℝ)` the product identity is not vacuous: the product of two nonzero side vectors is
-nonzero, with positive gauge. -/
+/-- On `S₃(ℝ)` the product identity is not vacuous: the product of two nonzero side vectors is
+nonzero, with a positive value of `q_Z`. -/
 example : ∃ (K : Set (U matDim)) (h : Set (U matDim) → (ℝ × U matDim →ₗ[ℝ] ℝ))
     (e : Fin 3 → U matDim) (QX : QuadraticForm ℝ (sideSpace K h e 1))
     (QY : QuadraticForm ℝ (sideSpace K h e 0)) (QZ : QuadraticForm ℝ (sideSpace K h e 2))

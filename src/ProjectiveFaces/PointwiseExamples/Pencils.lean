@@ -7,8 +7,8 @@ public import Mathlib.Algebra.Order.Star.Real
 # Small facts about pencils of Hessians
 
 * In two tangent variables, every nonzero singular matrix has a kernel of dimension one; if the
-  pencil contains all symmetric matrices, conditions (i) with `k = 1` and (ii) hold and the pencil
-  has dimension three.
+  pencil `𝓛_p` contains all symmetric matrices, conditions (i) with `k = 1` and (ii) hold and the
+  pencil has dimension three.
 * Condition (iii) fails when the pencil has dimension less than the normal dimension `b`.
 -/
 

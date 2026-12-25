@@ -17,7 +17,7 @@ namespace ProjectiveFacesTargets
 
 /-! ### Affine dimension -/
 
-/-- The empty set has affine dimension zero (a junk value; every statement assumes nonempty). -/
+/-- The empty set has affine dimension zero (a default value; every statement assumes nonempty). -/
 theorem adim_empty (N : ℕ) : adim (∅ : Set (U N)) = 0 := by
   simp [adim, vectorSpan_empty]
 
@@ -156,7 +156,7 @@ example : Allowed 5 4 := Or.inl ⟨by norm_num, by norm_num⟩
 example : ¬ Allowed 4 8 := by simp [Allowed]
 /-- No model of order zero. -/
 example : ¬ Allowed 0 1 := by simp [Allowed]
-/-- Only the sizes `1, 2, 4, 8` occur. -/
+/-- Only the coefficient dimensions `1, 2, 4, 8` occur. -/
 example : ¬ Allowed 3 3 := by simp [Allowed]
 
 /-- The unit coefficient. -/
@@ -217,11 +217,11 @@ theorem isFlat_singleton {P : Type} (ℒ : Set (Set P)) (a : P) : IsFlat ℒ {a}
   rw [Set.mem_singleton_iff] at hx hy
   exact absurd (hx.trans hy.symm) hxy
 
-/-- The lineality set of the whole space is everything. -/
+/-- The lineality space of the whole space is everything. -/
 theorem lineality_univ (N : ℕ) : lineality (Set.univ : Set (U N)) = Set.univ := by
   ext v; simp [lineality]
 
-/-- The lineality set of a point is the zero vector. -/
+/-- The lineality space of a point is the zero vector. -/
 theorem lineality_singleton {N : ℕ} (x : U N) : lineality ({x} : Set (U N)) = {0} := by
   ext v
   simp only [lineality, Set.mem_singleton_iff, forall_eq, Set.mem_ofPred_eq]

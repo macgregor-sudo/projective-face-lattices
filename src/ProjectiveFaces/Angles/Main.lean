@@ -5,7 +5,7 @@ public import ProjectiveFaces.Angles.Chain
 public import ProjectiveFaces.Norm
 
 /-!
-# The corollary after Proposition 4.3: the angle read from a chain of perspectivities
+# Corollary 4.4: the angle read from a chain of perspectivities
 
 For a triangle `e` of a compact convex body whose faces form a projective plane (the paper's
 `e₁, e₂, e₃` are `e 0, e 1, e 2`; `X, Y, Z` are `sideSpace K h e 1, 0, 2`), with the positive

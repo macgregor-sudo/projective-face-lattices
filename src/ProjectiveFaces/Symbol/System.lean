@@ -13,14 +13,14 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 /-!
-# The tensor system for the second fundamental form and its rank-one symbol
+# The tensor system for the second fundamental form and its linearized symbol at rank-one tensors
 
 Setting. `V` is the tangent space, the unknown takes values in `E`, identified by
 `e : E ≃L (W × W')` with the sum of a space `W` carrying the first normal space and a complement
-`W'`. For a Hessian `H : V →L V →L E` write `B = bPart e H` and `C = cPart e H` for its two
+`W'`. For a Hessian `H : V →L V →L E` write `B = bPart e H` and `B' = cPart e H` for its two
 components. A bilinear map `B : V →L V →L W` has *model type* `C` (`IsModelType`) when, for a
 real composition algebra `C`, linear isomorphisms `γ : V ≃ C²` and `h : Herm₂(C) ≃ W` give
-`B(x,y) = h(J(γx, γy))`.
+`B(x,y) = h(J(γx, γy))`: type `C`, with values spanning the whole target space `W`.
 
 The system (`systemMap`) consists of
 
@@ -28,17 +28,17 @@ The system (`systemMap`) consists of
   quartic forms, where `Q_B` is the symmetric bilinear form chosen smoothly in `B` by the
   normalization `Q_B(w₀, w₀) = 1` and `Q_B(B(x_i,x_i), B(x_i,x_i)) = 0` at finitely many
   `x_i` (`FiniteTests.invertMinor`);
-* the linear equation `C - α_{B,C} ∘ B = 0`, where `α_{B,C}` is determined from `C = α B` on
+* the linear equation `B' - α_{B,B'} ∘ B = 0`, where `α_{B,B'}` is determined from `B' = α B` on
   finitely many pairs whose `B`-values form a basis of `W`.
 
 `tensorSystem`: near any `B₀` of model type with `dim C ≥ 2` this system is `C^∞`, is satisfied
 by every Hessian whose first component has model type and whose second component factors
 through it, and at each such Hessian its derivative is injective on rank-one tensors
-`ξ ⊗ ξ ⊗ c` (`symbolInjective`), which is the hypothesis of the frozen-coefficient estimate.
+`ξ ⊗ ξ ⊗ c` (`symbolInjective`), which is the hypothesis of the constant-coefficient estimate.
 
-This is the first part of the proof of the reduction lemma for the second fundamental form
-(the system `F(B, C) = (x ↦ Q_B(B(x,x)), C - α_{B,C} B)` and the cancellation of `ξ²`). The
-quadric through the null cone is unique up to scale by the two-by-two lemma
+This is the first part of the proof of Lemma 7.4 for the second fundamental form
+(the system `F(B, B') = (x ↦ Q_B(B(x,x)), B' - α_{B,B'} B)` and the cancellation of `ξ²`). The
+quadric through the null cone is unique up to scale by Lemma 6.4
 (`Division.nullQuadratic`).
 -/
 
@@ -100,7 +100,7 @@ def IsModelType (C : Type*) [NonAssocRing C] [Module ℝ C] [IsScalarTower ℝ C
 def bPart (e : E ≃L[ℝ] W × W') : (V →L[ℝ] V →L[ℝ] E) →L[ℝ] (V →L[ℝ] V →L[ℝ] W) :=
   postLL ((ContinuousLinearMap.fst ℝ W W').comp (e : E →L[ℝ] W × W'))
 
-/-- The second component `C` of a Hessian with values in `E ≃ W × W'`. -/
+/-- The second component `B'` of a Hessian with values in `E ≃ W × W'`. -/
 def cPart (e : E ≃L[ℝ] W × W') : (V →L[ℝ] V →L[ℝ] E) →L[ℝ] (V →L[ℝ] V →L[ℝ] W') :=
   postLL ((ContinuousLinearMap.snd ℝ W W').comp (e : E →L[ℝ] W × W'))
 
@@ -110,8 +110,8 @@ def cPart (e : E ≃L[ℝ] W × W') : (V →L[ℝ] V →L[ℝ] E) →L[ℝ] (V �
 @[simp] theorem cPart_apply (e : E ≃L[ℝ] W × W') (H : V →L[ℝ] V →L[ℝ] E) (x y : V) :
     cPart e H x y = (e (H x y)).2 := rfl
 
-/-- The system map. With `B = bPart e H`, `C = cPart e H`, it is
-`ι ((Q_B(B(y_j,y_j), B(y_j,y_j)))_j, C - (Ψ(C) ∘ R(B)) ∘ B)`, where `Ψ(C) = pairSys a b C`
+/-- The system map. With `B = bPart e H`, `B' = cPart e H`, it is
+`ι ((Q_B(B(y_j,y_j), B(y_j,y_j)))_j, B' - (Ψ(B') ∘ R(B)) ∘ B)`, where `Ψ(B') = pairSys a b B'`
 and `R(B)` is meant to invert `pairSys a b B`. -/
 def systemMap {N r : ℕ} {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (e : E ≃L[ℝ] W × W') (ι : ((Fin N → ℝ) × (V →L[ℝ] V →L[ℝ] W')) ≃L[ℝ] G)
@@ -169,9 +169,9 @@ theorem systemMap_differentiableAt {N r : ℕ} {G : Type*} [NormedAddCommGroup G
     (ι : (Fin N → ℝ) × (V →L[ℝ] V →L[ℝ] W') →L[ℝ] G).differentiableAt h12
 
 set_option maxHeartbeats 1000000 in
-/-- **Rank-one symbol test.** Let the first component `B` of `H` have model type through `γ, h`
-with `dim C ≥ 2`, let `q` be differentiable at `B` with `q(B)` a nonzero multiple of `β`
-transported by `h`, let `R` be differentiable at `B`, and let the points `y_j` be unisolvent for
+/-- **Linearized symbol at rank-one tensors.** Let the first component `B` of `H` have model type
+through `γ, h` with `dim C ≥ 2`, let `q` be differentiable at `B` with `q(B)` a nonzero multiple of
+`β` transported by `h`, let `R` be differentiable at `B`, and let the points `y_j` be unisolvent for
 quartic forms. Then for every nonzero covector `ξ` the map `c ↦ DF(H)[ξ ⊗ ξ ⊗ c]` of the system
 map `F` is injective. -/
 theorem symbolInjective (hC : 2 ≤ finrank ℝ C) {N r : ℕ} {G : Type*} [NormedAddCommGroup G]

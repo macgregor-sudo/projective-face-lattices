@@ -14,7 +14,7 @@ with one of `ℝ, ℂ, ℍ, 𝕆`. Composed with the coefficient embeddings of `
 this gives an isometric linear injection `F : Z → Coef` onto `coef d`, `d ∈ {1, 2, 4, 8}`,
 with `F(μ(x, y)) = F(μ(x, y₀)) F(μ(x₀, y))` (`compositionCoef`). The passage from a composition of
 quadratic forms to a unital algebra by two unit vectors is standard (Baez, *The octonions*,
-Bull. AMS 39 (2002), §2.4); Hurwitz's theorem is Hurwitz, *Über die Composition der quadratischen
+Bull. AMS 39 (2002), §2.4); Hurwitz's theorem is Hurwitz, *Ueber die Composition der quadratischen
 Formen von beliebig vielen Variabeln* (1898).
 -/
 

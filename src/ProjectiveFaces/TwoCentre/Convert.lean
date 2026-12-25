@@ -12,7 +12,7 @@ Converts the hypotheses of `IsPatch` (local graphs in the coordinates of `Projec
 into the coordinates `(w, s, H) ∈ ℝ × D² × Herm₂(D)` of the paper's Lemma 6.5 and applies
 `SecondCentre.localRayEquiv`. The coordinates are `Ψ(w, x) = (w, A(x - w p))` for the chart `A`
 of the centre `p`; the normal coordinate of a lifted point at a nearby `q` is identified with
-`Quadric.piQ` through the re-centred chart (`Graph.recentre`) and the change of chart
+`Quadric.piQ` through the recentred chart (`Graph.recentre`) and the change of chart
 (`Graph.graphChangeFirst`). The identification of the tangent and normal coordinates with `D²`
 and `Herm₂(D)` is `Reduction.isModelType_of_formData`.
 

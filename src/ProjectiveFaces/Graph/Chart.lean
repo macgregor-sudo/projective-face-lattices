@@ -104,7 +104,8 @@ variable {j : WithTop ℕ∞} {M : Set X} {p : X} {m b m' b' : ℕ}
   {A : X ≃L[ℝ] U m × U b} {Ω : Set (U m)} {f : U m → U b} {W : Set X}
   {A' : X ≃L[ℝ] U m' × U b'} {Ω' : Set (U m')} {f' : U m' → U b'} {W' : Set X}
 
-/-- The common domain: parameters of the first graph whose point lies in the second window. -/
+/-- The common domain: parameters of the first graph whose point lies in the open set
+`W'` of the second graph. -/
 def transDom (p : X) (A : X ≃L[ℝ] U m × U b) (Ω : Set (U m)) (f : U m → U b) (W' : Set X) :
     Set (U m) :=
   Ω ∩ graphParam p A f ⁻¹' W'

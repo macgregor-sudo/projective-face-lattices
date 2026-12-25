@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.PointwiseExamples.Pencils
 
 /-!
-# Example 8.2: the surface, its local graph at `e₀` and the pencil there
+# Example 8.2: the submanifold `M`, its local graph at `e₀` and the pencil of Hessians
 -/
 
 @[expose] public section
@@ -20,7 +20,7 @@ namespace ProjectiveFaces.PointwiseExamples
 /-- The embedding `u ↦ (u₀, u₁, u₂, u₃, u₁² − u₂²)` of `ℝ⁴` in `ℝ⁵`. -/
 def sphereMap (u : U 4) : U 5 := ![u 0, u 1, u 2, u 3, u 1 ^ 2 - u 2 ^ 2]
 
-/-- The surface `M = {(u, u₁² − u₂²) : u ∈ S³}`. -/
+/-- The submanifold `M = {(u, u₁² − u₂²) : u ∈ S³}`. -/
 def sphereSurface : Set (U 5) := sphereMap '' unitSphere 4
 
 /-- The body `K`: the convex hull of `M`. -/
@@ -29,7 +29,8 @@ def sphereBody : Set (U 5) := convexHull ℝ sphereSurface
 /-- The point `p` of `M` over `e₀ = (1, 0, 0, 0)`. -/
 def spherePoint : U 5 := sphereMap (Pi.single 0 1)
 
-/-- The exposing affine function `x ↦ 1 − u · w` (`u` the first four coordinates of `x`). -/
+/-- The affine function `x ↦ 1 − u · w` (`u` the first four coordinates of `x`), exposing the
+point of `M` over `w`. -/
 def sphereExpose (w : U 4) (x : U 5) : ℝ := 1 - ∑ i : Fin 4, w i * x (Fin.castSucc i)
 
 /-- The function of the local graph of `M` at `p` over the tangent coordinates
@@ -54,7 +55,7 @@ theorem sphereA_symm_apply (z : U 3 × U 2) :
 /-- The parameter domain `|v| < 1`. -/
 def sphereΩ : Set (U 3) := {s | ∑ i, s i ^ 2 < 1}
 
-/-- The window `u₀ > 0`. -/
+/-- The open set `W` of the local graph: `u₀ > 0`. -/
 def sphereW : Set (U 5) := {x | 0 < x 0}
 
 theorem sum_three (s : U 3) : ∑ i, s i ^ 2 = s 0 ^ 2 + s 1 ^ 2 + s 2 ^ 2 := by

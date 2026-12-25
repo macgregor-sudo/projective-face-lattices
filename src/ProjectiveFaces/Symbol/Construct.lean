@@ -6,8 +6,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 /-!
 # Construction of the tensor system
 
-Near a bilinear map `B₀ : V →L V →L W` of model type `C` (`dim C ≥ 2`) we choose, smoothly in
-`B`,
+Near a bilinear map `B₀ : V →L V →L W` of model type `C` (type `C`, with values spanning the whole
+target space `W`; here `dim C ≥ 2`) we choose, smoothly in `B`,
 
 * a symmetric bilinear form `q B` on `W`, normalized by `q B (w₀, w₀) = 1` and
   `q B (B(xᵢ,xᵢ), B(xᵢ,xᵢ)) = 0` at finitely many points `xᵢ` (`quadricChoice`); at every `B` of
@@ -281,7 +281,7 @@ theorem pairChoice [Nontrivial C] (B₀ : V →L[ℝ] V →L[ℝ] W) (hB₀ : Is
 /-- **The tensor system.** Let `dim C ≥ 2` and let `B₀` have model type `C`. There are an open
 neighbourhood `𝒰` of `B₀` and a map `F` from Hessians `H : V →L V →L E` to a Euclidean space,
 `C^∞` where `bPart e H ∈ 𝒰`, such that, for every such `H` whose first component has model type
-and whose second component factors through it as `C = α ∘ B`, one has `F H = 0` and the
+and whose second component factors through it as `B' = α ∘ B`, one has `F H = 0` and the
 derivative of `F` at `H` is injective on rank-one tensors `ξ ⊗ ξ ⊗ c`, `ξ ≠ 0`. -/
 theorem tensorSystem (hC : 2 ≤ finrank ℝ C) (e : E ≃L[ℝ] W × W')
     (B₀ : V →L[ℝ] V →L[ℝ] W) (hB₀ : IsModelType C B₀) :

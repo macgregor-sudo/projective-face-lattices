@@ -5,7 +5,8 @@ public import ProjectiveFaces.Clifford.Matrix
 /-!
 # The first normal space of a pencil of type `J`
 
-A pencil usually arrives as the image of a dual space: a quadratic map `q : ℝ^m → W` into a
+A pencil is a linear space of symmetric matrices, in the paper the space `𝓛_p` of Hessians at `p`.
+It usually arrives as the image of a dual space: a quadratic map `q : ℝ^m → W` into a
 finite-dimensional real space (for a local graph, `q(s) = D²f(0)(s, s)` with values in the
 normal space) and the forms `v ↦ e(q v)`, `e ∈ W*`, written as symmetric matrices `Φ e`. If the
 values of `q` span `W` (so `W` is the first normal space) and the pencil `Φ(W*)` satisfies (i)

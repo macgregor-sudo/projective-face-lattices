@@ -16,7 +16,7 @@ Fix a line face `B₀` missing `p`, affinely independent extreme points `z₀, �
 linear map `P` keeping them affinely independent. Moving each `zᵢ` to a nearby line face `B` by
 the perspectivity from `p` keeps them affinely independent, an open condition. Strictly positive
 barycentric weights on the moved points give a continuous injection of a nonempty open subset of
-`ℝ^d × ℝ^d × ℝ^{d+1}` into the nonextreme part of the relative boundary of `K`; the inverse
+`ℝ^d × ℝ^d × ℝ^{d+1}` into the non-extreme part of the relative boundary of `K`; the inverse
 direction `x ↦ (B ∩ F₁, B ∩ F₂, P x)` for the line face `B` through `x` is a continuous injection
 on a nonempty relatively open part of that boundary. The boundary is a sphere of dimension
 `dim K - 1`, so invariance of dimension in both directions gives `dim K = 3d + 2`.
@@ -359,7 +359,7 @@ theorem dimB : d + d + (d + 1) ≤ n := by
 
 include hK hcv hP hd hp hF₁ hF₂ hF hB₀ hpB₀ hzB hPz h₁ h₂ hKc in
 /-- **Second chart.** The map `x ↦ (B ∩ F₁, B ∩ F₂, P x)`, for `B` the line face through a
-nonextreme boundary point `x`, is a continuous injection on a nonempty relatively open part of the
+non-extreme boundary point `x`, is a continuous injection on a nonempty relatively open part of the
 punctured relative boundary of `K`, hence `dim K - 1 ≤ 3d + 1`. -/
 theorem dimA : n ≤ d + d + (d + 1) := by
   classical

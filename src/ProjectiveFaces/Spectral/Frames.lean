@@ -4,7 +4,7 @@ public import ProjectiveFaces.Spectral.Main
 public import ProjectiveFaces.Spectral.AutoOct
 
 /-!
-# Jordan automorphisms between frames, for every model
+# Jordan automorphisms between Jordan frames, for every model
 
 * `diagFrame n`: the diagonal matrix units `Eᵢᵢ` (unit `cone` at `(i, i)`), a Jordan frame of
   every model with `d ≥ 1`;
@@ -71,7 +71,7 @@ theorem diagFrame (hd : 1 ≤ d) : IsFrame n d (diagUnit n) := by
     · rw [ite_eq_right hab]
       exact Finset.sum_eq_zero fun c _ => ite_eq_right fun h => hab (h.1.trans h.2.symm)
 
-/-- **Jordan automorphisms between frames** (Lemma 2.7(i)): in an allowed model, two Jordan
+/-- **Jordan automorphisms between Jordan frames** (Lemma 2.7(i)): in an allowed model, two Jordan
 frames are related by a linear automorphism of `Herm n d` preserving the Jordan product and the
 trace; it also preserves the pairing, the trace-one idempotents, the positive cone and the
 trace-one section. -/

@@ -3,18 +3,24 @@ module
 public import ProjectiveFaces.Variation.Segment
 
 /-!
-# Moving a contact (proof of Lemma 6.6, "For `e ∈ bd D_p` choose `q ∈ Z(e) \ {p}`")
+# Moving a zero (proof of Lemma 6.6, "For `e ∈ bd D_p` choose `q ∈ Z(e) \ {p}`")
 
-Let `p` be an exposed point with a `C²` local graph `s ↦ p + A⁻¹(s, f s)` of `M = ext K`, let
+The set `U` consists of the extreme points with a normalized supporting functional whose only zero
+is that point and whose Hessian there is positive definite.
+`D_p` is the set of normalized supporting functionals vanishing at `p`, and `A_g` the Hessian of `g`
+along `M` at `p` (Definition 6.2).
+
+Let `p` be a point of `U` with a `C²` local graph `s ↦ p + A⁻¹(s, f s)` of `M = ext K`, let
 `g ∈ E` vanish at `p` and at a second extreme point `q`, and let `φ` be an affine functional with
 `φ(c) = φ(p) = φ(q) = 0` whose restriction to the tangent space is `-A_g(v, ·)` for some `v`. Then
 there are members `ε_t` of `E`, for small `t > 0`, vanishing at `p_t = p + A⁻¹(tv, f(tv))`, with
 `ε_t = g + tφ + o(t)` (`variation`).
 
 The construction of the paper: correct `g + tφ` by `o(t)` to a functional `b_t` critical at `p_t`
-with `b_t(c) = 1` and `b_t(q) = 0`; take supports `h_t → h` with the single zero `p_t`; let `ε_t`
-be the first point of the segment from `b_t` to `h_t` that is nonnegative on `K`. The weight of
-`h_t` is `o(t)` because tangent vectors of `E` at `g` vanish at `q`.
+with `b_t(c) = 1` and `b_t(q) = 0`; take normalized supporting functionals `h_t → h` with the
+single zero `p_t`; let `ε_t` be the first point of the segment from `b_t` to `h_t` that is
+nonnegative on `K`. The weight of `h_t` is `o(t)` because tangent vectors of `E` at `g` vanish at
+`q`.
 -/
 
 @[expose] public section
@@ -28,7 +34,7 @@ open scoped _root_.Topology
 variable {N : ℕ}
 
 set_option maxHeartbeats 1000000 in
-/-- **Variation of a contact.** Under the hypotheses of Theorem 6.1, at an exposed point `p` with a
+/-- **Moving a zero.** Under the hypotheses of Theorem 6.1, at a point `p` of `U` with a
 `C²` local graph, let `g ∈ E` vanish at `p` and at an extreme point `q ≠ p`, and let `φ` vanish at
 `c`, `p`, `q` with `φ(A⁻¹(u, 0)) = -A_g(v, u)` for all `u`. Then some members `ε_t ∈ E` (`t > 0`
 small) vanish at `p + A⁻¹(tv, f(tv))` and satisfy `(ε_t - g - tφ)/t → 0`. -/
@@ -167,7 +173,7 @@ theorem variation {m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     filter_upwards [hΩev] with t ht
     exact crit_add (crit_add (crit_bend hg ht _) (crit_smul (crit_bend hg ht _) _))
       (crit_smul (crit_bend hg ht _) _)
-  -- supports with the single zero `P t`
+  -- normalized supporting functionals with the single zero `P t`
   set ht : ℝ → ℝ × U N := fun t => (a12 t)⁻¹ • Bh t with hhtdef
   have hhtlim : Tendsto ht (𝓝[>] 0) (𝓝 h) := by
     have := (l12.inv₀ one_ne_zero).smul hBh

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import ProjectiveFaces.LocalSmooth.Defs
 
 /-!
-# Hypotheses of the regularity lemma and difference bounds of a fixed order
+# Hypotheses of Lemma 7.3 (regularity) and difference bounds of a fixed order
 
 `InjectiveEllipticHyp F v Ω` collects the hypotheses of the regularity lemma for a fully nonlinear
 second-order system `F (s, D²v (s)) = 0`: the set `Ω` is open, `v` is `C²` on `Ω`, `F` is smooth on an

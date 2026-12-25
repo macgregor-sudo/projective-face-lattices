@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.PerturbedVeronese.Poly
 
 /-!
-# Example 8.4: disjoint tangent spans and no common support
+# Example 8.4: disjoint tangent spans and no common supporting functional
 
 For `a = (1,0,0)` and `b = (1,t,t)`, `t ≠ 0`, the tangent spaces `T̂_a`, `T̂_b` of the lifted cone
 `Ψ` meet only in `0` and together span the six-dimensional space. A nonnegative affine function

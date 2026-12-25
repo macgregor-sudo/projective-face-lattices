@@ -5,13 +5,14 @@ public import ProjectiveFaces.ModelFaces.Join
 /-!
 # The faces of `St 3 d`
 
-Every face of the state space `St 3 d` of an allowed model of order three is empty, a single
-trace-one idempotent, the line `lineSet R = {A ∈ St 3 d | ⟨A, R⟩ = 0}` of a trace-one idempotent
+Every face of the state space `St 3 d` of an allowed model of order three (its elements are called
+states) is empty, a single trace-one idempotent,
+the line face `lineSet R = {A ∈ St 3 d | ⟨A, R⟩ = 0}` of a trace-one idempotent
 `R`, or all of `St 3 d` (`face_cases`). A face containing two distinct trace-one idempotents
-`P ≠ Q` is the line of their orthogonal point `R` unless it is everything; a face with at most one
-trace-one idempotent is empty or that point.
+`P ≠ Q` is the line face of their orthogonal point `R` unless it is everything; a face with at most
+one trace-one idempotent is empty or that point.
 
-Reference: the paper's description of the faces of `St_3(D)` after Definition 2.6 (the faces are
+Reference: the paper's description of the faces of `S₃(D)` after Definition 2.6 (the faces are
 the states supported on the subspaces, and for `𝕆` the spectral description);
 E. M. Alfsen and F. W. Shultz, *Geometry of state spaces of operator algebras*, Birkhäuser 2003,
 Theorem 5.32 (faces of JB-algebra state spaces are the norm-closed ones given by projections).

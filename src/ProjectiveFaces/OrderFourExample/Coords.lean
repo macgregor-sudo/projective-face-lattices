@@ -143,7 +143,7 @@ theorem image_F : C.F '' states 𝕜 (Fin 4) = K := by
 theorem F_injOn : InjOn C.F (states 𝕜 (Fin 4)) := fun ρ hρ σ hσ h => by
   rw [← C.GF hρ, h, C.GF hσ]
 
-/-- The extreme points of `K` are the images of the pure states. -/
+/-- The extreme points of `K` are the images of the pure states `ξ ξ*`, `ξ` a unit vector. -/
 theorem ext_eq : extremePoints ℝ K =
     C.F '' {ρ | ∃ ξ : Fin 4 → 𝕜, star ξ ⬝ᵥ ξ = 1 ∧ ρ = pure ξ} := by
   rw [← (rankBoundary 𝕜).2.2.2.1]

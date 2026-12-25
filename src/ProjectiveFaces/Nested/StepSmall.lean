@@ -30,7 +30,7 @@ variable {V W G : Type*}
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- Two maps that agree on `B(x₀, s)` have the same `j`-th differences in `L²(B(x₀, t))` when
+/-- Two maps that agree on `B(x₀, s)` have the same `n`-th differences in `L²(B(x₀, t))` when
 `t + n ‖h‖ ≤ s`. -/
 theorem eLpNorm_fwdDiff_congr_ball {E : Type*} [NormedAddCommGroup E] {f g : V → E} {x₀ : V}
     {s t : ℝ} (hfg : ∀ y ∈ ball x₀ s, f y = g y) (h : V) (n : ℕ) (hts : t + n * ‖h‖ ≤ s)
@@ -159,10 +159,11 @@ theorem smallStep_core {vt : V → W} (hvt : ContDiff ℝ 2 vt) {j : ℕ} (hj : 
 set_option maxSynthPendingDepth 3 in
 set_option maxHeartbeats 2000000 in
 /-- **The one-step inequality for small steps** `8 j ‖h‖ ≤ R - r`, in `L²` form, on balls of radius
-at most a prescribed `ρ₁`. This is the frozen-coefficient argument: the frozen estimate
+at most a prescribed `ρ₁`. This is the frozen-coefficient argument:
+the constant-coefficient estimate
 (`eLpNorm_frozen_absorb`) applied to `η δ_h^j ṽ` for a globalization `ṽ` of `v`, the commutator bound
 `eLpNorm_hessian_cutoff_sub_le`, the leading-term bound `norm_leading_le`, the product bound
-`eLpNorm_prodWeight_le` and the cut-off difference bound `eLpNorm_fwdDiff_cutoff_le`. -/
+`eLpNorm_prodWeight_le` and the cutoff difference bound `eLpNorm_fwdDiff_cutoff_le`. -/
 theorem stepEstimate_small {F : V × (V →L[ℝ] V →L[ℝ] W) → G} {v : V → W} {Ω : Set V}
     (hyp : InjectiveEllipticHyp F v Ω) {j : ℕ} (hj : 2 ≤ j)
     (hlow : ∀ i, 1 ≤ i → i < j → DiffBoundAt (fderiv ℝ (fderiv ℝ v)) Ω i) (x₀ : V)

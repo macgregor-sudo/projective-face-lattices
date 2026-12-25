@@ -4,7 +4,7 @@ public import ProjectiveFaces.Canonical
 public import ProjectiveFaces.Minors.Basic
 
 /-!
-# Patches for the two-centre lemma
+# Patches for Lemma 6.5 (two centres of projection)
 
 Hypotheses of the paper's Lemma 6.5 in the coordinates of `ProjectiveFacesTargets`. The ambient
 space is `ℝ^N`, the lifted space is `V = ℝ × ℝ^N` and a point `x` lifts to `(1, x)`.

@@ -7,8 +7,8 @@ public import ProjectiveFaces.PlaneMap
 
 For a triangle `e` of a compact convex body whose faces form a projective plane (the paper's
 `e₁, e₂, e₃` are `e 0, e 1, e 2`; `X, Y, Z` are `sideSpace K h e 1, 0, 2`), Proposition 4.3
-(`ProjectiveFaces.Norm.chartComposition`) gives the gauges `q_X, q_Y, q_Z`, positive definite
-quadratic forms, and the bilinear map `μ : X × Y → Z` of the chart off `L₁₂`, with
+(`ProjectiveFaces.Norm.chartComposition`) gives the positive definite quadratic forms
+`q_X, q_Y, q_Z` and the bilinear map `μ : X × Y → Z` of the chart off `L₁₂`, with
 `q_Z(μ(x, y)) = q_X(x) q_Y(y)`.
 
 For unit vectors `x₀, y₀` put `S x = μ(x, y₀)` and `T y = μ(x₀, y)`. Both are isometries onto `Z`,
@@ -22,7 +22,7 @@ carrying the cone over `K` onto the positive cone (`triangleAlgebra`).
 
 The passage from a composition of quadratic forms to a unital algebra by two unit vectors is
 standard (Baez, *The octonions*, Bull. AMS 39 (2002), §2.4); Hurwitz's theorem is Hurwitz,
-*Über die Composition der quadratischen Formen von beliebig vielen Variabeln* (1898).
+*Ueber die Composition der quadratischen Formen von beliebig vielen Variabeln* (1898).
 
 The proof of the cone statement repeats the proof of
 `ProjectiveFaces.PlaneMap.triangleConeEquiv` (same package, `PlaneMap/Main.lean`), keeping the
@@ -94,7 +94,7 @@ theorem algebraOfCharts {e : Fin 3 → V} (hT : IsTriangle K e)
     · exact Or.inr ⟨rfl, rfl⟩
   have pkg := allowedPackage hA
   have hcone : cone ∈ coef d := by simpa using smul_cone_mem_coef hd1 1
-  -- the slot maps, composed with `F`
+  -- the maps `S` and `T`, composed with `F`
   set S : sideSpace K h e 1 →ₗ[ℝ] Coef := F ∘ₗ μ.flip y₀ with hSdef
   set T : sideSpace K h e 0 →ₗ[ℝ] Coef := F ∘ₗ μ x₀ with hTdef
   have hSa : ∀ x, S x = F (μ x y₀) := fun x => rfl
@@ -262,7 +262,7 @@ theorem algebraOfCharts {e : Fin 3 → V} (hT : IsTriangle K e)
     · refine hrc _ hd0 ?_ hPe
       rw [hrep0]
       exact liftPt_mem_liftCone (hT.1 0).1
-  -- the slot maps as linear isomorphisms onto `Z`
+  -- the maps `x ↦ μ(x, y₀)` and `y ↦ μ(x₀, y)` as linear isomorphisms onto `Z`
   let Se := LinearEquiv.ofBijective (μ.flip y₀) ⟨hSZi, hSZ⟩
   let Te := LinearEquiv.ofBijective (μ x₀) ⟨hTZi, hTZ⟩
   have hSe : ∀ x, Se x = μ x y₀ := fun x => rfl
@@ -294,10 +294,11 @@ theorem algebraOfCharts {e : Fin 3 → V} (hT : IsTriangle K e)
 
 /-- **Theorem 4.5.** Let `e` be a triangle of a compact convex body `K` whose faces form a
 projective plane, with `X, Y, Z = sideSpace K h e 1, 0, 2` (the paper's `e₁, e₂, e₃` are
-`e 0, e 1, e 2`). Take the gauges `q_X, q_Y, q_Z` and the bilinear map `μ : X × Y → Z` of
+`e 0, e 1, e 2`). Take the quadratic forms `q_X, q_Y, q_Z` and the bilinear map `μ : X × Y → Z` of
 Proposition 4.3, characterized by the charts of Proposition 4.2 (positive representatives
 `q_X(x) e₁ + e₃ + x`, `q_Y(y) e₂ + e₃ + y`, `q_Z(z) e₁ + e₂ + z` of the extreme points of the sides
-other than the poles, and `q_X(x) e₁ + q_Y(y) e₂ + e₃ + x + y + μ(x, y)` of the extreme points off
+`L₁₃, L₂₃, L₁₂` other than `e₁, e₂, e₁` respectively, and
+`q_X(x) e₁ + q_Y(y) e₂ + e₃ + x + y + μ(x, y)` of the extreme points off
 `L₁₂`, each parametrization bijective), so that `q_Z(μ(x, y)) = q_X(x) q_Y(y)`.
 
 Then for all `x₀ ∈ X`, `y₀ ∈ Y` with `q_X(x₀) = q_Y(y₀) = 1`, with `S x = μ(x, y₀)` and

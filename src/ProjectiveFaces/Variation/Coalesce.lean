@@ -6,7 +6,8 @@ public import ProjectiveFaces.Variation.Tangent
 # Two zeros approaching one point (proof of Lemma 6.6, "Now let two zeros approach `p`")
 
 Let `p` be an extreme point with a `C²` local graph `s ↦ p + A⁻¹(s, f s)` of `M = ext K`, and
-`v ≠ 0`. Hypothesis (a) gives supports `f_t ∈ E` vanishing at `p` and at `p_t = p + A⁻¹(tv, f(tv))`;
+`v ≠ 0`. Hypothesis (a) gives normalized supporting functionals `f_t ∈ E` vanishing at `p` and at
+`p_t = p + A⁻¹(tv, f(tv))`;
 compactness of `E` gives a limit `F ∈ E` along `t_n → 0⁺` (`coalesce`). Then
 
 * `coalesce_hess`: the Hessian of `F` at `p` vanishes on `(v, v)`;

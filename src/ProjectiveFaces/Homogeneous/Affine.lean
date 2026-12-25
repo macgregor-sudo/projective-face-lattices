@@ -7,9 +7,9 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 # Affine maps and linear maps of lifts
 
 An affine map `A : V → W` lifts to the linear map `(t, v) ↦ (t, A₀ v + t • A 0)` of `ℝ × V` to
-`ℝ × W`, where `A₀` is the linear part of `A`. It preserves the height `t`, sends `(1, x)` to
-`(1, A x)` and maps the cone `C(K)` onto `C(A '' K)`. Conversely every height-preserving linear map
-of lifts is the lift of exactly one affine map.
+`ℝ × W`, where `A₀` is the linear part of `A`. It preserves the height `t` (the first coordinate),
+sends `(1, x)` to `(1, A x)` and maps the cone `C(K)` onto `C(A '' K)`. Conversely every
+height-preserving linear map of lifts is the lift of exactly one affine map.
 -/
 
 @[expose] public section

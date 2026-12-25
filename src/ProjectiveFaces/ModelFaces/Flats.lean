@@ -14,7 +14,7 @@ the flats of a projective plane (`modelFlats`), and whose face lattice is modula
 (`ProjectiveFacesTargets.projectiveFaces`), so that statement is not vacuous; `modelFlats_st31` is
 the instance `St 3 1`.
 
-Reference: the paper's Theorem A and the description of the faces of `St_3(D)` after
+Reference: the paper's Theorem A and the description of the faces of `S₃(D)` after
 Definition 2.6.
 -/
 

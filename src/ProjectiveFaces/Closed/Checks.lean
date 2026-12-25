@@ -16,7 +16,7 @@ namespace ProjectiveFaces.Closed
 
 open Set Module ProjectiveFacesTargets
 
-/-- The closed upper half-plane `{x ∈ ℝ² | x₀ ≥ 0}`. -/
+/-- The closed half-plane `{x ∈ ℝ² | x₀ ≥ 0}`. -/
 def halfPlane : Set (U 2) := {x | 0 ≤ x 0}
 
 theorem halfPlane_nonempty : halfPlane.Nonempty := ⟨0, by simp [halfPlane]⟩
@@ -56,7 +56,7 @@ example : ∃ W : Submodule ℝ (U 2), IsCompl (Submodule.span ℝ (lineality ha
 theorem point_finrank_zero : finrank ℝ (Submodule.span ℝ (lineality ({0} : Set (U 1)))) = 0 := by
   rw [lineality_singleton, Submodule.span_zero_singleton, finrank_bot]
 
-/-- Junk check for `ℓ = 0`: `ℝ^0` is a single point, so `A × ℝ^0` is affinely isomorphic to `A`. -/
+/-- Degenerate case `ℓ = 0`: `ℝ^0` is a single point, so `A × ℝ^0` is affinely isomorphic to `A`. -/
 theorem affIsoOn_prod_zero {E : Type*} [AddCommGroup E] [Module ℝ E] (A : Set E) :
     AffIsoOn A (A ×ˢ (univ : Set (U 0))) := by
   refine ⟨(LinearMap.inl ℝ E (U 0)).toAffineMap, (LinearMap.fst ℝ E (U 0)).toAffineMap,

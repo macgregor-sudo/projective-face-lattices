@@ -5,9 +5,10 @@ public import ProjectiveFaces.OrderFourExample.Boundary
 /-!
 # Order four: the family has a boundary at its rank-one members
 
-For the state space of order four over `ℝ` or `ℂ`, normalized at `I/4`, the segment from
-`P₁ = 4 e₀ e₀*` to `P₂ = 4 e₁ e₁*` lies in the family (all its points are positive semidefinite
-of trace four with `e₂, e₃` in the kernel), and `X ↦ Re X₁₁` is nonnegative on the family, zero
+For the state space of order four over `ℝ` or `ℂ` (its elements are called states), normalized at
+`I/4`, the segment from `P₁ = 4 e₀ e₀*` to `P₂ = 4 e₁ e₁*` lies in the family (all its points are
+positive semidefinite of trace four with `e₂, e₃` in the kernel),
+and `X ↦ Re X₁₁` is nonnegative on the family, zero
 at `P₁` and equal to `4` at `P₂ - P₁`. So the family is not a `C¹` manifold without boundary at
 `P₁`, in any dimension. Matrices carry the entrywise sup norm (`Matrix.normedAddCommGroup`).
 -/

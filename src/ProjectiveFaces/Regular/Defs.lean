@@ -8,6 +8,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 Let `L` be a convex set in a real normed space. A *supporting functional* of `L` at `p` is a
 linear functional `f` with `f p ≤ f y` for every `y ∈ L` and with `f` nonconstant on `L`.
+It is not normalized, unlike the supporting functionals of Section 6.
 The level set `f y = f p` in the affine hull of `L` is a supporting hyperplane there.
 Conversely, every supporting hyperplane at `p` in the affine hull arises in
 this way, and two functionals give the same hyperplane exactly when their differences from the
@@ -28,10 +29,11 @@ The main statements (proved in the other files of this folder):
 * `regularDense_off`: the same holds for regular centres lying off any finite family of line
   faces.
 
-The density of regular centres is used, with a Baire category argument, by Labardini-Fragoso,
-Neumann-Coto and Takane (D. Labardini-Fragoso, M. Neumann-Coto, M. Takane, *Cones and convex bodies
-with modular face lattices*, Proc. Amer. Math. Soc. 140 (2012), 4337–4350). Smooth points of
-convex bodies: R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, Section 2.2.
+The density of regular centres is proved with a Baire category argument. The setting, convex bodies
+whose faces form a projective plane, is that of D. Labardini-Fragoso, M. Neumann-Coto and M. Takane,
+*Cones and convex bodies with modular face lattices*, Proc. Amer. Math. Soc. 140 (2012), 4337–4350.
+Smooth points of convex bodies: R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, Section
+2.2.
 -/
 
 @[expose] public section

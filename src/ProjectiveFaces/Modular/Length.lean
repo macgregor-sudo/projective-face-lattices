@@ -12,10 +12,10 @@ Proposition 2.3 hold: midpoints of distinct extreme points lie on the relative b
 two distinct maximal proper faces meet in a single point (`lengthThree`). This is the remark
 after Corollary 5.4 of the paper; the triangle is included as a pyramid over a segment.
 
-Proof. If the lattice is modular, the join of two points has rank two, so it is a proper face
-containing the midpoint, and two distinct coatoms (rank two) meet in an element of rank one,
-a point. Conversely Proposition 2.3 (`Pyramid.midpointMeetIff`) gives a projective plane of
-faces, whose lattice is modular, or a pyramid over a convex body whose relative boundary
+Proof. If the lattice is modular, the join of two points has rank (height in the lattice) two, so it
+is a proper face containing the midpoint, and two distinct coatoms (rank two) meet in an element of
+rank one, a point. Conversely Proposition 2.3 (`Pyramid.midpointMeetIff`) gives a projective plane
+of faces, whose lattice is modular, or a pyramid over a convex body whose relative boundary
 consists of extreme points; the pyramid is the free join of its base and apex, and the face
 lattice of a free join is the product of those of the factors.
 -/

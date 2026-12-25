@@ -250,7 +250,7 @@ theorem segment_isFace (hB : IsStrictBody B) (hP : IsPyramid K B a) {b : V}
     simp at hyθ
     exact hyb hyθ.symm
 
-/-- **Maximal faces of a pyramid.** Every nonempty maximal proper face of the pyramid over a
+/-- **Maximal proper faces of a pyramid.** Every nonempty maximal proper face of the pyramid over a
 strictly convex body is the base or a segment from the apex to an extreme point of the base. -/
 theorem pyramid_lineFace (hB : IsStrictBody B) (hP : IsPyramid K B a) {L : Set V}
     (hL : IsLineFace K L) : L = B ∨ ∃ b ∈ B.extremePoints ℝ, L = segment ℝ a b := by

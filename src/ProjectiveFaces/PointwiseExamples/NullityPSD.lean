@@ -4,7 +4,7 @@ public import ProjectiveFaces.PointwiseExamples.NullityChart
 public import Mathlib.Analysis.Matrix.PosDef
 
 /-!
-# Example 8.3: the body is `St₄(ℝ)`
+# Example 8.3: the body is `S₄(ℝ)`
 
 The convex hull of the `vvᵀ`, `|v| = 1`, is the set of positive semidefinite symmetric matrices
 of trace one (spectral theorem), in the coordinates of `symOfCoord`.
@@ -42,7 +42,7 @@ theorem coord_entry (x : U 9) : x = ![symOfCoord x 0 1, symOfCoord x 0 2, symOfC
     symOfCoord x 3 3] := by
   funext i; fin_cases i <;> rfl
 
-/-- **`St₄(ℝ)`.** The body of Example 8.3 is the set of points whose symmetric matrix of trace
+/-- **`S₄(ℝ)`.** The body of Example 8.3 is the set of points whose symmetric matrix of trace
 one is positive semidefinite. -/
 theorem nullityBody_eq_psd : nullityBody = {x | (symOfCoord x).PosSemidef} := by
   apply Set.Subset.antisymm

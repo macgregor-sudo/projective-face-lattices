@@ -6,12 +6,12 @@ public import ProjectiveFaces.OrderFourExample.Coords
 # Examples 8.7 and 8.8 for affine copies of `S₄(ℝ)` and `S₄(ℂ)`
 
 For an affine copy `K ⊆ ℝ^N` of `S₄(D)` with full affine hull, in the density-matrix coordinates
-`F`, `G`, `Ξ`: the centre `F(I/4)` is an interior point; the normalized nonnegative affine
-functions are `Ξ P` with `P ⪰ 0` and `tr P = 4`; `Ξ P` vanishes at the extreme point `F(ξξ*)`
-exactly when `P ξ = 0`, and on all mixtures of such points; the family `E` normalized at `F(I/4)` is
-the image of the matrices of trace four with an orthonormal pair in the kernel, it is compact,
-hypothesis (a) holds, and `E` is not a `C¹` manifold without boundary. The rank-one members form a
-compact subfamily that already gives (a). The same holds (compactness, (a), failure of the
+`F`, `G`, `Ξ`: the normalizing point `F(I/4)` is an interior point; the normalized nonnegative
+affine functions are `Ξ P` with `P ⪰ 0` and `tr P = 4`; `Ξ P` vanishes at the extreme point `F(ξξ*)`
+exactly when `P ξ = 0`, and on all convex combinations of such points; the family `E` normalized at
+`F(I/4)` is the image of the matrices of trace four with an orthonormal pair in the kernel, it is
+compact, hypothesis (a) holds, and `E` is not a `C¹` manifold without boundary. The rank-one members
+form a compact subfamily that already gives (a). The same holds (compactness, (a), failure of the
 manifold condition) for the family normalized at any interior point.
 -/
 
@@ -57,7 +57,7 @@ variable (C : Coords 𝕜 d N K)
 theorem convex_K (C : Coords 𝕜 d N K) : Convex ℝ K := by
   rw [← C.image_F]; exact convex_states.affine_image C.F
 
-/-- **The centre `F(I/4)` is an interior point of `K`.** -/
+/-- **The normalizing point `F(I/4)` is an interior point of `K`.** -/
 theorem cen_interior (C : Coords 𝕜 d N K) : C.F (cen 𝕜 (Fin 4)) ∈ interior K := by
   set c₀ := C.F (cen 𝕜 (Fin 4))
   have hconv := C.convex_K
@@ -86,7 +86,7 @@ theorem cen_interior (C : Coords 𝕜 d N K) : C.F (cen 𝕜 (Fin 4)) ∈ interi
   have h2 : affEval e x = 0 := by rw [← hQe, hQ0, map_zero]; simp [affEval]
   rw [hfe] at h2; linarith
 
-/-- **The family normalized at the centre**, in matrix terms. -/
+/-- **The family normalized at `F(I/4)`**, in matrix terms. -/
 theorem family_eq (C : Coords 𝕜 d N K) :
     supportFamily K (C.F (cen 𝕜 (Fin 4))) = C.Ξ '' famE 𝕜 (Fin 4) := by
   ext e; constructor
@@ -132,7 +132,8 @@ theorem posDef_pos' (C : Coords 𝕜 d N K) {P : Matrix (Fin 4) (Fin 4) 𝕜} (h
     {x : U N} (hx : x ∈ K) : 0 < affEval (C.Ξ P) x := by
   rw [C.affEval_Ξ]; exact posDef_pos hP (C.G_mem_FG hx).1
 
-/-- A singular `P` vanishes on all mixtures of the pure states of its kernel. -/
+/-- A singular `P` vanishes on all mixtures (convex combinations) of the pure states `ξξ*`
+with `P ξ = 0`. -/
 theorem mixtures (C : Coords 𝕜 d N K) {P : Matrix (Fin 4) (Fin 4) 𝕜} {ρ : Matrix (Fin 4) (Fin 4) 𝕜}
     (hρ : ρ ∈ convexHull ℝ {σ | ∃ ξ : Fin 4 → 𝕜, star ξ ⬝ᵥ ξ = 1 ∧ P *ᵥ ξ = 0 ∧ σ = pure ξ}) :
     affEval (C.Ξ P) (C.F ρ) = 0 := by
@@ -191,7 +192,7 @@ theorem rankOne (C : Coords 𝕜 d N K) :
     exact ⟨_, ⟨_, ⟨ψ, hψ, by simp⟩, rfl⟩, h1, h2⟩
 
 /-- **At every interior point**: the family is compact, every two distinct extreme points share
-a support, and the family is not a `C¹` manifold without boundary. -/
+a supporting functional, and the family is not a `C¹` manifold without boundary. -/
 theorem any_centre (C : Coords 𝕜 d N K) {c : U N} (hc : c ∈ interior K) :
     IsCompact (supportFamily K c) ∧
     (∀ p ∈ extremePoints ℝ K, ∀ q ∈ extremePoints ℝ K, p ≠ q → SharedSupport K c p q) ∧

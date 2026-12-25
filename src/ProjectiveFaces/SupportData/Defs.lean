@@ -5,7 +5,7 @@ public import ProjectiveFaces.Graph.Ambient
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
-# Supports at a point of a smooth extreme set: definitions and first facts
+# Supporting functionals at a point of a smooth set of extreme points: definitions, first facts
 
 Let `M` be, near `q`, a local graph `s ↦ q + A⁻¹ (s, f s)`.
 
@@ -17,9 +17,9 @@ Let `M` be, near `q`, a local graph `s ↦ q + A⁻¹ (s, f s)`.
 * `PosHessAt M q e`: that Hessian is positive definite in every `C²` local graph at `q`.
 
 Proved here: `renormalize` (a nonzero affine function nonnegative on a full-dimensional `K` is
-positive at interior points, and rescaling gives a normalized support with the same zeros),
-`crit_of_min` and `crit_of_support` (every normalized support is critical along `M` at each of its
-zeros on `M`: the restriction to `M` has a minimum there).
+positive at interior points, and rescaling gives a normalized supporting functional with the same
+zeros), `crit_of_min` and `crit_of_support` (every normalized support is critical along `M` at each
+of its zeros on `M`: the restriction to `M` has a minimum there).
 -/
 
 @[expose] public section

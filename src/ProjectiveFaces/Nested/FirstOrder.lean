@@ -6,7 +6,7 @@ public import ProjectiveFaces.Nested.OrderOne
 /-!
 # First differences of the Hessian
 
-Under the hypotheses of the regularity lemma, the Hessian `H = D²v` satisfies
+Under the hypotheses of Lemma 7.3 (regularity), the Hessian `H = D²v` satisfies
 `∫_{B(x,r)} ‖H (y + h) - H y‖² ≤ C ‖h‖²` near every point of `Ω`.
 
 Proof: freeze the coefficient `A = ∂₂F (x, H x)` at the centre `x`. On a small ball the derivative of `F`
@@ -60,8 +60,9 @@ theorem symbol_diff_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
         exact mv.trans (by gcongr)
     _ = ε * ‖X' - X‖ + (ε + ‖L‖) * ‖y' - y‖ := by ring
 
-/-- **First differences** (order one of the paper's Lemma 7.3). Under the hypotheses of the
-regularity lemma, the Hessian satisfies local `L²` bounds on first differences of order `‖h‖`. -/
+/-- **First differences** (the case `j = 1` of the induction in the Lean proof of Lemma 7.3). Under
+the hypotheses of the regularity lemma, the Hessian satisfies local `L²` bounds on first differences
+of order `‖h‖`. -/
 theorem diffBoundAt_one {F : V × (V →L[ℝ] V →L[ℝ] W) → G} {v : V → W} {Ω : Set V}
     (hyp : InjectiveEllipticHyp F v Ω) :
     DiffBoundAt (fderiv ℝ (fderiv ℝ v)) Ω 1 := by

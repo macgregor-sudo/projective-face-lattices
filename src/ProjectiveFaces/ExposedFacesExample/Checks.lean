@@ -10,8 +10,8 @@ public import ProjectiveFaces.ExposedFacesExample.Lattice
 * Non-vacuity: the hypotheses of `upper_exposed`, `lower_exposed`, `rim_extreme`,
   `frontier_exposed` and `face_cases` are met by explicit points and faces.
 * Non-degeneracy of the lattice statements: the exposed face lattice is not a chain (the top point
-  and the disc are incomparable atoms), so its modularity is not automatic, and the length-two
-  chain is strict.
+  and the disc are incomparable atoms), so it is not modular merely by being a chain, and the
+  length-two chain is strict.
 -/
 
 @[expose] public section

@@ -3,11 +3,13 @@ module
 public import ProjectiveFaces.SpinBasic.Cone
 
 /-!
-# The plane of a null matrix and the fibres of `J`
+# The plane of a null element and the fibres of `J`
 
-For a nonzero future null matrix `n` (`det n = 0`, `tr n > 0`; these are exactly the `J(s)` with
+Here `C` is any real composition algebra (the paper's `𝔻`). For a nonzero future null element `n` of
+`Herm₂(C)` (`det n = 0`, `tr n > 0`; these are exactly the `J(s)` with
 `s ≠ 0`), the operator `n / tr n` is the orthogonal projection of `C²` onto the plane
-`Σ_n = im n = ker n♯`, of real dimension `dim C`. A vector `t` lies in `Σ_n` exactly when
+`Σ_n = im n = ker n♯`, `n♯ = (tr n) I - n`, a real subspace of dimension `dim C`. A vector `t` lies
+in `Σ_n` exactly when
 `J(t)` is a nonnegative multiple of `n`, and on `Σ_n` the polarization is
 `J(t, u) = ⟨t, u⟩ n / tr n`. In particular the fibre `J⁻¹(n)` is the sphere of radius
 `√(tr n)` in `Σ_n`. For `s ≠ 0`, `n'♯ s = 0` only for `n' ∈ ℝ J(s)`, so `ℝ J(s)` is the
@@ -33,11 +35,11 @@ theorem nsq_add (t u : C × C) : nsq (t + u) = nsq t + 2 * ip2 t u + nsq u := by
 theorem nsq_smul (r : ℝ) (t : C × C) : nsq (r • t) = r ^ 2 * nsq t := by
   simp only [nsq, ip2_smul_left, ip2_smul_right]; ring
 
-/-- `J(s)` with `s ≠ 0` is a nonzero future null matrix. -/
+/-- `J(s)` with `s ≠ 0` is a nonzero future null element. -/
 theorem det_J_tr_J [Nontrivial C] {s : C × C} (hs : s ≠ 0) : det (J s) = 0 ∧ 0 < tr (J s) :=
   ⟨det_J s, by rw [tr_J]; exact nsq_pos hs⟩
 
-/-- For a null matrix, `n² = (tr n) n`: so `n / tr n` is idempotent (and symmetric by
+/-- For a null element, `n² = (tr n) n`: so `n / tr n` is idempotent (and symmetric by
 `act_symm`), the orthogonal projection onto its image. -/
 theorem act_act_of_det_eq_zero {n : Herm2 C} (hd : det n = 0) (t : C × C) :
     act n (act n t) = tr n • act n t := by
@@ -60,8 +62,7 @@ theorem range_eq_plane {n : Herm2 C} (hd : det n = 0) (ht : 0 < tr n) :
     refine ⟨(tr n)⁻¹ • t, ?_⟩
     rw [actL_apply, act_smul_right, ← h, smul_smul, inv_mul_cancel₀ ht.ne', one_smul]
 
-/-- `n♯` is positive semidefinite when `n` is a nonzero future null matrix: the vanishing of
-`⟨n♯ t, t⟩` forces `n♯ t = 0`. -/
+/-- For a nonzero future null `n`, the vanishing of `⟨n♯ t, t⟩` forces `n♯ t = 0`. -/
 theorem act_sharp_eq_zero_of_ip2 {n : Herm2 C} (hd : det n = 0) (ht : 0 < tr n) {t : C × C}
     (h : ip2 (act (sharp n) t) t = 0) : act (sharp n) t = 0 := by
   have hsq : nsq (act (sharp n) t) = tr n * ip2 (act (sharp n) t) t := by
@@ -70,7 +71,7 @@ theorem act_sharp_eq_zero_of_ip2 {n : Herm2 C} (hd : det n = 0) (ht : 0 < tr n) 
   rw [h, mul_zero] at hsq
   exact nsq_eq_zero_iff.mp hsq
 
-/-- **The plane of a null matrix.** For a nonzero future null `n`, `t ∈ Σ_n` iff `J(t)` is a
+/-- **The plane of a null element.** For a nonzero future null `n`, `t ∈ Σ_n` iff `J(t)` is a
 nonnegative multiple of `n`. -/
 theorem mem_plane_iff [Nontrivial C] {n : Herm2 C} (hd : det n = 0) (ht : 0 < tr n)
     (t : C × C) : t ∈ plane n ↔ ∃ c : ℝ, 0 ≤ c ∧ J t = c • n := by
@@ -132,7 +133,7 @@ theorem Jpair_of_mem_plane [Nontrivial C] {n : Herm2 C} (hd : det n = 0) (ht : 0
     J_of_mem_plane hd ht (Submodule.add_mem _ htm hum), nsq_add] at h
   linear_combination (norm := module) (-(1 / 2 : ℝ)) • h
 
-/-- The plane `Σ_n` of a nonzero future null matrix has real dimension `dim C`. -/
+/-- The plane `Σ_n` of a nonzero future null `n` has real dimension `dim C`. -/
 theorem finrank_plane [Nontrivial C] {n : Herm2 C} (hd : det n = 0) (ht : 0 < tr n) :
     Module.finrank ℝ (plane n) = Module.finrank ℝ C := by
   obtain ⟨a, b, z⟩ := n
@@ -201,7 +202,7 @@ theorem Jpair_act [Nontrivial C] (s w : C × C) : Jpair s (act (J s) w) = ip2 s 
   rw [Jpair_of_mem_plane hd ht hsm hwm, ← act_symm, act_J_self, ip2_smul_left, ← tr_J,
     mul_div_cancel_left₀ _ ht.ne']
 
-/-- **Annihilator of `s`.** For `s ≠ 0`, `n'♯ s = 0` exactly for `n' ∈ ℝ J(s)`. -/
+/-- **Matrices with `n'♯ s = 0`.** For `s ≠ 0` these are exactly the `n' ∈ ℝ J(s)`. -/
 theorem act_sharp_eq_zero_iff [Nontrivial C] {s : C × C} (hs : s ≠ 0) (n' : Herm2 C) :
     act (sharp n') s = 0 ↔ ∃ c : ℝ, n' = c • J s := by
   constructor

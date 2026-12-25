@@ -3,9 +3,10 @@ module
 public import ProjectiveFaces.Glue.Step
 
 /-!
-# The gauge of the new column
+# The coordinate maps of the new column
 
-Proof of Theorem 5.2, induction step. Let the gauge `y` glue the first `m ≥ 3` frame indices and
+Proof of Theorem 5.2, induction step. Let the coordinate maps `y_{st} : X_{st} → D` glue the
+first `m ≥ 3` indices of a frame (`r + 1` projectively independent points) and
 let `ω = m` be the next one. For `s < t < m`, the plane face of `s, t, ω` gives maps `F, S, T`
 (`tripleGlued`), and every extreme point `x` with `x_ω > 0` satisfies the relations of
 `tripleRel`. With `u_s = x_{sω} / x_ω` these say that the top-left block of order `m` of `x`
@@ -89,10 +90,11 @@ theorem bmat_minors {m d : ℕ} (hm : m ≤ n) (h2 : 2 ≤ m) (hAm : Allowed m d
     rw [hcq, bmat_smul]
     exact minors_smul ((rankOne_eq hAm).le (hG.2.1 b' q hq hb')).2 c
 
-/-- **The gauge of the new column** (proof of Theorem 5.2). If `y` glues the first `m ≥ 3` frame
-indices, then `d ≠ 8`, and there are maps `Y_s : X_{sω} → D` onto `D = coef d` (`ω = m`) such that
-every extreme point `x` with `α = x_ω > 0` has, with `u_s = x_{sω} / α`, diagonal entries
-`x_s = α |Y_s(u_s)|²` and side entries `y_{st}(x_{st}) = α Y_s(u_s) conj Y_t(u_t)`. -/
+/-- **The coordinate maps of the new column** (proof of Theorem 5.2). If `y` glues the first
+`m ≥ 3` frame indices, then `d ≠ 8`, and there are maps `Y_s : X_{sω} → D` onto `D = coef d`
+(`ω = m`) such that every extreme point `x` with `α = x_ω > 0` has, with `u_s = x_{sω} / α`,
+diagonal entries `x_s = α |Y_s(u_s)|²` and side entries
+`y_{st}(x_{st}) = α Y_s(u_s) conj Y_t(u_t)`. -/
 theorem newColumn {m d : ℕ} (hm3 : 3 ≤ m) (hm : m + 1 ≤ n) (hA : Allowed m d)
     {y : Gauge hf p a (Nat.le_of_succ_le hm)} (hG : Glued C (Nat.le_of_succ_le hm) d y) :
     d ≠ 8 ∧ ∃ Y : ∀ s : Fin m,

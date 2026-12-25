@@ -9,7 +9,7 @@ public import ProjectiveFaces.Incidence.Subspace
 
 * The projective line with three points (`line3`) is a projective space of dimension one.
 * The Fano plane (`fano`) is a projective space of dimension two, so the hypotheses of the plane
-  statements (a flat of height three) can hold.
+  statements (a flat of height three in the lattice of flats, that is, a plane) can hold.
 * Boundary cases: the empty set has no projective plane of faces; the flat spanned by a point and
   itself is that point; `rank` of the bottom is zero.
 -/
@@ -92,8 +92,8 @@ three in a projective space. -/
 example : height (⊤ : Flat fano) = 3 := by
   rw [hasProjDim_iff_height.1 fano_hasProjDim]; rfl
 
-/-- In the Fano plane two distinct lines meet in exactly one point (an instance of
-`lines_meet_in_plane`). -/
+/-- The Fano plane contains two distinct lines (an instance of
+`exists_two_lines_in_plane`). -/
 example : ∃ S S' : Flat fano, rank S = 2 ∧ rank S' = 2 ∧ S ≠ S' := by
   have hQ : height (⊤ : Flat fano) = 3 := by rw [hasProjDim_iff_height.1 fano_hasProjDim]; rfl
   obtain ⟨S, S', -, -, h1, h2, h3⟩ := exists_two_lines_in_plane fano_isProjectiveSpace hQ

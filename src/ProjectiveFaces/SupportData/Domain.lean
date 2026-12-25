@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.SupportData.Exposure
 
 /-!
-# Supports parametrized by their linear parts
+# Normalized supporting functionals parametrized by their linear parts
 
 Let `K ⊆ ℝ^N` be compact and `c ∈ ℝ^N`. For a linear form `ℓ` put `σ(ℓ) = sup_{y ∈ K} ℓ(y - c)`, the
 support function of `K - c`, and `g_ℓ(y) = σ(ℓ) - ℓ(y - c)`. Then `g_ℓ ≥ 0` on `K`, `g_ℓ` vanishes
@@ -17,7 +17,7 @@ invariance-of-domain argument in `ProjectiveFaces.SupportData.Open`.
 
 We also record two facts about functionals critical along a local graph: criticality may be checked
 in one `C¹` chart (`crit_of_chart`), and in a fixed chart at `p` a functional critical at a point
-`q` of the chart is determined by its value at `q` and its restriction to the normal coordinates
+`q` of the chart is determined by the normal coordinates of its linear part
 (`crit_unique`).
 
 Reference: the support function and polar body, R. T. Rockafellar, *Convex analysis*, §13.
@@ -163,7 +163,8 @@ theorem zeros_nsup {K : Set (U N)} {c ℓ : U N} (hσ : 0 < sig K c ℓ) :
 
 /-! ### The single-zero domain and the zero map -/
 
-/-- The linear forms `ℓ` with `σ(ℓ) > 0` whose normalized support has at most one extreme zero. -/
+/-- The linear forms `ℓ` with `σ(ℓ) > 0` whose normalized support has at most one extreme zero
+(exactly one when `K` is nonempty and compact). -/
 def Dom (K : Set (U N)) (c : U N) : Set (U N) :=
   {ℓ | 0 < sig K c ℓ ∧ nsup K c ℓ ∉ supportFamily K c}
 
@@ -256,15 +257,15 @@ theorem dual_ext_single {b : ℕ} {φ ψ : Module.Dual ℝ (U b)}
     (h : ∀ k, φ (Pi.single k 1) = ψ (Pi.single k 1)) : φ = ψ := by
   ext k; exact h k
 
-/-- The linear part of `e` on the tangent space at `q = param a` of the recentred chart. -/
+/-- The inverse of the chart `A` followed by the shear by `L`: `(u, k) ↦ A⁻¹(u, k + L u)`. -/
 theorem recentre_symm_apply {m b : ℕ} (A : U N ≃L[ℝ] U m × U b) (L : U m →L[ℝ] U b)
     (u : U m) (k : U b) :
     (A.trans (shearEquiv L)).symm (u, k) = A.symm (u, k + L u) := by
   simp [ContinuousLinearEquiv.symm_trans_apply, shearEquiv_symm_apply]
 
 /-- **Critical functionals are determined by their normal part.** In a `C¹` chart at `p`, two
-functionals critical along `M` at the same point `q` of the chart window with the same normal
-coordinates coincide. -/
+functionals critical along `M` at the same point `q` of the open set `W` of the chart (the set about
+`p` on which `M` is the graph) with the same normal coordinates coincide. -/
 theorem crit_unique {M : Set (U N)} {p q : U N} {m b : ℕ} {A : U N ≃L[ℝ] U m × U b}
     {Ω : Set (U m)} {f : U m → U b} {W : Set (U N)} (hg : IsGraphAt 1 M p A Ω f W)
     (hqM : q ∈ M) (hqW : q ∈ W) {e e' : ℝ × U N} (he : Crit M q e) (he' : Crit M q e')

@@ -5,14 +5,15 @@ public import ProjectiveFaces.Glue.Triple
 /-!
 # The last column ranges freely
 
-Proof of Theorem 5.2, induction step. Let `ω` be a frame index and `J` a set of smaller indices.
+Proof of Theorem 5.2, induction step. Let `ω` be an index of a frame (`r + 1`
+projectively independent points) and `J` a set of smaller indices.
 For every choice of vectors `u_s ∈ X_{sω}`, `s ∈ J`, some extreme point `x` of the face
 `F_{J ∪ {ω}}` has `a_ω(1, x) > 0` and frame coordinates `x_{sω} = a_ω(1, x) u_s` for all `s ∈ J`
 (`lastColumnFree`).
 
 On each line `L_{sω}` the chart of Proposition 4.2(i) (`edgeChart`, from the plane through a third
 frame point) gives an extreme point `σ_s` with coordinates proportional to `(u_s, 1)`. The
-hyperplanes `H_s = σ_s ∨ F_{[n] ∖ {s, ω}}` meet `F_{J ∪ {ω}}` in a nonzero flat, and none of its
+hyperplanes `H_s = σ_s ∨ F_{[n] ∖ {s, ω}}` meet `F_{J ∪ {ω}}` in a nonempty flat, and none of its
 points lies in `F_J`; for a point `x` of it, the deletion of all entries except those at `s, ω`
 (`ProjectiveFaces.Compression.projectExtreme`) sends `(1, x)` to a positive multiple of `(1, σ_s)`,
 which fixes the coordinate `x_{sω}`.
@@ -41,7 +42,8 @@ namespace Ctx
 variable (C : Ctx hf r p e a)
 include C
 
-/-- An extreme point of a face of `K` is the extreme point of a point flat. -/
+/-- An extreme point of a face of `K` is the extreme point of a point flat, that is, of a
+flat with one point. -/
 theorem exists_pt_of_extreme_face {A : Flat ℒ} {x : U N} (hx : x ∈ (hf A).1.extremePoints ℝ) :
     ∃ b : P, (hf (pt ℒ b)).1 = {x} := by
   have := isModularLattice C.hP
@@ -109,7 +111,7 @@ theorem rank_inf_coatom {A H : Flat ℒ} (hH : IsCoatom H) : rank A ≤ rank (A 
   have h3 := rank_covBy hH.covBy_top (height_ne_top' C.hd _)
   omega
 
-/-- The hyperplane `σ ∨ F_{[n] ∖ {s, ω}}` through a point `σ ≠ e_s` of the line `L_{sω}` meets
+/-- The hyperplane `σ ∨ F_{[n] ∖ {s, ω}}` through a point `σ` of the line `L_{sω}` meets
 that line in `σ` only. -/
 theorem hyp_inf_edge {s ω : Fin n} (hsω : s ≠ ω) {b : P} (hb : pt ℒ b ≤ edge ℒ p s ω) :
     hypFlat ℒ p s ω b ⊓ edge ℒ p s ω = pt ℒ b := by

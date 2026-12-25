@@ -11,7 +11,8 @@ Setting: `f : V → W` smooth on an open set `Ω` of a finite-dimensional real s
 `B(s) = D²f(s)` has model type `C` at every point (`Symbol.IsModelType`), with `C` a real
 composition algebra of dimension at least two, and a smooth field `G : V → (W →L V)` with
 `D³f + Λ_B(G) = 0` on `Ω` (Lemma 7.5, `Parallel.uniqueShear`). The connection
-`∇ₓY = ∂ₓY − G B(x, Y)` has geodesics `σ'' = G(σ) B(σ)(σ', σ')`.
+`∇ₓY = ∂ₓY − G B(x, Y)` has geodesics `σ'' = G(σ) B(σ)(σ', σ')`. Model type `C` is the paper's
+type `D`, for `D = C`, with values that also span the whole target space `W`.
 
 `geodesicChords` (Lemma 7.6): around each point of `Ω` there is an open patch any two points `a, b`
 of which are joined by such a geodesic, staying in `Ω`, whose chord `f b − f a` modulo the initial

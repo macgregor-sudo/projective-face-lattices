@@ -81,7 +81,8 @@ def FaceModular {N : ℕ} (K : Set (U N)) : Prop :=
 
 /-! ### Coefficients -/
 
-/-- Pairs of real quaternions, the carrier of the four normed division algebras. -/
+/-- Pairs of real quaternions, containing copies of the four normed division algebras; called
+coefficients below, since they are the matrix entries. -/
 abbrev Coef := Quaternion ℝ × Quaternion ℝ
 
 /-- The Cayley–Dickson product `(a,b)(c,d) = (ac - d̄ b, d a + b c̄)`. -/
@@ -117,7 +118,7 @@ def Herm (n d : ℕ) : Set (Mat n) :=
 /-- The trace: the sum of the real parts of the diagonal entries. -/
 def htr {n : ℕ} (A : Mat n) : ℝ := ∑ i, (A i i).1.re
 
-/-- The real pairing: the sum over entries of the Euclidean inner products of their coordinates. -/
+/-- The trace pairing: the sum over entries of the Euclidean inner products of their coordinates. -/
 def hinner {n : ℕ} (A B : Mat n) : ℝ := ∑ i, ∑ j, ∑ c : Fin 8, coord (A i j) c * coord (B i j) c
 
 /-- The real part of `∑ᵢ ∑ⱼ ξᵢ* (A i j ξⱼ)`, parenthesized as written. -/
@@ -143,7 +144,7 @@ def PosCone (n d : ℕ) : Set (Mat n) :=
 with `n = 3`. -/
 def Allowed (n d : ℕ) : Prop := (1 ≤ n ∧ (d = 1 ∨ d = 2 ∨ d = 4)) ∨ (n = 3 ∧ d = 8)
 
-/-- The model body `Sₙ(D)`: positive Hermitian matrices of trace one. -/
+/-- The Hermitian model `Sₙ(D)`: positive Hermitian matrices of trace one. -/
 def St (n d : ℕ) : Set (Mat n) := {A | A ∈ PosCone n d ∧ htr A = 1}
 
 /-- The trace-one idempotents of `Herm n d`. -/
@@ -159,7 +160,8 @@ def Idem (n d : ℕ) : Set (Mat n) := {P | P ∈ Herm n d ∧ jprod P P = P ∧ 
 * A flat is a set of points containing the whole line through any two of its distinct points.
   `HasProjDim ℒ r`: the largest number of strict inclusions in a chain of flats is `r + 1`
   (a chain with `r + 2` members exists and none is longer).
-* `lift x = (1, x)` places `U N` at height one in `ℝ × U N`; `liftSpan S` is the span of the
+* `lift x = (1, x)` places `U N` at height one in `ℝ × U N`, the height being the first
+  coordinate `t` of a pair `(t, x)`; `liftSpan S` is the span of the
   lifted set. `FreeJoin K F` says that `K` is the convex hull of the union of the `F i` and the
   lifted spans of the `F i` are independent with sum the lifted span of `K`.
 * `lineality K` is the set of directions `v` with `x + t v ∈ K` for all `x ∈ K` and all real `t`.
@@ -193,7 +195,7 @@ def HasProjDim {P : Type} (ℒ : Set (Set P)) (r : ℕ) : Prop :=
   (∃ c : Fin (r + 2) → Set P, (∀ i, IsFlat ℒ (c i)) ∧ StrictMono c) ∧
   ∀ (k : ℕ) (c : Fin (k + 1) → Set P), (∀ i, IsFlat ℒ (c i)) → StrictMono c → k ≤ r + 1
 
-/-- The lift `x ↦ (1, x)` to height one. -/
+/-- The lift `x ↦ (1, x)` to height one (height is the first coordinate of a pair `(t, x)`). -/
 def lift {N : ℕ} (x : U N) : ℝ × U N := (1, x)
 
 /-- The span of the lifted set `{(1, x) : x ∈ S}`. -/
@@ -205,9 +207,9 @@ def FreeJoin {N m : ℕ} (K : Set (U N)) (F : Fin m → Set (U N)) : Prop :=
   K = convexHull ℝ (⋃ i, F i) ∧ iSupIndep (fun i => liftSpan (F i)) ∧
     ⨆ i, liftSpan (F i) = liftSpan K
 
-/-- The kinds of factor in a free join with modular face lattice: a point; a compact convex body
-of dimension at least two whose relative boundary consists of extreme points; or a set affinely
-isomorphic to a model `Sₙ(D)` with `n ≥ 3`. -/
+/-- The kinds of factor in a free join with modular face lattice: a point; a compact set of
+dimension at least two whose relative boundary consists of extreme points (convex in Theorem B,
+where it is a face); or a set affinely isomorphic to a model `Sₙ(D)` with `n ≥ 3`. -/
 def FactorKind {N : ℕ} (F : Set (U N)) : Prop :=
   (∃ x, F = {x}) ∨
   (IsCompact F ∧ 2 ≤ adim F ∧ intrinsicFrontier ℝ F ⊆ Set.extremePoints ℝ F) ∨
@@ -218,7 +220,7 @@ and all real `t`. This set is a linear subspace (the lineality space). -/
 def lineality {N : ℕ} (K : Set (U N)) : Set (U N) := {v | ∀ x ∈ K, ∀ t : ℝ, x + t • v ∈ K}
 
 /-!
-# Definitions used in the statements: local graphs, supports and second derivatives
+# Definitions used in the statements: local graphs, supporting functionals and second derivatives
 
 * `IsGraphAt j M p A Ω f W`: near `p` the set `M` is the graph `s ↦ p + A⁻¹ (s, f s)` over an
   open set `Ω ∋ 0` of `ℝ^m`, for a continuous linear change of coordinates `A` of the ambient
@@ -234,6 +236,7 @@ def lineality {N : ℕ} (K : Set (U N)) : Set (U N) := {v | ∀ x ∈ K, ∀ t :
   the Hessian `e ∘ D²f(0)` for `e` in the full dual of `ℝ^b`; `CondI`, `CondII`, `CondIII` are the
   conditions (i) all nonzero singular positive semidefinite members of the pencil have kernel
   dimension `k`, (ii) their kernels cover `ℝ^m`, (iii) `e ↦ e ∘ D²f(0)` is injective.
+  The pencil is the space of these Hessians, written `𝓛_p` in the paper.
 * `Jmap s = s s*` for a column `s` of two coefficients, `Col n d` the columns with entries in
   `coef d`, `SecondFormType M p d` the condition that the second fundamental form at `p` has
   type `D` (of dimension `d`) on the first normal space, and `ProjEquiv S T` projective
@@ -246,7 +249,8 @@ for immersions*, Invent. Math. 10 (1970), §5.
 
 open Topology
 
-/-- `M` is, near `p`, the graph `s ↦ p + A⁻¹ (s, f s)` of a `C^j` map `f : ℝ^m → ℝ^b` over an
+/-- `M` is, near `p`, the graph `s ↦ p + A⁻¹ (s, f s)`, for a continuous linear isomorphism `A` of
+the ambient space onto `ℝ^m × ℝ^b`, of a `C^j` map `f : ℝ^m → ℝ^b` over an
 open set `Ω ∋ 0`, with `f 0 = 0` and `Df(0) = 0`: for the open set `W ∋ p`, `M ∩ W` is exactly the
 image of `Ω`. -/
 def IsGraphAt {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] (j : WithTop ℕ∞) (M : Set X)
@@ -293,13 +297,13 @@ def pencilMat {m b : ℕ} (f : U m → U b) (e : Module.Dual ℝ (U b)) : Matrix
 def SingularPSD {m : ℕ} (Q : Matrix (Fin m) (Fin m) ℝ) : Prop :=
   Q ≠ 0 ∧ Q.PosSemidef ∧ ∃ v : U m, v ≠ 0 ∧ Q.mulVec v = 0
 
-/-- Condition (i): every nonzero singular positive semidefinite member of the pencil has kernel
-of dimension `k`. -/
+/-- Condition (i): every nonzero singular positive semidefinite member of the family of Hessians
+`e ∘ D²f(0)`, `e` in the dual of `ℝ^b`, has kernel of dimension `k`. -/
 def CondI {m b : ℕ} (f : U m → U b) (k : ℕ) : Prop :=
   ∀ Q ∈ Set.range (pencilMat f), SingularPSD Q → Module.finrank ℝ (LinearMap.ker Q.mulVecLin) = k
 
 /-- Condition (ii): the kernels of the nonzero singular positive semidefinite members of the
-pencil cover `ℝ^m`. -/
+family of Hessians `e ∘ D²f(0)`, `e` in the dual of `ℝ^b`, cover `ℝ^m`. -/
 def CondII {m b : ℕ} (f : U m → U b) : Prop :=
   ∀ v : U m, ∃ Q ∈ Set.range (pencilMat f), SingularPSD Q ∧ Q.mulVec v = 0
 
@@ -323,8 +327,8 @@ def SecondFormType {N : ℕ} (M : Set (U N)) (p : U N) (d : ℕ) : Prop :=
       χ '' Herm 2 d = firstNormal f ∧ ∀ s, χ (Jmap (σ s)) = secondDeriv f s s
 
 /-- Projective equivalence: a linear map `Φ`, injective on the lifted span of `S` and carrying it
-onto the span of `T`, such that the lines through the lifted points of `S` go exactly onto the
-lines through the points of `T`. -/
+onto the span of `T`, such that the lines through the origin and the lifted points of `S` go
+exactly onto the lines through the origin and the points of `T`. -/
 def ProjEquiv {N n : ℕ} (S : Set (U N)) (T : Set (Mat n)) : Prop :=
   ∃ Φ : (ℝ × U N) →ₗ[ℝ] Mat n, Set.InjOn Φ (liftSpan S) ∧
     (liftSpan S).map Φ = Submodule.span ℝ T ∧

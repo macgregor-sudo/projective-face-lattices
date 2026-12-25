@@ -16,8 +16,8 @@ namespace ProjectiveFaces.Modular.Checks
 
 open Set Order ProjectiveFacesTargets ProjectiveFaces.Incidence ProjectiveFaces.Incidence.Checks
 
-/-- `projective_of_irreducible` applies to the flats of the Fano plane (height three, any two
-points related): the reconstructed geometry is a projective plane whose flats are the Fano
+/-- `projective_of_irreducible` applies to the flats of the Fano plane (lattice height three, any
+two points related): the reconstructed geometry is a projective plane whose flats are the Fano
 flats. -/
 example : IsProjectiveSpace (atomLines (Flat fano)) ∧ HasProjDim (atomLines (Flat fano)) 2 ∧
     Nonempty (Flat (atomLines (Flat fano)) ≃o Flat fano) := by
@@ -50,7 +50,7 @@ example {N : ℕ} (K : Set (U N)) : Nonempty (FaceSet K ≃o FaceSet K) :=
   nonempty_faceIso ⟨AffineMap.id ℝ (U N), AffineMap.id ℝ (U N), fun _ hx => hx, fun _ hx => hx,
     fun _ _ => rfl, fun _ _ => rfl⟩
 
-/-- Junk check: the empty set has a modular face lattice (only one face), while it is excluded
+/-- Degenerate case: the empty set has a modular face lattice (only one face), while it is excluded
 from Theorem B by `K.Nonempty`. -/
 example : FaceModular (∅ : Set (U 1)) := by
   intro F G H hF hG hH _
@@ -60,7 +60,7 @@ example : FaceModular (∅ : Set (U 1)) := by
   simp only [inter_empty]
   exact subset_empty_iff.1 (sInter_subset_of_mem ⟨hF, by simp⟩)
 
-/-- Junk check: a lattice of height one (the face lattice of a point) is covered by
+/-- Degenerate case: a lattice of height one (the face lattice of a point) is covered by
 `isModularLattice_of_cases`; `Bool` is such a lattice. -/
 example : IsModularLattice Bool :=
   isModularLattice_of_cases fun x => by cases x <;> simp

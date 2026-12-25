@@ -14,7 +14,7 @@ When the faces of a compact convex set `K` form a projective plane (`PlaneFaces 
 
 The equality of the relative boundary of `L` with its extreme points comes from the face lattice:
 a proper face of `L` is a face of `K` strictly inside a maximal proper face, so a point. Under the
-weaker hypotheses of the pyramid proposition this step instead needs an open midpoint argument.
+weaker hypotheses of Proposition 2.3 this step instead needs an open midpoint argument.
 -/
 
 @[expose] public section

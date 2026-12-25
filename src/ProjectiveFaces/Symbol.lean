@@ -7,7 +7,7 @@ public import ProjectiveFaces.Symbol.Construct
 public import ProjectiveFaces.Symbol.Examples
 
 /-!
-# The tensor system for the second fundamental form and its rank-one symbol
+# The tensor system for the second fundamental form and its linearized symbol at rank-one tensors
 
 Exports `tensorSystem` (`Symbol.Construct`) and `symbolInjective` (`Symbol.System`).
 -/

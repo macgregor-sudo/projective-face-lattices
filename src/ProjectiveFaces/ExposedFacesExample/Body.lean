@@ -119,7 +119,7 @@ theorem z_nonneg_of_mem {p : R3} (hp : p ∈ Kex) : 0 ≤ p.2.2 :=
 theorem upper_of_mem {p : R3} (hp : p ∈ Kex) : p.2.2 ≤ 2 - (p.1 ^ 2 + p.2.1 ^ 2) / 4 := by
   have := hp.2.2; rwa [rho_sq] at this
 
-/-- The condition `ρ ≤ 2` is implied by the other two strict-or-not inequalities. -/
+/-- The condition `ρ ≤ 2` is implied by the two inequalities on `z`. -/
 theorem rho_le_two_of {p : R3} (h : (max 0 (rho p - 1)) ^ 2 ≤ 2 - rho p ^ 2 / 4) :
     rho p ≤ 2 := by
   have hm : rho p - 1 ≤ max 0 (rho p - 1) := le_max_right _ _

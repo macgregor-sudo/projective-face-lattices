@@ -5,13 +5,15 @@ public import ProjectiveFaces.Quadric.Basic
 /-!
 # Smooth choice of the projected quadric from finitely many values
 
-First step of the proof of the paper's Lemma 6.5. Suppose that for every `a` near `0` some nonzero
-quadratic form `Q_a` on `N ≅ V / T̂_q` vanishes on the projections `π_a(P)` of a set `P` containing
-the graph near the centre. A quadratic form vanishing on all `f(t s)` vanishes on all `J(s)`,
-hence is a multiple of `det` (`Division.nullQuadratic`). Finitely many values `Q(J(sᵢ))`
-together with `Q(I)` therefore determine a symmetric form, and so do the values at the projections
-of the fixed points `(1, t₀ sᵢ, f(t₀ sᵢ))` of `P`, for small `t₀ > 0` and `a` near `0`. Normalizing
-`Q_a(I) = 1` makes `a ↦ Q_a` the `C¹` solution of an invertible linear system, with `Q_0 = det`.
+Paragraph "The quadratic forms" of the proof of the paper's Lemma 6.5. Suppose that for every `a`
+near `0` some nonzero quadratic form `Q_a` on `N` vanishes on the projections `π_a(P)` of a set `P`
+containing the graph near the centre. Here `N` stands for the quotient `V / T̂_q` of `V` by the
+lifted tangent space at `q = (1, a, f a)`; the paper assumes `Q_a` nondegenerate, but nonzero is
+enough here. A quadratic form vanishing on all `f(t s)` vanishes on all `J(s)`, hence is a multiple
+of `det` (`Division.nullQuadratic`). Finitely many values `Q(J(sᵢ))` together with `Q(I)` therefore
+determine a symmetric form, and so do the values at the projections of the fixed points
+`(1, t₀ sᵢ, f(t₀ sᵢ))` of `P`, for small `t₀ > 0` and `a` near `0`. Normalizing `Q_a(I) = 1` makes
+`a ↦ Q_a` the `C¹` solution of an invertible linear system, with `Q_0 = det`.
 -/
 
 @[expose] public section
@@ -114,12 +116,12 @@ theorem piQ_contDiffOn {f : S → N} {U : Set S} (hU : IsOpen U) (hf : ContDiffO
   exact (contDiffOn_const.sub (contDiffOn_const.smul h1)).sub
     (h2.clm_apply (contDiffOn_const.sub (contDiffOn_const.smul contDiffOn_id)))
 
-/-- **Smooth choice of the projected quadric** (paper, proof of Lemma 6.5, first paragraph).
+/-- **Smooth choice of the projected quadric** (paper, proof of Lemma 6.5, "The quadratic forms").
 
 Coordinates: `γ : S ≃ D²`, `h : N ≃ Herm₂(D)`. The map `f` is `C²` on an open `U ∋ 0`, with
 `f 0 = 0`, `Df(0) = 0` and `D²f(0)(s, t) = 2 J(s, t)`; the set `P ⊆ ℝ × S × N` contains the graph
 points `(1, s, f s)`, `s ∈ U`; for every `a ∈ U` some nonzero symmetric bilinear form on `N`
-vanishes on the diagonal at every projection `π_a(v)`, `v ∈ P`.
+(nondegenerate in the paper) vanishes on the diagonal at every projection `π_a(v)`, `v ∈ P`.
 
 Conclusion: on an open `U' ⊆ U` containing `0` there is a `C¹` family `q a` of symmetric forms with
 `q a (I, I) = 1`, vanishing at the projections of `P`, such that every symmetric form vanishing at

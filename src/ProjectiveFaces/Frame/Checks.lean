@@ -7,8 +7,9 @@ public import ProjectiveFaces.ModelFacesN
 # Checks for the frame decomposition
 
 Non-vacuity: the hypotheses of `uniqueHyperplaneSupport` and `frameDecomp` are jointly satisfied
-by the model body `S₄(ℝ)` (a projective space of dimension three), with a frame and vertex
-coordinates. Junk values: the dimension hypothesis `2 ≤ r` excludes the cases where the hyperplane
+by an affine copy of the Hermitian model `S₄(ℝ)` (a projective space of dimension three), with a
+frame, that is, four projectively independent points, and vertex coordinates. Boundary cases: the
+dimension hypothesis `2 ≤ r` excludes the cases where the hyperplane
 faces are points (r = 1) or empty (r = 0); `n = r + 1` is an equality of natural numbers without
 subtraction; `IsExposing` excludes the zero functional on a proper face (`exposing_ne_zero`).
 -/
@@ -20,7 +21,8 @@ namespace ProjectiveFaces.Frame.Checks
 open Set Module ProjectiveFacesTargets ProjectiveFaces.Incidence
 open ProjectiveFaces.Frame
 
-/-- The hypotheses of the frame decomposition hold for a model body of projective dimension 3. -/
+/-- The hypotheses of the frame decomposition hold for an affine copy of a Hermitian model of
+projective dimension 3. -/
 theorem hyps_satisfiable :
     ∃ (M : ℕ) (L : Set (U M)) (P : Type) (ℒ : Set (Set P)) (hf : Flat ℒ ≃o Face L)
       (p : Fin 4 → P) (e : Fin 4 → U M) (a : Fin 4 → (ℝ × U M →ₗ[ℝ] ℝ)),
@@ -44,7 +46,8 @@ example : ∃ (M : ℕ) (L : Set (U M)) (d : ℕ), 1 ≤ d ∧
     frameDecomp hP hKc hcv hd (by norm_num) rfl hF ha
   exact ⟨M, L, d, hd1, h⟩
 
-/-- Lemma 5.1 applies to the witness: the hyperplane face opposite a frame vertex. -/
+/-- Lemma 5.1 applies to the witness, at the hyperplane face opposite a frame vertex (the
+application is in the proof; the statement records only `c > 0`). -/
 example : ∃ (M : ℕ) (_L : Set (U M)) (c : ℝ), 0 < c := by
   obtain ⟨M, L, -, hKc, hcv, -, P, ℒ, hP, hd, ⟨hf⟩⟩ :=
     ProjectiveFaces.ModelFacesN.modelFlatsAll (n := 4) (d := 1) (Or.inl ⟨by norm_num, Or.inl rfl⟩)

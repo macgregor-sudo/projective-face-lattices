@@ -18,11 +18,11 @@ open Set ProjectiveFacesTargets ProjectiveFaces.SupportBase ProjectiveFaces.Supp
 example (N : ℕ) (M : Set (U N)) (q : U N) : Crit M q 0 :=
   ⟨by simp [affEval], fun _ _ _ _ _ _ _ _ => by simp [linEval]⟩
 
-/-- Junk value: the empty body has no exposed points. -/
+/-- Degenerate case: for the empty body the set `U` of Lemma 6.6 (`exposedSet`) is empty. -/
 example (N : ℕ) (c : U N) : exposedSet (∅ : Set (U N)) c = ∅ := by
   ext p; simp [exposedSet]
 
-/-- Junk value: with no local graph at `p` the positive Hessian condition holds vacuously, so
+/-- Degenerate case: with no local graph at `p` the positive Hessian condition holds vacuously, so
 `PosHessAt` is only meaningful together with an embedding hypothesis. -/
 example (N : ℕ) (p : U N) (e : ℝ × U N) : PosHessAt (∅ : Set (U N)) p e := by
   intro m b A Ω f W hg

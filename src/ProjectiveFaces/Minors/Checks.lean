@@ -40,12 +40,12 @@ example (h : Allowed n d) :
   have hr : diagUnit n ⟨0, pos_of_allowed h⟩ ∈ rankOne n d := ⟨1, _, hP, (one_smul _ _).symm⟩
   exact ⟨hr, (minorIff h hP.1 (e00_ne_zero h)).1 hr⟩
 
-/-- The zero matrix is in `R_n(D)` (junk-free boundary case of `minorIff_all`). -/
+/-- The zero matrix is in `R_n(D)` (boundary case of `minorIff_all`). -/
 example (h : Allowed n d) : (0 : Mat n) ∈ rankOne n d :=
   (minorIff_all h (hermSub n d).zero_mem).2 minors_zero
 
 /-- A negative multiple of a trace-one idempotent satisfies the minor identities but is not
-positive: the signed rank-one set is larger than the rank-one cone. -/
+positive: the set of all real multiples is larger than the cone of nonnegative ones. -/
 example : (-1 : ℝ) • diagUnit 3 0 ∈ rankOne 3 1 ∧ (-1 : ℝ) • diagUnit 3 0 ∉ PosCone 3 1 := by
   refine ⟨⟨-1, _, e00_idem allowed31, rfl⟩, fun hpos => ?_⟩
   have := (tracePos allowed31 hpos).1
@@ -61,7 +61,8 @@ example : hone 3 ∉ rankOne 3 1 := by
   have := hm.1 0 1
   simp [hone, csq, cip_eq] at this
 
-/-- A pivot dyad over `𝕆`: the column `(1, 1, 0)` gives a trace-one idempotent of `Herm 3 8`. -/
+/-- An outer product with an entry equal to `1`, over `𝕆`:
+the column `(1, 1, 0)` gives a trace-one idempotent of `Herm 3 8`. -/
 example : (htr (dyad ![cone, cone, 0]))⁻¹ • dyad ![cone, cone, 0] ∈ Idem 3 8 :=
   (pivotDyad allowed38 _).2 ⟨![cone, cone, 0], 0, fun _ => mem_coef_eight _, rfl, rfl⟩
 

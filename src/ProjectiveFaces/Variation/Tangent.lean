@@ -125,7 +125,7 @@ theorem finrank_ker_add {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimen
 theorem finrank_coeff (N : ℕ) : Module.finrank ℝ (ℝ × U N) = N + 1 := by
   rw [Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_self]; ring
 
-/-- Derivative of the linear part along `v`, as a continuous linear functional of the coefficients. -/
+/-- The linear part evaluated at `v`, as a continuous linear functional of the coefficients. -/
 noncomputable def linAt {N : ℕ} (v : U N) : (ℝ × U N) →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
     { toFun := fun e => linEval e v

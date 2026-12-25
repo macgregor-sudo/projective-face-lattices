@@ -17,7 +17,9 @@ member has a kernel of dimension `k` and (ii) these kernels cover `T`.
 * `twiceKernel`: `dim T = 2 k`;
 * `sq_of_traceless`: every traceless member `X` of `L` satisfies `X² = c I` with `c ≥ 0`.
 
-In Proposition 6.3 the identity `dim T = 2k` follows from the kernel line property `Kernels.kernelLine`, which is proved by elementary estimates.
+In the Lean proof of Proposition 6.3 the identity `dim T = 2k` follows from the kernel line property
+`Kernels.kernelLine`, which is proved by elementary estimates; the paper uses the maximal parameter
+`t₀` instead.
 -/
 
 @[expose] public section

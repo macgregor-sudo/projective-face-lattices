@@ -12,7 +12,7 @@ the lifted span `E_L` is the tangent span `T_p(L)` of the paper: the linear span
 supporting hyperplane of `L` at `p` in the affine hull of `L` (`liftPt_mem_tangentSpan_iff`).
 
 When `p` is smooth on `L` (`ProjectiveFaces.Regular.SmoothAt`: a unique supporting hyperplane),
-this span has the property `IsTangentSpan` used in the projection theorem
+this span has the property `IsTangentSpan` used in Proposition 3.2
 (`isTangentSpan_tangentSpan`), and conversely every `T` with that property is the tangent span
 (`isTangentSpan_iff`). A regular centre in the sense of `ProjectiveFaces.Regular.IsRegularCentre`
 is therefore an `IsTangentCentre`.

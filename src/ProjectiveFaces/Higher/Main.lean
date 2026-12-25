@@ -5,14 +5,15 @@ public import ProjectiveFaces.Glue.Extend
 public import ProjectiveFaces.Plane
 
 /-!
-# Theorem 5.2: projective spaces of faces are state bodies
+# Theorem 5.2: projective spaces of faces give Hermitian models
 
 Let the faces of a compact convex set `K` form the flats of a projective space of dimension
 `r ≥ 2`. Choose a frame of `n = r + 1` independent points with vertex coordinates; the induction of
 `ProjectiveFaces.Glue.glued_all` glues the block arrays over the whole frame, the cone equivalence
 `coneEquiv_of_glued` and the trace adjustment of Proposition 4.8 give an affine isomorphism of `K`
-with `St_n(D)`, and the frame decomposition gives `dim K = r + d r (r + 1) / 2`. Each line face lies
-in a plane face, so its relative boundary is a sphere `S^d` by Theorem 2.4 (`higherState`).
+with `S_n(D)`, and the frame decomposition gives `dim K = r + d r (r + 1) / 2`. The face of each
+line lies in the face of a plane, so its relative boundary is a sphere `S^d` by Theorem 2.4
+(`higherState`).
 
 For `r ≥ 3` this is the paper's Theorem 5.2 (then `D ≠ 𝕆`); for `r = 2` the same argument reproves
 Theorem 4.7.
@@ -50,7 +51,7 @@ theorem side_dim_of_glued (C : Ctx hf r p e a) {d : ℕ} (h : Allowed n d)
   rw [hr1]
   exact (hX _ _ (by simp [Fin.ext_iff])).symm
 
-/-- The affine isomorphism with the state body from a gluing of the whole frame. -/
+/-- The affine isomorphism with the Hermitian model from a gluing of the whole frame. -/
 theorem affIsoOn_of_glued (C : Ctx hf r p e a) {d : ℕ} (h : Allowed n d)
     {y : Gauge hf p a (le_refl n)} (hG : Glued C (le_refl n) d y) : AffIsoOn K (St n d) := by
   obtain ⟨Φ, hΦ⟩ := coneEquiv_of_glued C h hG
@@ -68,7 +69,7 @@ theorem affIsoOn_of_glued (C : Ctx hf r p e a) {d : ℕ} (h : Allowed n d)
 
 /-- **Theorem 5.2 (and Theorem 4.7 for `r = 2`).** If the faces of a nonempty compact convex `K`
 form the flats of a projective space of dimension `r ≥ 2`, then `K` is affinely isomorphic to
-`St_{r+1}(D)` for an allowed `D` (`d = dim D`), `2 dim K = 2r + d r (r + 1)`, and the relative
+`S_{r+1}(D)` for an allowed `D` (`d = dim D`), `2 dim K = 2r + d r (r + 1)`, and the relative
 boundary of the face of every line is homeomorphic to the sphere `S^d`. -/
 theorem higherState (K : Set (U N)) (hK : IsCompact K) (hcv : Convex ℝ K)
     (ℒ : Set (Set P)) (hP : IsProjectiveSpace ℒ) (r : ℕ) (hr : 2 ≤ r) (hdim : HasProjDim ℒ r)

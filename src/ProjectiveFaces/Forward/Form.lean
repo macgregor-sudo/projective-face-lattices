@@ -11,8 +11,10 @@ determinant `det H = ab - |z|²` is the quadratic form of the symmetric bilinear
 `β(H, K) = (a_H b_K + a_K b_H)/2 - ⟨z_H, z_K⟩`, which is nondegenerate on `Herm₂(D)`. Transported
 through a linear isomorphism `χ : Herm₂(D) → ℝ^b` it is a nondegenerate quadratic form on `ℝ^b`.
 
-At an exposed extreme point `q` (Lemma 6.6), the normal coordinates `χ H` of every extreme point
-sharing a support with `q` have `det H = 0`; so the transported determinant vanishes on the
+Let `q` be a point of the set `U` of Lemma 6.6, that is, an extreme point at which some normalized
+supporting functional has its only zero among the extreme points and a positive definite Hessian.
+Then the normal coordinates `χ H` at `q` of every extreme point sharing a supporting functional
+with `q` have `det H = 0`; so the transported determinant vanishes on the
 normal coordinates at `q` of any set of extreme points all sharing a support with `q`. This is the
 hypothesis of Lemma 6.5 supplied in the proof of Theorem 6.1.
 -/
@@ -155,11 +157,11 @@ theorem exists_detForm {b d : ℕ} (hd : 1 ≤ d) (χ : Mat 2 →ₗ[ℝ] U b)
     rw [← hχψ x, h0, map_zero]
   · rw [hQ, hψχ H hH, detPol_self]
 
-/-- **The quadric hypothesis of Lemma 6.5 at an exposed point.** Under the hypotheses of
-Theorem 6.1, let `q` be an exposed extreme point and `P` a set of extreme points each of which,
-other than `q`, shares a support with `q`. Then in a `C¹` local graph at `q` some nondegenerate
-quadratic form on the normal coordinates vanishes on the normal coordinates of every point of
-`P` (`NullAt`). -/
+/-- **The quadric hypothesis of Lemma 6.5 at a point of `U`.** Under the hypotheses of
+Theorem 6.1, let `q` be a point of the set `U` of Lemma 6.6 and `P` a set of extreme points each of
+which, other than `q`, shares a supporting functional with `q`. Then in a `C¹` local graph at `q`
+some nondegenerate quadratic form on the normal coordinates vanishes on the normal coordinates of
+every point of `P` (`NullAt`). -/
 theorem nullAt_of_exposed {m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
     (hMc : IsCompact (K.extremePoints ℝ)) (hMconn : IsConnected (K.extremePoints ℝ))

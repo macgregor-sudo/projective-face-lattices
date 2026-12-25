@@ -1,5 +1,5 @@
 name = "projective_faces"
-version = "1.0.0"
+version = "1.0.1"
 description = "Lean formalization of theorems identifying the compact convex sets whose faces or supporting hyperplanes behave like those of the trace-one positive Hermitian matrices over the real numbers, complex numbers, quaternions and octonions."
 defaultTargets = ["ProjectiveFaces"]
 

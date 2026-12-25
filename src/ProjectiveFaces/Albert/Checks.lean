@@ -42,7 +42,7 @@ theorem neg_unit_not_mem_posCone : -unitMat 3 ∉ PosCone 3 8 := by
   rw [h0, albertTrace_zero] at this
   norm_num at this
 
-/-- Non-vacuity of `octSpectral`: a frame of three Jordan-orthogonal trace-one idempotents
+/-- Non-vacuity of `octSpectral`: a Jordan frame of three Jordan-orthogonal trace-one idempotents
 summing to the identity exists; in particular `Idem 3 8` is nonempty. -/
 theorem frame_exists : ∃ P : Fin 3 → Mat 3, (∀ i, P i ∈ Idem 3 8) ∧
     (∀ i j, i ≠ j → jprod (P i) (P j) = 0) ∧ (∀ i j, i ≠ j → hinner (P i) (P j) = 0) ∧
@@ -50,8 +50,8 @@ theorem frame_exists : ∃ P : Fin 3 → Mat 3, (∀ i, P i ∈ Idem 3 8) ∧
   obtain ⟨_, P, h1, h2, h3, h4, _⟩ := octSpectral unit_mem_herm
   exact ⟨P, h1, h2, h3, h4⟩
 
-/-- Non-vacuity of the third part of `octPair`: two distinct members of a frame are nonzero cone
-elements with zero pairing and zero Jordan product. -/
+/-- Non-vacuity of the third part of `octPair`: two distinct members of a Jordan frame are nonzero
+cone elements with zero pairing. -/
 example : ∃ A A' : Mat 3, A ∈ PosCone 3 8 ∧ A' ∈ PosCone 3 8 ∧ A ≠ 0 ∧ A' ≠ 0 ∧
     hinner A A' = 0 := by
   obtain ⟨P, h1, -, h3, -⟩ := frame_exists

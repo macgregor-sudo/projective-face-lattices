@@ -6,12 +6,13 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
-# The shear operator in model coordinates
+# The operator `Λ_J` in model coordinates
 
-Let `C` be a real composition algebra, `J(s) = s s*` on `C²` with polarization `J(s, t)`, and
+Let `C` be a real composition algebra (the paper's `D`),
+`J(s) = s s*` on `C²` with polarization `J(s, t)`, and
 `β` the polarization of `det` on `Herm₂(C)`. For a real linear map `L : Herm₂(C) → C²` put
 `Λ_J(L)(x, y, z) = J(x, L J(y, z)) + J(y, L J(z, x)) + J(z, L J(x, y))`, a symmetric trilinear
-map (`shear`). This file proves the general algebraic facts used for the unique correction:
+map (`shear`). This file proves the general algebraic facts used for Lemma 7.5:
 
 * `two_beta_shear`: `2 β(J(x), Λ_J(L)(x, x, y)) = ⟨y, J(x)♯ L(J(x))⟩`;
 * `shear_injective`: `Λ_J(L) = 0` forces `L = 0` (division of a quadratic form vanishing on the
@@ -21,7 +22,7 @@ map (`shear`). This file proves the general algebraic facts used for the unique 
   real polynomial identities.
 
 The two-by-two identities are those of `SpinBasic` (J. C. Baez, *The octonions*, Bull. AMS 39
-(2002), §3.4).
+(2002), §3.3).
 -/
 
 @[expose] public section
@@ -181,7 +182,7 @@ theorem coeff_one_eq_zero (e1 e2 e3 e4 : ℝ)
   norm_num at h1 h2 h3 h4
   linarith
 
-/-! ### The shear operator -/
+/-! ### The operator `Λ_J` -/
 
 /-- `Λ_J(L)(x, y, z) = J(x, L J(y, z)) + J(y, L J(z, x)) + J(z, L J(x, y))`. -/
 def shear (L : Herm2 C →ₗ[ℝ] C × C) (x y z : C × C) : Herm2 C :=

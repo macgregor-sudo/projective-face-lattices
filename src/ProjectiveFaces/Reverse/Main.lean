@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.Reverse.Family
 
 /-!
-# The converse part of Theorem 6.1: the models satisfy all its conclusions
+# The converse part of Theorem 6.1: the models satisfy its hypotheses
 
 For each allowed `d` (`ℝ, ℂ, ℍ, 𝕆`) and every affine copy `K ⊆ ℝ^N` of `S₃(D)` whose affine hull
 is all of `ℝ^N`, and every interior point `c`: the extreme points `M` and the family `E` of
@@ -30,10 +30,10 @@ open scoped ContDiff
 set_option linter.unusedSectionVars false
 
 /-- **Theorem 6.1, converse part.** For each allowed `d` and every affine copy `K` of `S₃(D)` with
-full affine hull in `ℝ^N`, and every interior point `c`: the extreme points and the family of
-normalized supports with two distinct extreme zeros are compact, connected, embedded `C^∞`
-submanifolds of dimension `2d`, and every two distinct extreme points are zeros of one member of
-the family. -/
+full affine hull in `ℝ^N`, and every interior point `c`: the extreme points and the family `E` of
+normalized supporting functionals with two distinct zeros among them are compact, connected,
+embedded `C^∞` submanifolds of dimension `2d`, and every two distinct extreme points are zeros of
+one member of the family. -/
 theorem modelSupports :
     ∀ (d : ℕ), Allowed 3 d → ∀ (N : ℕ) (K : Set (U N)), affineSpan ℝ K = ⊤ →
       AffIsoOn K (St 3 d) → ∀ c ∈ interior K,
@@ -115,7 +115,8 @@ theorem model_exists {d : ℕ} (h : Allowed 3 d) :
   refine ⟨N, _, hfull, hiso, ?_⟩
   exact ((pkg.convex_st.affine_image φ).interior_nonempty_iff_affineSpan_eq_top).2 hfull
 
-/-- The full statement is non-vacuous: its conclusions hold for an actual presentation. -/
+/-- Example for `d = 8`: there are an affine copy and an interior point for which the family `E`
+is an embedded submanifold of dimension `16`. -/
 example : ∃ (N : ℕ) (K : Set (U N)) (c : U N), affineSpan ℝ K = ⊤ ∧ AffIsoOn K (St 3 8) ∧
     c ∈ interior K ∧ Embedded ∞ (supportFamily K c) (2 * 8) := by
   have h : Allowed 3 8 := Or.inr ⟨rfl, rfl⟩

@@ -3,16 +3,18 @@ module
 public import ProjectiveFaces.Parallel.Model
 
 /-!
-# Existence of the correction in model coordinates
+# Existence of the map `G` of Lemma 7.5 in model coordinates
 
 Let `C` be a real composition algebra of dimension `d ≥ 2` and `P` a symmetric trilinear map
 `C² × C² × C² → Herm₂(C)` such that `2 β(J(x), P(x, x, y))` is a quadratic form in `J(x)`
 depending linearly on `y` (this is what differentiating `Q_B(B(x, x)) = 0` gives for the third
-derivative of a graph whose Hessian stays of model type). Then `P + Λ_J(G) = 0` for a linear
+derivative of a graph whose Hessian stays of model type: type `C`, with values spanning the
+whole target space). Then `P + Λ_J(G) = 0` for a linear
 `G : Herm₂(C) → C²` (`shear_exists`), unique by `shear_injective`.
 
-The proof follows the paper's proof of the unique-correction lemma: the quadratic map `R`
-representing the quadratic forms is orthogonal to the planes `Σ_n` (this uses `d ≥ 2`), hence
+The proof follows the paper's proof of Lemma 7.5: the quadratic map `R`
+representing the quadratic forms has `R(n)` orthogonal to the `d`-plane `Σ_n = ker n♯`,
+`n♯ = (tr n) I - n`, for nonzero null `n` (this uses `d ≥ 2`), hence
 `R(n) = n♯ L(n)` by the syzygy `Division.linearSyzygy`; then `U = P - Λ_J(L)` satisfies
 `U(x, x, x) = λ(x) J(x)`; `λ` is linear, shown here by comparing coefficients in the
 scaling `(a, b) ↦ (a, s b)` (in place of the coprimality of `|x₁|²` and `|x₂|²`); and

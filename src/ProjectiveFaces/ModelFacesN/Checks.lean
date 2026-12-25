@@ -7,8 +7,8 @@ public import ProjectiveFaces.Modular.Order3
 # Checks for the face lattices of the models of every order
 
 Non-vacuity and boundary cases: the face of the whole space is the whole model and the face of
-the zero subspace is empty; at order zero there are no states; the hypotheses of Theorem A hold
-for `St 4 1` with `r = 3`; and `modelHyp4` fits the hypothesis of
+the zero subspace is empty; at order zero there are no states (elements of `stA n D`); the
+hypotheses of Theorem A hold for `St 4 1` with `r = 3`; and `modelHyp4` fits the hypothesis of
 `ProjectiveFaces.Modular.modularIffFreeJoin_of'`.
 -/
 
@@ -36,7 +36,7 @@ example (n : ℕ) : faceOf (⊥ : Submodule ℍ[ℝ] (Fin n → ℍ[ℝ])) = ∅
   rw [h0, trace_zero, map_zero] at this
   exact zero_ne_one this
 
-/-- Order zero (junk case): there are no states. -/
+/-- Order zero (degenerate case): there are no states. -/
 example : stA 0 ℂ = ∅ := by
   ext A; simp [stA, trace]
 

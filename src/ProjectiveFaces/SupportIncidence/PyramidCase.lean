@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.SupportIncidence.Forward
 
 /-!
-# Normalized supports of a pyramid over a strictly convex body
+# Normalized supporting functionals of a pyramid over a strictly convex body
 
 Let `K = conv(B ∪ {a})` be a pyramid with apex `a ∉ aff B` over a strictly convex body `B`
 (compact, convex, of positive dimension, relative boundary made of extreme points), with full
@@ -18,8 +18,8 @@ restriction to `B` is a supporting functional of `B` at `x`.
 * `pyramid_oneCommonZero`: conversely, with unique supporting hyperplanes condition (ii) holds.
 * `apex_isolated`: the apex is an isolated point of `M`.
 
-This is the second paragraph of the proof of the paper's proposition on pairwise intersections of
-zero sets.
+This is the second paragraph of the proof of the paper's Proposition 5.5 (pairwise intersections of
+zero sets).
 -/
 
 @[expose] public section

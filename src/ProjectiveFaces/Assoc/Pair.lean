@@ -69,7 +69,7 @@ def posCone (n : ℕ) (D : Type*) [NormedRing D] [NormedAlgebra ℝ D] [StarRing
   {A | A.IsHermitian ∧ ∀ x : Fin n → D, 0 ≤ re (star x ⬝ᵥ (A *ᵥ x))}
 
 /-- **Self-duality** of the positive cone for the trace pairing: a Hermitian `A` is positive
-iff `⟨A, B⟩ ≥ 0` for every positive `B`.  Paper Lemma 2.7, associative cases (self-dual
+iff `⟨A, B⟩ ≥ 0` for every positive `B`.  Paper Definition 2.6, associative cases (self-dual
 pairing; compare J. Faraut and A. Korányi, *Analysis on Symmetric Cones*, Proposition III.1.5
 for Euclidean Jordan algebras). -/
 theorem posCone_selfDual [FiniteDimensional ℝ D] [Nontrivial D] {A : Matrix (Fin n) (Fin n) D}

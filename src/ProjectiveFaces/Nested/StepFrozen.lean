@@ -4,9 +4,9 @@ public import ProjectiveFaces.Nested.StepProducts
 public import ProjectiveFaces.Plancherel.Frozen
 
 /-!
-# Absorption with the frozen-coefficient estimate
+# Absorption with the constant-coefficient estimate
 
-If a constant coefficient `A` satisfies the frozen `L²` estimate `‖D²w‖₂ ≤ C_A ‖A D²w‖₂` for compactly
+If a constant coefficient `A` satisfies the `L²` estimate `‖D²w‖₂ ≤ C_A ‖A D²w‖₂` for compactly
 supported `C²` maps, `C_A ε ≤ 1/2`, and the Hessian of `w` differs from a main part `Q = D²w - E₁` on
 which `‖A Q‖ ≤ ε ‖Q‖ + P` pointwise, then
 `‖Q‖₂ ≤ (1 + 2 C_A (ε + ‖A‖)) ‖E₁‖₂ + 2 C_A ‖P‖₂` (`eLpNorm_frozen_absorb`).
@@ -40,7 +40,7 @@ variable {V W G : Type*}
 
 set_option maxSynthPendingDepth 3 in
 set_option maxHeartbeats 1000000 in
-/-- **Absorption with the frozen estimate.** -/
+/-- **Absorption with the constant-coefficient estimate.** -/
 theorem eLpNorm_frozen_absorb (A : (V →L[ℝ] V →L[ℝ] W) →L[ℝ] G) {CA : NNReal}
     (hCA : ∀ w : V → W, ContDiff ℝ 2 w → HasCompactSupport w →
       eLpNorm (fun x => fderiv ℝ (fderiv ℝ w) x) 2 volume ≤

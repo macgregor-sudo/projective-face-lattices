@@ -14,7 +14,7 @@ row and column, so it pairs with `S` only through the corner.
 Also: `I - R - Y` is a trace-one idempotent when `R, Y` are orthogonal trace-one idempotents, and
 every trace-one idempotent `R` is orthogonal to three distinct trace-one idempotents.
 
-Reference: the paper's Lemma 2.7 and the description of the faces of `St_3(D)` (the points and
+Reference: the paper's Lemma 2.7 and the description of the faces of `S₃(D)` (the points and
 lines of the projective plane over `D`) after Definition 2.6; J. C. Baez, *The octonions*, §3.4.
 -/
 
@@ -213,8 +213,8 @@ theorem join_diag (h : Allowed 3 d) {Q : Mat 3} (hQ : Q ∈ Idem 3 d) (hne : Q �
 
 /-! ### Transport by Jordan automorphisms -/
 
-/-- **Join of two points** (order three): two distinct trace-one idempotents have exactly one
-trace-one idempotent orthogonal to both. -/
+/-- **The point orthogonal to two points** (order three): two distinct trace-one idempotents have
+exactly one trace-one idempotent orthogonal to both. -/
 theorem join (h : Allowed 3 d) {P Q : Mat 3} (hP : P ∈ Idem 3 d) (hQ : Q ∈ Idem 3 d)
     (hPQ : P ≠ Q) :
     ∃ R ∈ Idem 3 d, hinner R P = 0 ∧ hinner R Q = 0 ∧

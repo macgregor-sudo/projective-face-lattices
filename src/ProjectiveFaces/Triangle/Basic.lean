@@ -59,7 +59,7 @@ noncomputable def sideSpace (K : Set V) (h : Set V → (ℝ × V →ₗ[ℝ] ℝ
   spanLift (side K e k) ⊓ LinearMap.ker (vcoord K h e (k + 1)) ⊓
     LinearMap.ker (vcoord K h e (k + 2))
 
-/-- The deletion map `P_k`: the projection from `e k` onto the lifted span of the opposite side,
+/-- The projection `P_k` from `e k` onto the lifted span of the opposite side,
 along `W_{e k}`. -/
 noncomputable def deletion (K : Set V) (h : Set V → (ℝ × V →ₗ[ℝ] ℝ)) (e : Fin 3 → V)
     (k : Fin 3) : ℝ × V →ₗ[ℝ] ℝ × V :=

@@ -19,7 +19,7 @@ open Set ProjectiveFacesTargets
 example : mobRel ⟨(0, 1 / 2), by norm_num⟩ ⟨(1, -(1 / 2)), by norm_num⟩ :=
   ⟨1, by norm_num, by norm_num⟩
 
-/-- Junk check: the parametrization is not constant on the strip. -/
+/-- The degenerate case is excluded: the parametrization is not constant on the strip. -/
 example : mobMap ⟨(0, 0), by norm_num⟩ ≠ mobMap ⟨(0, 1 / 2), by norm_num⟩ := by
   rw [Ne, mobMap_eq_iff]
   rintro ⟨k, h1, h2⟩

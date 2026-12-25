@@ -7,10 +7,11 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # The product of two discs: hypothesis (b) holds and hypothesis (a) fails
 
-The support family of `D × D` at its centre is a compact embedded smooth curve (two circles), so
-hypothesis (b) of the theorem on nearby supporting hyperplanes holds. The torus of extreme points
+The family `E` of `D × D` at its centre, the normalized supporting functionals with two distinct
+zeros among the extreme points, is a compact embedded smooth curve (two circles), so
+hypothesis (b) of Theorem 6.1 holds. The torus of extreme points
 is a compact connected smooth surface. But pairs of distinct points of the torus arbitrarily close
-to the diagonal share no support, so hypothesis (a) fails.
+to the diagonal share no supporting functional, so hypothesis (a) fails.
 -/
 
 @[expose] public section
@@ -86,7 +87,7 @@ theorem fam1Pt_mem (t : ℝ) : fam1Pt t ∈ fam1 :=
 theorem fam2Pt_mem (t : ℝ) : fam2Pt t ∈ fam2 :=
   ⟨rfl, rfl, rfl, by simp [fam2Pt, Real.cos_sq_add_sin_sq]⟩
 
-/-- **The support family of `D × D` is an embedded smooth curve.** -/
+/-- **The family `E` of `D × D` is an embedded smooth curve.** -/
 theorem fam_embedded : Embedded ∞ (fam1 ∪ fam2) 1 := by
   rintro e (he | he)
   · refine fam_embedded_aux (i := 0) (j := 1) fam1 fam2 fam1Pt contDiff_fam1Pt
@@ -157,7 +158,7 @@ theorem fam_isConnected_fam2 : IsConnected fam2 := by
     · rename_i k; fin_cases k <;> simp [fam2Pt, h2, h3, ha0, ha1]
   rw [this]; exact isConnected_range (contDiff_fam2Pt (n := 0)).continuous
 
-/-- Two points of the torus differing in both coordinates share no support. -/
+/-- Two points of the torus differing in both coordinates share no supporting functional. -/
 theorem no_shared_support {p q : U 4} (hp : p ∈ torus) (hq : q ∈ torus)
     (h01 : (p 0, p 1) ≠ (q 0, q 1)) (h23 : (p 2, p 3) ≠ (q 2, q 3)) :
     ¬ SharedSupport discs 0 p q := by
@@ -175,7 +176,7 @@ theorem no_shared_support {p q : U 4} (hp : p ∈ torus) (hq : q ∈ torus)
     exact h23 (by rw [hp'.1, hp'.2, hq'.1, hq'.2])
 
 /-- **Hypothesis (a) fails for `D × D`.** No neighbourhood of the diagonal of the torus has the
-property that each of its pairs of distinct points shares a support. -/
+property that each of its pairs of distinct points shares a supporting functional. -/
 theorem not_nearPairs : ¬ NearPairs discs 0 := by
   rw [nearPairs (by rw [extremePoints_discs]; exact torus_isCompact)]
   rintro ⟨δ, hδ, h⟩
@@ -213,11 +214,12 @@ theorem embedded_mono {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {j 
 
 /-- **Example 8.5 (Hypothesis (a) fails).** For `K = D × D ⊆ ℝ⁴`, the product of two closed unit
 discs, and `c = 0`: `K` is a compact convex body of dimension four with `c` interior; its extreme
-points form the torus `S¹ × S¹`, a compact connected smooth surface; the support family `E` is the
+points form the torus `S¹ × S¹`, a compact connected smooth surface; the family `E` is the
 union of the two disjoint circles `{1 - a·x : |a| = 1}` and `{1 - b·y : |b| = 1}`, a compact
-smooth curve, so hypothesis (b) of Theorem 6.1 holds; a support with both linear blocks nonzero
-vanishes at one extreme point only; two points of the torus differing in both coordinates share
-no support; and hypothesis (a) fails. All hypotheses of Theorem 6.1 other than (a) hold, with
+smooth curve, so hypothesis (b) of Theorem 6.1 holds; a supporting functional
+`1 - a·x - b·y` with `a` and `b` both nonzero vanishes at one extreme point only; two
+points of the torus differing in both coordinates share no supporting functional; and hypothesis
+(a) fails. All hypotheses of Theorem 6.1 other than (a) hold, with
 `m = 2` and `e = 1`. -/
 theorem productDiscs :
     IsCompact discs ∧ Convex ℝ discs ∧ affineSpan ℝ discs = ⊤ ∧ (0 : U 4) ∈ interior discs ∧

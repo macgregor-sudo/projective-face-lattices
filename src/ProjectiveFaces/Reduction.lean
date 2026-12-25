@@ -6,8 +6,8 @@ public import ProjectiveFaces.Reduction.Local
 public import ProjectiveFaces.Reduction.Main
 
 /-!
-# Reduction of the first normal dimension (Lemma 7.4)
+# Reduction of the ambient dimension (Lemma 7.4)
 
-Exports `smoothReduction`, the bridge `isModelType_of_secondFormType` from the canonical type
-condition to model type, and `constantFactor`.
+Exports `smoothReduction`, the passage `isModelType_of_secondFormType` from `SecondFormType` to
+model type (type `D` with values spanning the whole target space), and `constantFactor`.
 -/

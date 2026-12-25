@@ -19,14 +19,12 @@ projective plane.
 * `regularDense_off`: regular centres lying off any finite family of line faces are dense in the
   set of extreme points.
 
-The proof of density follows Labardini-Fragoso, Neumann-Coto and Takane (D. Labardini-Fragoso,
-M. Neumann-Coto, M. Takane, *Cones and convex bodies with modular face lattices*, Proc. Amer. Math.
-Soc. 140 (2012), 4337–4350): for fixed extreme points `a ≠ b`, the extreme points `p` off the line
-face `ab` at which the line face `ap` is smooth form a dense `G_δ` (a limit of unit normals is a
-unit normal, so the sets where all unit normals are `1/(k+1)`-close are open), and Baire's theorem
-applies on the compact set of extreme points. Every line face has empty interior in the set of
-extreme points, since a second line face through any of its points meets it only there and its
-extreme points form a connected sphere of positive dimension.
+The proof of density is a Baire category argument: for fixed extreme points `a ≠ b`, the extreme
+points `p` off the line face `ab` at which the line face `ap` is smooth form a dense `G_δ` (a limit
+of unit normals is a unit normal, so the sets where all unit normals are `1/(k+1)`-close are open),
+and Baire's theorem applies on the compact set of extreme points. Every line face has empty interior
+in the set of extreme points, since a second line face through any of its points meets it only there
+and its extreme points form a connected sphere of positive dimension.
 -/
 
 @[expose] public section

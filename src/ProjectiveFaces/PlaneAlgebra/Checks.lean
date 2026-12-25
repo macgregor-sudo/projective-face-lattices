@@ -6,12 +6,12 @@ public import ProjectiveFaces.Triangle.Checks
 /-!
 # Checks for the full form of Theorem 4.5
 
-Non-vacuity: the hypotheses of `triangleAlgebra` hold for the real model `St₃(ℝ)` in coordinates
+Non-vacuity: the hypotheses of `triangleAlgebra` hold for the real model `S₃(ℝ)` in coordinates
 (`ProjectiveFaces.Triangle.Checks.hyps_satisfiable`), unit vectors `x₀`, `y₀` exist there, and the
-conclusion then gives a nonzero `z = S x₀ ∈ Z` sent to the unit of `coef d`. Junk values: the
-statement has no division or subtraction of naturals; `d` is tied to `finrank Z` and is one of
-`1, 2, 4, 8` (`Allowed 3 d`); the universally quantified unit vectors exist because the side
-spaces are nonzero and the forms positive definite (used below).
+conclusion then gives a nonzero `z = S x₀ ∈ Z` sent to the unit of `coef d`. Default values outside
+the intended domain: the statement has no division or subtraction of naturals; `d` is tied to
+`finrank Z` and is one of `1, 2, 4, 8` (`Allowed 3 d`); the universally quantified unit vectors
+exist because the side spaces are nonzero and the forms positive definite (used below).
 -/
 
 @[expose] public section

@@ -3,13 +3,15 @@ module
 public import ProjectiveFaces.Variation.Boundary
 
 /-!
-# Open parts of the extreme set span the space
+# Open parts of the set of extreme points span the space
 
-Under the hypotheses of Theorem 6.1 every nonempty relatively open subset of the extreme set `M`
-affinely spans `ℝ^N`. An affine function vanishing on such a set vanishes near a point `p` of the
-dense set of exposed points (`supportBoundary`); along a `C²` local graph at `p` it is then critical
-with zero Hessian, so it is zero by the injectivity of `e ↦ e ∘ D²f(0)` (condition (iii) of
-Proposition 6.3 at `p`).
+Under the hypotheses of Theorem 6.1 every nonempty relatively open subset of the set `M` of extreme
+points affinely spans `ℝ^N`. An affine function vanishing on such a set vanishes near a point `p`
+of the set `U` of Lemma 6.6, which is dense in `M` (`supportBoundary`); along a `C²` local graph at
+`p` it is then critical with zero Hessian, so it is zero by the injectivity of `e ↦ e ∘ D²f(0)`
+(condition (iii) of Proposition 6.3 at `p`). The set `U` consists of the extreme points at which
+some normalized supporting functional has its only zero among the extreme points and a positive
+definite Hessian.
 
 This is the first sentence of the proof of Theorem 6.1.
 -/
@@ -26,7 +28,7 @@ open scoped _root_.Topology
 
 variable {N : ℕ}
 
-/-- A nonempty set whose affine span is proper lies in the zero set of a nonzero affine
+/-- A nonempty set whose affine hull is proper lies in the zero set of a nonzero affine
 function. -/
 theorem exists_vanish {S : Set (U N)} (hS : S.Nonempty) (h : affineSpan ℝ S ≠ ⊤) :
     ∃ g : ℝ × U N, g ≠ 0 ∧ ∀ x ∈ S, affEval g x = 0 := by
@@ -50,7 +52,7 @@ theorem exists_vanish {S : Set (U N)} (hS : S.Nonempty) (h : affineSpan ℝ S �
       AffineSubspace.vsub_mem_direction (mem_affineSpan ℝ hx) (mem_affineSpan ℝ hx₀)
     exact hψ hmem
 
-/-- An affine function vanishing on the extreme set near a point `p` where condition (iii) holds
+/-- An affine function vanishing on a set `M` near a point `p` where condition (iii) holds
 in some `C²` local graph is zero. -/
 theorem eq_zero_of_local {M : Set (U N)} {p : U N} {m b : ℕ} {A : U N ≃L[ℝ] U m × U b}
     {Ω : Set (U m)} {f : U m → U b} {W : Set (U N)} (hg : IsGraphAt 2 M p A Ω f W)
@@ -94,7 +96,7 @@ theorem eq_zero_of_local {M : Set (U N)} {p : U N} {m b : ℕ} {A : U N ≃L[ℝ
   simp [affEval]
 
 /-- **Open parts span.** Under the hypotheses of Theorem 6.1, every nonempty relatively open
-subset of the extreme set affinely spans `ℝ^N`. -/
+subset of the set of extreme points affinely spans `ℝ^N`. -/
 theorem span_of_open {m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
     (hMc : IsCompact (K.extremePoints ℝ)) (hMconn : IsConnected (K.extremePoints ℝ))

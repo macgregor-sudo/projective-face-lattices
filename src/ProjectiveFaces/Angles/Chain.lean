@@ -38,7 +38,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 /-- The lift of the chain `L₂₃ → B_t → B_s → L₂₃` (from `e₁`, `e₃`, `e₁`), where
 `B_x = join K (e 1) σ_x`: the composite of the projection from `e 0` onto the span of `B_t`,
 the projection from `e 2` onto the span of `B_s`, and the projection from `e 0` onto the span of
-`L₂₃` (the deletion map `P₁`). -/
+`L₂₃` (the projection `P₁`). -/
 noncomputable def chainLift (K : Set V) (h : Set V → (ℝ × V →ₗ[ℝ] ℝ)) (e : Fin 3 → V)
     (σs σt : V) : ℝ × V →ₗ[ℝ] ℝ × V :=
   deletion K h e 0 ∘ₗ projection K h (e 2) (join K (e 1) σs) ∘ₗ
@@ -158,7 +158,7 @@ theorem chart_mem_lineB (qX : sideSpace K h e 1 → ℝ) (qY : sideSpace K h e 0
   rw [this]
   exact sub_mem (Submodule.smul_mem _ _ hpC) (Submodule.smul_mem _ _ h1)
 
-/-- **The lift of the chain** (first part of the corollary after Proposition 4.3). Let `σ_s`,
+/-- **The lift of the chain** (first part of Corollary 4.4). Let `σ_s`,
 `σ_t` be the points of `L₁₃` with nonzero chart vectors `s`, `t` (representatives
 `q_X(x) (1, e₁) + (1, e₃) + x`), and `A : Y → Y` with `μ_s ∘ A = μ_t`. The lift `chainLift` of
 the chain `L₂₃ → B_t → B_s → L₂₃` fixes `(1, e₂)`, sends `(1, e₃)` to `(q_X(t)/q_X(s)) (1, e₃)`
@@ -236,7 +236,7 @@ theorem chainLift_spec (qX : sideSpace K h e 1 → ℝ) (qY : sideSpace K h e 0 
     rw [map_add, h2] at this
     exact add_left_cancel this
 
-/-- **The chain lifts** (the corollary after Proposition 4.3, "lifts to a map"). For `τ` an
+/-- **The chain lifts** (Corollary 4.4, "lifts to a map"). For `τ` an
 extreme point of `L₂₃`, `chainLift` sends `(1, τ)` to a positive multiple of `(1, τ')`, where `τ'`
 is the image of `τ` under the chain of perspectivities `L₂₃ → B_t → B_s → L₂₃` (from `e₁`, `e₃`,
 `e₁`), and `τ'` is again an extreme point of `L₂₃`. -/

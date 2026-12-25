@@ -7,7 +7,8 @@ public import ProjectiveFaces.Hull.Exact
 # The extreme rays of a line face form an ovoid
 
 Let `K` be a compact convex set in a finite-dimensional real normed space whose faces form a
-projective plane, lifted to height one in `ℝ × V`. For a line face `L` the projectivized extreme
+projective plane, lifted to height one (first coordinate one) in `ℝ × V`. For a line face `L` the
+projectivized extreme
 rays `ℝ (1, q)`, `q ∈ L ∩ ext K`, lie in the projective space of the lifted span `E_L`. This file
 proves the two ovoid conditions of Proposition 3.6 of the paper:
 

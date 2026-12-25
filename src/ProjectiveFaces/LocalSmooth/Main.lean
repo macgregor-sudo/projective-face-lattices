@@ -18,7 +18,7 @@ The proof localizes with a smooth cutoff, and for the compactly supported functi
 uses Plancherel's theorem: `∫ |e^{2πi⟨h,ξ⟩} - 1|^{2j} |û(ξ)|² dξ ≤ C ‖h‖^{2j}` along the coordinate
 directions gives `∫ ‖ξ‖^{2j} |û(ξ)|² < ∞` for every `j`, hence `‖ξ‖^n û ∈ L¹` for every `n`, and
 Fourier inversion with differentiation under the integral shows that `u` is smooth. This is the
-classical characterisation of Sobolev spaces by differences and the Sobolev embedding of
+classical characterization of Sobolev spaces by differences and the Sobolev embedding of
 `⋂ₖ Hᵏ` into `C^∞` (L. Hörmander, *The Analysis of Linear Partial Differential Operators I*,
 Theorem 7.9.3 and Section 7.9; E. M. Stein, *Singular Integrals and Differentiability Properties of
 Functions*, Chapter V, Section 4).
@@ -53,7 +53,7 @@ theorem contDiffOn_of_localDiffBound {G : Type*} [NormedAddCommGroup G] [NormedS
   simpa [Function.comp_def] using this
 
 /-- Smoothness from local L² bounds on all iterated differences of the second derivative
-(last step of the L² route to Lemma 7.3 of the paper): if `v` is `C²` on the open set `Ω` and
+(last step of the L² proof of Lemma 7.3 used here): if `v` is `C²` on the open set `Ω` and
 `D²v = fderiv ℝ (fderiv ℝ v)` satisfies `LocalDiffBound` on `Ω`, then `v` is `C^∞` on `Ω`. -/
 theorem smoothOfLocalDifferences {v : V → W} {Ω : Set V} (hΩ : IsOpen Ω)
     (hv : ContDiffOn ℝ 2 v Ω) (hD : LocalDiffBound (fderiv ℝ (fderiv ℝ v)) Ω) :

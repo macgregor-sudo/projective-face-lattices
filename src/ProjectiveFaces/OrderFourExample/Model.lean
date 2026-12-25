@@ -13,7 +13,7 @@ a compact connected embedded smooth submanifold of dimension `(n - 1) d` (Lemma 
 paper), and the dimension of `K` is that of `Sₙ(D)`: the trace-zero Hermitian matrices, of
 dimension `n + d n (n - 1)/2 - 1`. For `n = 4` this is `9` over `ℝ` and `15` over `ℂ`.
 
-The chart argument for the extreme points is the one of the order-three converse, with `3`
+The chart argument for the extreme points is the one of the converse in Theorem 6.1, with `3`
 replaced by `n`.
 -/
 

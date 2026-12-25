@@ -10,10 +10,10 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 /-!
 # Polynomials vanishing on the null cone are divisible by the determinant
 
-Fix a real basis `b` of the composition algebra `C`. A real polynomial on `Herm₂(C)` is a
-polynomial in the coordinates `a`, `b` (the diagonal entries) and the `b`-coordinates of the
+Fix a real basis `bC` of the composition algebra `C`. A real polynomial on `Herm₂(C)` is a
+polynomial in the coordinates `a`, `b` (the diagonal entries) and the `bC`-coordinates of the
 off-diagonal entry `z`; in these coordinates the determinant is the quadratic polynomial
-`detPoly = a b - Σᵢⱼ ⟨bᵢ, bⱼ⟩ zᵢ zⱼ`.
+`detPoly = a b - Σᵢⱼ ⟨bC i, bC j⟩ zᵢ zⱼ`.
 
 **Theorem.** A polynomial vanishing on the null cone `{det = 0}` is divisible by `detPoly`.
 

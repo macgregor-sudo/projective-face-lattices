@@ -4,7 +4,7 @@ public import ProjectiveFaces.Model.Main
 public import ProjectiveFaces.Minors.Checks
 
 /-!
-# Checks for the assembled setup lemma
+# Checks for the assembled Lemma 2.7
 
 Non-vacuity: `hermitianFacts` is instantiated at the octonionic plane `(3, 8)` and the real plane
 `(3, 1)`; its first clause is applied to the trace-one idempotent `E₀₀`, and the spanning clause to

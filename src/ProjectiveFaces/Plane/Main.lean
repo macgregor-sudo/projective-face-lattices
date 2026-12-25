@@ -5,12 +5,12 @@ public import ProjectiveFaces.Peaks
 public import ProjectiveFaces.PlaneTopology
 
 /-!
-# Theorem 4.7: a projective plane of faces is a state body of order three
+# Theorem 4.7: a projective plane of faces is a Hermitian model of order three
 
 Let `K` be a compact convex set whose faces form a projective plane. For a triangle on which the
 height `η(t, x) = t` is the sum of the three vertex coordinates (Lemma 4.6, `exists_traceTriangle`)
 the cone equivalence of Theorem 4.5 takes the height to the trace, so it restricts to an affine
-isomorphism of `K` onto `St₃(D)` (`affIsoOn_of_cone`). With Theorem 2.4 (`planeTopology`) this
+isomorphism of `K` onto `S₃(D)` (`affIsoOn_of_cone`). With Theorem 2.4 (`planeTopology`) this
 gives `dim K = 3d + 2` and spheres `S^d` as the relative boundaries of the line faces, for the same
 `d = dim D` (`planeState`).
 -/
@@ -33,7 +33,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-- **From a cone equivalence to an affine isomorphism.** If a linear equivalence `Φ` of the lifted
 span `E_K` onto `Herm₃(D)` maps the cone over a convex `K` exactly onto the positive cone and the
-height to the trace, then `K` is affinely isomorphic to `St₃(D)`. -/
+height to the trace, then `K` is affinely isomorphic to `S₃(D)`. -/
 theorem affIsoOn_of_cone {d : ℕ} (hcv : Convex ℝ K) (Φ : spanLift K ≃ₗ[ℝ] hermSub 3 d)
     (hC : ∀ v : spanLift K, (v : ℝ × V) ∈ liftCone K ↔ (Φ v : Mat 3) ∈ PosCone 3 d)
     (htrΦ : ∀ v : spanLift K, htr (Φ v : Mat 3) = (v : ℝ × V).1) : AffIsoOn K (St 3 d) := by
@@ -61,7 +61,7 @@ theorem affIsoOn_of_cone {d : ℕ} (hcv : Convex ℝ K) (Φ : spanLift K ≃ₗ[
         ext <;> simp [liftPt] }
   have hf : ∀ x (hx : x ∈ K), f x = Φ ⟨liftPt x, hmem x hx⟩ := fun x hx =>
     hL ⟨liftPt x, hmem x hx⟩
-  -- every state comes from a point of `K`
+  -- every element of `S₃(D)` comes from a point of `K`
   have hback : ∀ A ∈ St 3 d, ∃ x ∈ K, ∃ hA : A ∈ hermSub 3 d,
       (Φ.symm ⟨A, hA⟩ : ℝ × V) = liftPt x := by
     intro A ⟨hpos, htr1⟩
@@ -94,7 +94,7 @@ theorem affIsoOn_of_cone {d : ℕ} (hcv : Convex ℝ K) (Φ : spanLift K ≃ₗ[
     rw [this, LinearEquiv.apply_symm_apply]
 
 /-- **Theorem 4.7.** A compact convex set `K` whose faces form a projective plane is affinely
-isomorphic to the state body `St₃(D)` of Hermitian matrices of order three over `D = ℝ, ℂ, ℍ` or
+isomorphic to the Hermitian model `S₃(D)` of order three over `D = ℝ, ℂ, ℍ` or
 `𝕆` (`d = dim D ∈ {1, 2, 4, 8}`); `dim K = 3d + 2`, and the relative boundary of every line face is
 homeomorphic to the sphere `S^d`. -/
 theorem planeState (hK : IsCompact K) (hcv : Convex ℝ K) (hP : PlaneFaces K) :

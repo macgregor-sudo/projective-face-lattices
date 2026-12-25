@@ -26,7 +26,8 @@ example : (P₁ : Matrix (Fin 4) (Fin 4) ℝ) + (1 / 2 : ℝ) • (P₂ - P₁) 
 example : pure (bas (𝕜 := ℝ) 0) ∈ (states ℝ (Fin 4)).extremePoints ℝ :=
   pure_extreme (by simpa using bas_dot (𝕜 := ℝ) 0 0)
 
-/-- The identity is positive definite, so `tr ρ` vanishes on no state. -/
+/-- The identity is positive definite, so `tr ρ` vanishes at no state (element of the state
+space). -/
 example (ρ : Matrix (Fin 4) (Fin 4) ℂ) (hρ : ρ ∈ states ℂ (Fin 4)) : 0 < fval 1 ρ :=
   posDef_pos PosDef.one hρ
 

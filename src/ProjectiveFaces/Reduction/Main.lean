@@ -7,10 +7,10 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.Topology.Connected.Basic
 
 /-!
-# The reduction lemma for the second fundamental form (Lemma 7.4)
+# Reduction of the ambient dimension (Lemma 7.4)
 
 Under the hypotheses of Theorem 7.1 (`ProjectiveFacesTargets.secondForm`): the extreme points of
-a compact convex body `K` with full affine span in `ℝ^N` form a compact connected embedded `C²`
+a compact convex body `K` with full affine hull in `ℝ^N` form a compact connected embedded `C²`
 submanifold `M` of dimension `m` whose second fundamental form has type `D` (`d = 2, 4, 8`) on the
 first normal space at every point. Then `N = 3d + 2`, `M` is smooth, and every nonempty relatively
 open part of `M` affinely spans `ℝ^N`.
@@ -55,8 +55,9 @@ theorem localAffine_eq {N : ℕ} {M : Set (U N)} {d : ℕ} {Op Oq : Set (U N)}
     omega
   exact AffineSubspace.eq_of_direction_eq_of_nonempty_of_le hdir hne hle
 
-/-- **Lemma 7.4.** Under the hypotheses of Theorem 7.1, `N = 3d + 2`, the extreme set is a smooth
-embedded submanifold, and each of its nonempty relatively open subsets affinely spans `ℝ^N`. -/
+/-- **Lemma 7.4.** Under the hypotheses of Theorem 7.1, `N = 3d + 2`, the set of extreme points is a
+smooth embedded submanifold, and each of its nonempty relatively open subsets affinely spans `ℝ^N`.
+-/
 theorem smoothReduction {N : ℕ} (K : Set (U N)) (hne : K.Nonempty) (hK : IsCompact K)
     (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (d : ℕ) (hd : d = 2 ∨ d = 4 ∨ d = 8)
     (m : ℕ) (hMc : IsCompact (Set.extremePoints ℝ K))

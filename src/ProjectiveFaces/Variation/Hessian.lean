@@ -3,18 +3,20 @@ module
 public import ProjectiveFaces.SupportData
 
 /-!
-# Hessians of supports at a point of the extreme set
+# Hessians of supporting functionals at a point of the set of extreme points
 
-Let `M` be the extreme set of a compact convex body `K`, a `C²` local graph near `p`.
+Let `M` be the set of extreme points of a compact convex body `K`, a `C²` local graph near `p`.
 
 * `psd_of_nonneg`: an affine function nonnegative on `M` and vanishing at `p` has a positive
   semidefinite Hessian `pencilMat f (normalDual A e)` in every `C²` local graph at `p` (second-order
   necessary condition for a minimum, from the Taylor expansion of the graph function).
-* `psdCriterion` (paper, proof of Lemma 6.6, "Consequently, for `b ∈ 𝓕_p`, `A_b ⪰ 0` is equivalent
-  to `b ≥ 0` on `K`"): at a point of the exposed set `U`, under the hypotheses of Theorem 6.1, a
-  functional critical at `p` has a positive semidefinite Hessian exactly when it is nonnegative on
-  `K`. The implication from nonnegativity is `psd_of_nonneg`; the converse (`nonneg_of_psd`, in
-  `ProjectiveFaces.Variation.Nonneg`) rests on the variation of contacts.
+* `psdCriterion` (in `Variation/Boundary.lean`; paper, proof of Lemma 6.6, paragraph
+  "Testing nonnegativity on `K`": for `b ∈ 𝓕_p`, `A_b ⪰ 0` is equivalent to `b ≥ 0` on `K`, with
+  `A_b` the Hessian of `b` along `M` at `p`, Definition 6.2): at a point `p` of the set `U` of Lemma
+  6.6 (`exposedSet`), under the hypotheses of Theorem 6.1, a functional critical at `p` has a
+  positive semidefinite Hessian exactly when it is nonnegative on `K`. The implication from
+  nonnegativity is `psd_of_nonneg`; the converse (`nonneg_of_psd`, in
+  `ProjectiveFaces.Variation.Nonneg`) rests on moving the zeros along `M`.
 -/
 
 @[expose] public section

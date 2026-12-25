@@ -5,11 +5,11 @@ public import ProjectiveFaces.Atlas.GraphParam
 public import ProjectiveFaces.Graph
 
 /-!
-# The pivot atlas of the trace-one idempotents
+# The charts `P_kk > 0` of the trace-one idempotents
 
 For an allowed pair `(n, d)` the trace-one idempotents `Jₙ(D)` form a compact connected embedded
 real-analytic (in particular `C^∞`) submanifold of dimension `(n - 1) d` of the matrices, covered
-by the `n` pivot charts `{P : Re P_{kk} > 0}`, the `k`-th parametrized by `D^{n-1}` through
+by the `n` charts `{P : Re P_{kk} > 0}`, the `k`-th parametrized by `D^{n-1}` through
 `ξξ*/tr(ξξ*)` with `ξ_k = 1`. The inverse of the `k`-th parametrization is the restriction of
 `x ↦ (x_{jk}/Re x_{kk})_{j ≠ k}`, smooth on the open set `{Re x_{kk} > 0}`.
 
@@ -62,7 +62,7 @@ def pivotOpen (n : ℕ) (k : Fin n) : Set (Mat n) := {x | 0 < (x k k).1.re}
 theorem isOpen_pivotOpen (k : Fin n) : IsOpen (pivotOpen n k) :=
   isOpen_lt continuous_const (reEntryCLM k k).continuous
 
-/-- The inverse of the `k`-th pivot parametrization, `x ↦ (x_{jk}/Re x_{kk})_{j ≠ k}`, projected
+/-- The inverse of the `k`-th parametrization, `x ↦ (x_{jk}/Re x_{kk})_{j ≠ k}`, projected
 onto `D`. -/
 def pivotInv (k : Fin n) (x : Mat n) : Param n d k :=
   fun j => coefProj d (((x k k).1.re)⁻¹ • x j k)
@@ -114,7 +114,8 @@ theorem isEmbedding_pivotParam (k : Fin n) : Topology.IsEmbedding (pivotParam (d
       (fun s => pivotInv_pivotParam k s) hψ hφ'
   exact Topology.IsEmbedding.subtypeVal.comp h1
 
-/-- **Pivot atlas** (Lemma 2.7(iii)). For an allowed pair `(n, d)` the trace-one idempotents form
+/-- **The charts `P_kk > 0`** (Lemma 2.7(iii)). For an allowed pair `(n, d)` the trace-one
+idempotents form
 a compact connected set, a `C^j` embedded submanifold of dimension `(n - 1) d` for every `j`
 (in particular `C^∞`), covered by the `n` charts `{P ∈ Jₙ(D) : Re P_{kk} > 0}`. The `k`-th chart
 is the image of `D^{n-1}` under the parametrization `s ↦ ξξ*/tr(ξξ*)`, `ξ_k = 1`,

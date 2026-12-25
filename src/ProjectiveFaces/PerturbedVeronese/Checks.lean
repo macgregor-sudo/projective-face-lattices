@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.PerturbedVeronese.Main
 
 /-!
-# Example 8.4: non-vacuity and junk-value checks
+# Example 8.4: non-vacuity and default-value checks
 -/
 
 @[expose] public section
@@ -22,7 +22,8 @@ example : ¬ AffIsoOn (body (1 / 4)) (St 3 1) ∧ ¬ ProjEquiv (surf (1 / 4)) (I
 example : ¬ AffIsoOn (body (-1 / 4)) (St 3 1) :=
   (secondForm_dOne (ε := -1 / 4) (by norm_num) (by rw [abs_of_neg] <;> norm_num)).2.2.2.2.2.2.2.2.2.2
 
-/-- Junk values: `Ŷ(0) = 0` (division by `|u|² = 0`), and `Ψ(0) = 0`. -/
+/-- Default values, outside the intended domain `u ≠ 0`: `Ŷ(0) = 0` (division by `|u|² = 0`),
+and `Ψ(0) = 0`. -/
 example (ε : ℝ) : yhat ε 0 = 0 := yhat_zero ε
 
 example (ε : ℝ) : psi ε 0 = 0 := by

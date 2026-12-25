@@ -4,19 +4,23 @@ public import ProjectiveFaces.Variation.Conditions
 public import ProjectiveFaces.Variation.Perturb
 
 /-!
-# Kernels of the Hessians on the boundary of `D_p` (proof of Lemma 6.6, "Let `0 ≠ u ∈ ker A_e`")
+# Kernels of the Hessians on the boundary of `D_p` (proof of Lemma 6.6, "Fix `0 ≠ u ∈ ker A_e`")
 
-Fix an exposed point `p` with an exposing support `h` and a `C²` local graph of `M = ext K` at `p`.
-Let `G ∈ E` vanish at `p` and at a second extreme point `q`, and let `u ∈ ker A_G`.
+Fix a point `p` of the set `U` of Lemma 6.6, with a normalized supporting functional `h` whose only
+zero is `p` and whose Hessian there is positive definite, and a `C²` local graph of `M = ext K` at
+`p`. Let `G ∈ E` vanish at `p` and at a second extreme point `q`, and let `u ∈ ker A_G`, `A_G` the
+Hessian of `G` along `M` at `p` (Definition 6.2). `D_p` is the set of normalized supporting
+functionals vanishing at `p`.
 
 * `quad_crit_zero`: `A_φ(u, u) = 0` for every `φ` critical at `p` vanishing at `c` and `q`
-  (vary `G` along `±φ` with the contact point fixed).
+  (vary `G` along `±φ` with the zero `p` fixed).
 * `kappa`: `h(q) A_β(u, u) = β(q) A_h(u, u)` for every `β` critical at `p`.
-* `ker_of_zero`: a support vanishing at `p` and `q` has `u` in the kernel of its Hessian.
+* `ker_of_zero`: a functional nonnegative on `K` vanishing at `p` and `q` has `u` in the kernel of
+  its Hessian.
 * `eq_of_common`: two members of `E` vanishing at `p` and `q` coincide (the line through them would
   continue beyond the boundary of `D_p`).
 * `tangent_kernel`: every tangent vector of `E` at `G` vanishes on `A⁻¹(u, 0)` (the limit of
-  supports with zeros `p` and `p + A⁻¹(tu, f(tu))` is `G` itself).
+  members of `E` with zeros `p` and `p + A⁻¹(tu, f(tu))` is `G` itself).
 -/
 
 @[expose] public section
@@ -166,7 +170,7 @@ theorem kappa {h : ℝ × U N} (hh : IsSupport K c h) (hz : zeros K h = {p}) {u 
   field_simp
 
 include hne hKc hcv hfull hc hM hEc hE hp hg hGE hGp hqM hqp hGq in
-/-- **A support vanishing at `p` and `q` is degenerate along `ker A_G`.** -/
+/-- **A functional nonnegative on `K` vanishing at `p` and `q` is degenerate along `ker A_G`.** -/
 theorem ker_of_zero {u : U m} (hu : (pencilMat f (normalDual A G)).mulVec u = 0)
     {β : ℝ × U N} (hβnn : ∀ x ∈ K, 0 ≤ affEval β x) (hβp : affEval β p = 0)
     (hβq : affEval β q = 0) : (pencilMat f (normalDual A β)).mulVec u = 0 := by

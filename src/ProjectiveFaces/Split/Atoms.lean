@@ -4,7 +4,7 @@ public import Mathlib.Order.ModularLattice
 public import Mathlib.Order.Atoms
 
 /-!
-# The collinearity relation on atoms of a modular lattice
+# The relation `atomRel` on atoms of a modular lattice
 
 In a modular lattice with a bottom element, call two atoms `a`, `b` related if `a = b` or some
 third atom lies below `a ⊔ b`. In the language of projective geometry the atoms are points and
@@ -29,8 +29,7 @@ section Basic
 variable [Lattice L] [OrderBot L]
 
 /-- Two elements `a`, `b` are related if they are equal or a third atom, distinct from both,
-lies below `a ⊔ b`. It is used on atoms, where it is the collinearity relation of the associated
-projective geometry. -/
+lies below `a ⊔ b`. It is used on atoms, the points of the associated projective geometry. -/
 def atomRel (a b : L) : Prop :=
   a = b ∨ ∃ c, IsAtom c ∧ c ≠ a ∧ c ≠ b ∧ c ≤ a ⊔ b
 
@@ -98,8 +97,9 @@ theorem isAtom_of_covBy_sup {p x z : L} (hp : IsAtom p) (hx : IsAtom x) (hpx : p
     rw [inf_eq_bot_of_atom_not_le hx hxz] at h2
     exact bot_covBy_iff.mp h2
 
-/-- The exchange step of the minimal-witness argument: if the atom `p` lies below `x ⊔ Y` for an
-atom `x` but not below `Y`, then `p` and `x` are related, the third atom being `(p ⊔ x) ⊓ Y`. -/
+/-- The exchange step of the minimal-witness argument (`Split/Witness.lean`): if the atom `p` lies
+below `x ⊔ Y` for an atom `x` but not below `Y`, then `p` and `x` are related, the third atom being
+`(p ⊔ x) ⊓ Y`. -/
 theorem atomRel_of_le_sup_of_not_le {p x Y : L} (hp : IsAtom p) (hx : IsAtom x)
     (hpY : ¬ p ≤ Y) (h : p ≤ x ⊔ Y) : atomRel p x := by
   by_cases hpx : p = x
@@ -119,7 +119,7 @@ theorem atomRel_of_le_sup_of_not_le {p x Y : L} (hp : IsAtom p) (hx : IsAtom x)
   · intro he; exact hpY (he ▸ inf_le_right)
   · intro he; exact hxY (he ▸ inf_le_right)
 
-/-- Transitivity of the collinearity relation on atoms of a modular lattice. In the noncollinear
+/-- Transitivity of the relation `atomRel` on atoms of a modular lattice. In the noncollinear
 case the third atoms `d ≤ a ⊔ b` and `e ≤ b ⊔ c` span a line meeting `a ⊔ c` in a third atom. -/
 theorem atomRel_trans {a b c : L} (ha : IsAtom a) (hb : IsAtom b) (hc : IsAtom c)
     (h1 : atomRel a b) (h2 : atomRel b c) : atomRel a c := by
@@ -185,7 +185,7 @@ theorem atomRel_trans {a b c : L} (ha : IsAtom a) (hb : IsAtom b) (hc : IsAtom c
       rw [sup_comm b c, ← h1, sup_comm, h2]; exact le_sup_right
     exact hdb ((atom_le_atom_iff hd hb).mp (hmeet ▸ le_inf hdle hdbc))
 
-/-- **Collinearity is an equivalence relation on atoms.** On the atoms of a modular lattice with a
+/-- **`atomRel` is an equivalence relation on atoms.** On the atoms of a modular lattice with a
 bottom element, the relation "`a = b` or a third atom lies below `a ⊔ b`" is an equivalence
 relation (the components of a projective geometry; Birkhoff, *Lattice Theory*). -/
 theorem atomRel_equivalence :

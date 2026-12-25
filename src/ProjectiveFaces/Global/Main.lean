@@ -7,7 +7,7 @@ public import ProjectiveFaces.Comparison.Main
 
 The statement is that of `ProjectiveFacesTargets.projectiveFaces`. It is Theorem 5.2 (with
 Theorem 4.7 for `r = 2`) as proved in `ProjectiveFaces.Higher.higherState`: the body is affinely
-isomorphic to `St_{r+1}(D)`, its dimension is `r + d r (r + 1) / 2`, and the relative boundary of
+isomorphic to `S_{r+1}(D)`, its dimension is `r + d r (r + 1) / 2`, and the relative boundary of
 the face of each line is a sphere of dimension `d`.
 -/
 

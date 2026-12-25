@@ -3,15 +3,18 @@ module
 public import ProjectiveFaces.MomentCurve.Band
 
 /-!
-# The trigonometric moment curve: the support family is an open Möbius band
+# The trigonometric moment curve: the family `E` is an open Möbius band
 
+`E` is the family of normalized supporting functionals with two distinct zeros among the extreme
+points.
 The open Möbius band is the quotient of the strip `ℝ × (-1, 1)` by the glide reflection
 `(s, u) ↦ (s + 1, -u)`. A point `(s, u)` of the strip gives the pair of angles
 `a = π s - π (1 + u)/2`, `b = π s + π (1 + u)/2`, whose midpoint is `π s` and whose gap
-`π (1 + u)` lies in `(0, 2π)`; the support functional through `γ(a)` and `γ(b)` is `Phi a b`.
+`π (1 + u)` lies in `(0, 2π)`; the supporting functional with zeros `γ(a)` and `γ(b)` is `Phi a b`.
 Two points of the strip give the same functional exactly when they differ by a power of the
 glide reflection, every member of the family arises, and the map is open because the smooth left
-inverse of `Phi` built from the roots of `z² - σ₁ z + σ₂` recovers the two angles locally. So the
+inverse of `Phi` built from the roots of `z² - σ₁ z + σ₂` (`σ₁`, `σ₂` are `S1`,
+`S2` in Lean) recovers the two angles locally. So the
 induced map from the Möbius band to the family is a homeomorphism. This is the paper's
 identification of the family with the space of unordered pairs of distinct points of the circle,
 an open Möbius band.
@@ -304,7 +307,7 @@ theorem isOpenMap_mobMapE : IsOpenMap mobMapE := by
   · exact isOpen_induced (hσc.isOpen_inter_preimage hWo hV'o)
   · exact ⟨hpW, by show σ (mobMap p) ∈ V'; rw [hσp]; exact hpV⟩
 
-/-- **Example 8.6, topology of the family.** The family of normalized supports of the convex
+/-- **Example 8.6, topology of the family.** The family `E` of the convex
 hull of the trigonometric moment curve is homeomorphic to the open Möbius band; the point
 `(s, u)` of the strip goes to the support through `γ(π s ∓ π (1 + u)/2)`. -/
 theorem supportFamily_mobius :

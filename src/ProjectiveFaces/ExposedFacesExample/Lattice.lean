@@ -318,7 +318,8 @@ theorem faces_not_modular : ¬ IsModularLattice (Face Kex) := by
     rw [rimFace_sup_topFace, topFace_inf_discFace, top_inf_eq, sup_bot_eq]
     exact rimFace_le_discFace))
 
-/-- **The restriction to all faces matters** (example after the modular classification).
+/-- **The restriction to all faces matters** (paper, paragraph "Exposed faces" after
+Corollary 5.4).
 The body `K = {ρ ≤ 2, max(0, ρ - 1)² ≤ z ≤ 2 - ρ²/4}` in `ℝ³`, `ρ = √(x² + y²)`, is compact and
 convex with nonempty interior. Its bottom disc `D = {ρ ≤ 1, z = 0}` is exposed by `z`; every
 boundary point outside `D` is an exposed point; the exposed faces are `∅`, `K`, `D` and the

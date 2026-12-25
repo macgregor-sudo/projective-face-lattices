@@ -5,9 +5,9 @@ public import ProjectiveFaces.Scalar.Standard
 /-!
 # Hermitian matrices over the coefficient algebras: subspace, coordinates, pairing, trace
 
-For the shared carrier `Herm n d` of Hermitian matrices of order `n` with entries in `coef d`:
+For the set `Herm n d` of Hermitian matrices of order `n` with entries in `coef d`:
 
-* `hermSub n d` is the real subspace with carrier `Herm n d` (any `n`, `d`);
+* `hermSub n d` is the real subspace with underlying set `Herm n d` (any `n`, `d`);
 * `herm_diag`: a diagonal entry of a Hermitian matrix is real;
 * `entryCoords` (for `1 ≤ d`): the real-linear equivalence with
   `ℝⁿ × (coef d)^{n(n-1)/2}`, given by the real diagonal and the strict upper triangle;
@@ -148,7 +148,7 @@ private theorem two_mul_card_lt (n : ℕ) :
   rw [Nat.mul_sub_one]
   omega
 
-/-- **Dimension** (paper, Section 2): for `d = 1, 2, 4, 8`,
+/-- **Dimension**: for `d = 1, 2, 4, 8`,
 `2 · dim_ℝ Herm n d = 2n + d · n (n - 1)`, that is `dim = n + d n (n - 1) / 2`. -/
 theorem hermDim (hd : d = 1 ∨ d = 2 ∨ d = 4 ∨ d = 8) :
     2 * Module.finrank ℝ (hermSub n d) = 2 * n + d * (n * (n - 1)) := by

@@ -7,8 +7,8 @@ public import ProjectiveFaces.Incidence.Transport
 
 For a flat `S` of a projective space `(P, ℒ)`, the points of `S` with the lines of `ℒ` contained in
 `S` form a projective space (`isProjectiveSpace_restrict`), whose lattice of flats is the interval
-`[∅, S]` (`restrictIso`). If `S` has height `r + 1`, this space has dimension `r`
-(`hasProjDim_restrict`).
+`[∅, S]` (`restrictIso`). If `S` has height `r + 1` in the lattice of flats, this space has
+dimension `r` (`hasProjDim_restrict`).
 
 For faces: if the flats of `(P, ℒ)` are order isomorphic to the faces of `K` by `h`, then the
 flats of the restriction to `S` are order isomorphic to the faces of the face `h S`

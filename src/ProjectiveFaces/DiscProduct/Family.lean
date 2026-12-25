@@ -4,13 +4,14 @@ public import ProjectiveFaces.DiscProduct.Body
 public import ProjectiveFaces.SupportBase
 
 /-!
-# The product of two discs: its support family
+# The product of two discs: its family `E`
 
-For `K = D × D` and `c = 0` the normalized supports with two distinct zeros on the torus are the
-functionals `1 - a·x` and `1 - b·y` with `|a| = 1` or `|b| = 1`: two disjoint circles, a compact
+For `K = D × D` and `c = 0` the normalized supporting functionals with two distinct zeros
+on the torus (the family `E` of Theorem 6.1) are the functionals `1 - a·x` and `1 - b·y` with
+`|a| = 1` or `|b| = 1`: two disjoint circles, a compact
 smooth curve. A functional `1 - a·x - b·y` with `a, b` both nonzero vanishes at one point of the
-torus only, so two points of the torus differing in both coordinates share no support, however
-close they are. Hence hypothesis (b) of the theorem on nearby supporting hyperplanes holds and
+torus only, so two points of the torus differing in both coordinates share no supporting functional,
+however close they are. Hence hypothesis (b) of Theorem 6.1 holds and
 hypothesis (a) fails.
 -/
 
@@ -71,9 +72,9 @@ theorem disc_max {b0 b1 u0 u1 : ℝ} (hu : u0 ^ 2 + u1 ^ 2 = 1)
   · have : b1 = β * u1 + γ * u0 := by rw [hβ, hγ]; linear_combination (-b1) * hu
     rw [this, hγ0]; ring
 
-/-- At a zero `p` on the torus of a functional nonnegative on `D × D` with constant term one,
-the two linear blocks are nonnegative multiples `α, β` of the two coordinates of `p`, and
-`α + β = 1`. -/
+/-- Write a functional nonnegative on `D × D` with constant term one as `1 - a·x - b·y`. At a zero
+`p` on the torus, `a` and `b` are nonnegative multiples `α, β` of the two coordinate pairs of `p`,
+and `α + β = 1`. -/
 theorem block_form {e : ℝ × U 4} (h1 : e.1 = 1) (hnn : ∀ x ∈ discs, 0 ≤ affEval e x)
     {p : U 4} (hp : p ∈ torus) (hz : affEval e p = 0) :
     ∃ α β : ℝ, 0 ≤ α ∧ 0 ≤ β ∧ α + β = 1 ∧ -e.2 0 = α * p 0 ∧ -e.2 1 = α * p 1 ∧
@@ -87,7 +88,7 @@ theorem block_form {e : ℝ × U 4} (h1 : e.1 = 1) (hnn : ∀ x ∈ discs, 0 ≤
     rw [affEval_four, h1] at this; simp at this; linarith
   refine ⟨_, _, hA.2.2, hB.2.2, by linarith, hA.1, hA.2.1, hB.1, hB.2.1⟩
 
-/-- The scale `α` is determined by the block: `α² = |a|²`. -/
+/-- Two nonnegative scales giving the same vector `a` are equal, since `α² = |a|²`. -/
 theorem scale_eq {a0 a1 α α' x0 x1 y0 y1 : ℝ} (hx : x0 ^ 2 + x1 ^ 2 = 1)
     (hy : y0 ^ 2 + y1 ^ 2 = 1) (hα : 0 ≤ α) (hα' : 0 ≤ α') (h0 : a0 = α * x0)
     (h1 : a1 = α * x1) (h0' : a0 = α' * y0) (h1' : a1 = α' * y1) : α = α' := by
@@ -95,8 +96,8 @@ theorem scale_eq {a0 a1 α α' x0 x1 y0 y1 : ℝ} (hx : x0 ^ 2 + x1 ^ 2 = 1)
   have e2 : α' ^ 2 = a0 ^ 2 + a1 ^ 2 := by rw [h0', h1']; linear_combination (-α' ^ 2) * hy
   nlinarith [sq_nonneg (α - α'), sq_nonneg (α + α')]
 
-/-- **Single zero of a mixed functional.** If a functional nonnegative on `D × D` with constant
-term one has both linear blocks nonzero, then it vanishes at no two distinct points of the
+/-- **Single zero of a mixed functional.** If a functional `1 - a·x - b·y` nonnegative on
+`D × D` has `a` and `b` both nonzero, then it vanishes at no two distinct points of the
 torus. -/
 theorem mixed_single_zero {e : ℝ × U 4} (h1 : e.1 = 1) (hnn : ∀ x ∈ discs, 0 ≤ affEval e x)
     (ha : (e.2 0, e.2 1) ≠ (0, 0)) (hb : (e.2 2, e.2 3) ≠ (0, 0)) {p q : U 4} (hp : p ∈ torus)
@@ -119,7 +120,7 @@ theorem mixed_single_zero {e : ℝ × U 4} (h1 : e.1 = 1) (hnn : ∀ x ∈ discs
 
 theorem affEval_zero_pt (e : ℝ × U 4) : affEval e 0 = e.1 := by simp [affEval]
 
-/-- **The support family of `D × D` at its centre** is the union of the two circles. -/
+/-- **The family `E` of `D × D` at its centre** is the union of the two circles. -/
 theorem supportFamily_discs : supportFamily discs 0 = fam1 ∪ fam2 := by
   ext e
   constructor

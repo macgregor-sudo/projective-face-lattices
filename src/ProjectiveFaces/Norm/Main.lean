@@ -3,11 +3,12 @@ module
 public import ProjectiveFaces.Norm.Reverse
 
 /-!
-# Proposition 4.3: the three gauges compose
+# Proposition 4.3: composition of the three quadratic forms
 
 For a triangle `e` (the paper's `e₁, e₂, e₃` are `e 0, e 1, e 2`; `X, Y, Z` are
-`sideSpace K h e 1, 0, 2`) the side charts `q_X`, `q_Y`, `q_Z` of Proposition 4.2 and the chart
-after it are positive definite quadratic forms, and the bilinear map `μ` of the chart off `L₁₂`
+`sideSpace K h e 1, 0, 2`) the functions `q_X`, `q_Y` of the side charts of Proposition 4.2
+and `q_Z` of the paragraph after it are positive definite quadratic forms,
+and the bilinear map `μ` of the chart off `L₁₂`
 satisfies `ν(x, μ(x, y)) = q_X(x) y` and `q_Z(μ(x, y)) = q_X(x) q_Y(y)` (`chartComposition`).
 
 The route is the paper's. The reverse identity is `reverseComposition`; it makes `q_X` quadratic.
@@ -44,10 +45,11 @@ theorem exists_ne_zero_sideSpace {e : Fin 3 → V} (hT : IsTriangle K e) (k : Fi
   have : 0 < finrank ℝ (sideSpace K h e k) := by rw [hdim k]; omega
   exact Module.finrank_pos_iff_exists_ne_zero.1 this
 
-/-- **Proposition 4.3.** For a triangle `e`, with `X, Y, Z = sideSpace K h e 1, 0, 2`: the side
-charts of Proposition 4.2 (`q_X` on `L₁₃` with pole `e₁`, `q_Y` on `L₂₃` with pole `e₂`, both
-normalized by `a₃ = 1`) and the side chart `q_Z` of `L₁₂` with pole `e₁` normalized by `a₂ = 1`
-are positive definite quadratic forms. The bilinear map `μ` of the chart off `L₁₂` and the bilinear
+/-- **Proposition 4.3.** For a triangle `e`, with `X, Y, Z = sideSpace K h e 1, 0, 2`: the
+functions `q_X`, `q_Y` of the side charts of Proposition 4.2 (for the points of `L₁₃` other than
+`e₁` and the points of `L₂₃` other than `e₂`, both normalized by `a₃ = 1`) and the function `q_Z`
+for the points of `L₁₂` other than `e₁`, normalized by `a₂ = 1`, are positive definite quadratic
+forms. The bilinear map `μ` of the chart off `L₁₂` and the bilinear
 map `ν : X × Z → Y` of the chart off `L₂₃` normalized by `a₁ = 1` satisfy
 `ν(x, μ(x, y)) = q_X(x) y` and `q_Z(μ(x, y)) = q_X(x) q_Y(y)` for all `x`, `y`. -/
 theorem chartComposition {e : Fin 3 → V} (hT : IsTriangle K e) :

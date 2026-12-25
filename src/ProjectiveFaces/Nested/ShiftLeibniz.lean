@@ -94,7 +94,7 @@ theorem pow_le_tupleWeight {q : ℕ → ℝ} {L : ℕ} (hq : ∀ i ≤ L, 0 ≤ 
     rw [pow_succ]
     exact (mul_le_mul_of_nonneg_right (ih (by omega)) (hq 1 (by omega))).trans hle
 
-/-- Forward differences commute with additive maps . -/
+/-- Forward differences commute with additive maps. -/
 theorem fwdDiff_iter_comp_additive {M E F : Type*} [AddCommMonoid M] [AddCommGroup E]
     [AddCommGroup F] {L' : Type*} [FunLike L' E F] [AddMonoidHomClass L' E F] (L : L') (h : M)
     (g : M → E) (n : ℕ) (y : M) :

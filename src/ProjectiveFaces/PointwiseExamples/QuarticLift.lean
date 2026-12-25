@@ -11,7 +11,7 @@ hyperplane of `Sym₃`. Near the point over `e₂` (where `X = 0`), in the tange
 `t = (X₀₂, X₁₂)`, `M_h` is the graph of
 `f(t) = (t₀²/α, t₁²/α, t₀t₁/α, h(Z(t)) − h(0) − Dh(0) Z(t))`, `Z(t) = (t₀²/α, t₁²/α, t₀t₁/α, t₀, t₁)`,
 `α = (1 + √(1 − 4|t|²))/2`. The first three components already give every binary quadratic
-form as a Hessian in the pencil.
+form as a member of the pencil of Hessians.
 -/
 
 @[expose] public section
@@ -67,7 +67,7 @@ theorem liftA_symm_apply (D : U 5 →L[ℝ] ℝ) (z : U 2 × U 4) :
     (liftA D).symm z = pt ![z.2 0, z.2 1, z.2 2, z.1 0, z.1 1]
       (z.2 3 + D ![z.2 0, z.2 1, z.2 2, z.1 0, z.1 1]) := rfl
 
-/-- The window: `x₃² + x₄² < 1/4` and `1 − x₀ − x₁ > 1/2`. -/
+/-- The open set `W` of the local graph: `x₃² + x₄² < 1/4` and `1 − x₀ − x₁ > 1/2`. -/
 def liftW : Set (U 6) := {x | x 3 ^ 2 + x 4 ^ 2 < 1 / 4 ∧ 1 / 2 < 1 - x 0 - x 1}
 
 theorem rsq_two (t : U 2) : rsq t = t 0 ^ 2 + t 1 ^ 2 := by simp [rsq, Fin.sum_univ_two]

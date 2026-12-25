@@ -15,7 +15,8 @@ convex set whose faces form a projective plane. Then
   spaces;
 * the join of two distinct extreme points and the meet of two distinct line faces depend
   continuously on them;
-* the relative boundary of `K` is the union of the line faces;
+* the relative boundary of `K` is the union of the line faces (this clause is not in the statement
+  of Theorem 2.4 in the paper);
 * the relative boundary of every line face `L` is the set of extreme points of `K` on `L`, and is
   homeomorphic to the `d`-sphere for one `d ≥ 1` common to all line faces, with `dim L = d + 1`;
 * `dim K = 3d + 2`.
@@ -39,8 +40,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-- **Theorem 2.4.** In a projective plane of faces the extreme points and the line faces form
 compact spaces, with continuous join and meet on distinct pairs; the relative boundary of `K` is
-the union of the line faces; the relative boundary of every line face `L` is `L ∩ ext K` and is a
-sphere of one common dimension `d ≥ 1`, with `dim L = d + 1`; and `dim K = 3d + 2`. -/
+the union of the line faces (a clause added here); the relative boundary of every line face `L` is
+`L ∩ ext K` and is a sphere of one common dimension `d ≥ 1`, with `dim L = d + 1`; and
+`dim K = 3d + 2`. -/
 theorem planeTopology (hK : IsCompact K) (hcv : Convex ℝ K) (hP : PlaneFaces K) :
     IsCompact (K.extremePoints ℝ) ∧ IsCompact (lineSet K) ∧
     ContinuousOn (fun x : V × V => join K x.1 x.2)

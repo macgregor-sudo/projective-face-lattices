@@ -84,7 +84,7 @@ theorem vcoord_eq_zero_of_mem_side {e : Fin 3 → V} (hT : IsTriangle K e) (k : 
     (hp : p ∈ side K e k) : vcoord K h e k (liftPt p) = 0 :=
   ((vcoord_eq_zero_iff hK hcv hP hh hT k (liftPt p)).2 (liftPt_mem_liftCone hp)).2
 
-/-- **The reverse map** (the identity in the caption of Figure 2 and the first identity of
+/-- **The reverse map** (the identity in the caption of Figure 3 and the first identity of
 Proposition 4.3). Let `q_X`, `q_Y` and the bilinear `μ` give representatives
 `φ(x, y) = q_X(x) e₁ + q_Y(y) e₂ + e₃ + x + y + μ(x, y)` of extreme points off `L₁₂`, with `q_X`
 vanishing at `0` and positive elsewhere. Then the chart with `e₁` and `e₃` interchanged

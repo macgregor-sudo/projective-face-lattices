@@ -14,8 +14,8 @@ and one at the antipode of its image, and applies invariance of domain between t
 of the same dimension (`ProjectiveFaces.Topology.openInEqualDim`).
 
 Since the relative boundary of a compact convex set is homeomorphic to a sphere
-(`ProjectiveFaces.Topology.relativeSphere`), the same holds there. The form used in the pyramid
-proposition, `eventually_mem_image`, is stated for a map of the ambient space: if `F` is
+(`ProjectiveFaces.Topology.relativeSphere`), the same holds there. The form used for
+Proposition 2.3, `eventually_mem_image`, is stated for a map of the ambient space: if `F` is
 continuous and injective on a relatively open subset `W` of the relative boundary and maps it
 into the relative boundary, then every relative boundary point near `F x`, `x ∈ W`, lies in
 `F '' W`.

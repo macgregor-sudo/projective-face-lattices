@@ -4,20 +4,21 @@ public import ProjectiveFaces.Angles.Main
 public import ProjectiveFaces.Triangle.Checks
 
 /-!
-# Checks for the corollary after Proposition 4.3
+# Checks for Corollary 4.4
 
 Non-vacuity: the hypotheses of `perspectivityAngle` (compact convex body with faces forming a
-projective plane, exposing family, triangle) hold for the real model `St₃(ℝ)` in coordinates
+projective plane, exposing family, triangle) hold for the real model `S₃(ℝ)` in coordinates
 (`ProjectiveFaces.Triangle.Checks.hyps_satisfiable`); the side space `X` has a nonzero vector and
 the chart supplies its point `σ` of `L₁₃`, so the chain hypotheses are met with `s = t`. The
 algebraic statement `angleFormulas` is also exercised on `X = Y = Z = ℝ` with `μ` the product.
 
-Junk values: `ρ = √(q_X(t)/q_X(s))` divides by `q_X(s)`, so `s ≠ 0` is assumed (positive
-definiteness then gives `q_X(s) > 0`); the exponent `1/d` and the quotient `tr R / d` would be
-junk at `d = 0`, but `d = dim Y ≥ 1` for a triangle (`finrank_sideSpace`), which the proof of
-`perspectivityAngle` uses; in `angleFormulas` the `1/d` clause carries the hypothesis `0 < d`.
-`chainLift` composes projections that are junk (zero) when a line face meets the centre; the
-statement only uses it for `σ ≠ e 0`, `t ≠ 0`, where the line faces miss the centres
+Default values outside the intended domain of a definition: `ρ = √(q_X(t)/q_X(s))` divides by
+`q_X(s)`, so `s ≠ 0` is assumed (positive
+definiteness then gives `q_X(s) > 0`); the exponent `1/d` and the quotient `tr R / d` would take
+default values at `d = 0`, but `d = dim Y ≥ 1` for a triangle (`finrank_sideSpace`), which the proof
+of `perspectivityAngle` uses; in `angleFormulas` the `1/d` clause carries the hypothesis `0 < d`.
+`chainLift` composes projections that take the default value zero when a line face meets the centre;
+the statement only uses it for `σ ≠ e 0`, `t ≠ 0`, where the line faces miss the centres
 (`lineB_spec`, `ne_e2_of_chart`).
 -/
 
@@ -31,8 +32,8 @@ open ProjectiveFaces.Homogeneous
 open ProjectiveFaces.Projection
 open ProjectiveFaces.Triangle
 
-/-- On `St₃(ℝ)`, for a nonzero side vector `s` and its point `σ` of `L₁₃`, the corollary gives
-the lift of the chain with `s = t`, acting on `Y` by a linear map, with `ρ = 1`. -/
+/-- On `S₃(ℝ)`, for a nonzero side vector `s` and its point `σ` of `L₁₃`, the corollary gives
+the lift of the chain with `s = t`, acting on `Y` by a linear map. -/
 example : ∃ (K : Set (U matDim)) (h : Set (U matDim) → (ℝ × U matDim →ₗ[ℝ] ℝ))
     (e : Fin 3 → U matDim) (σ : U matDim) (A : sideSpace K h e 0 →ₗ[ℝ] sideSpace K h e 0),
     IsTriangle K e ∧ σ ∈ side K e 1 ∧ σ ≠ e 0 ∧

@@ -8,7 +8,7 @@ public import ProjectiveFaces.Jet.Pencil
 /-!
 # Positive definite Hessians persist to nearby points
 
-Ingredients for the openness of the set of exposed points.
+Ingredients for the openness of the set `U` of Lemma 6.6 (`exposedSet`).
 
 * `posHess_of_chart`: for a functional critical at `q`, a positive definite Hessian in one `C²`
   local graph at `q` gives a positive definite Hessian in every `C²` local graph at `q` (the

@@ -7,9 +7,9 @@ public import Mathlib.Order.CompactlyGenerated.Basic
 # Minimal witnesses: an atom below a join of atoms lies below the join of its own class
 
 Let `L` be a complete modular lattice satisfying the ascending chain condition (`WellFoundedGT`;
-this holds in particular when `L` has finite height). If an atom `p` lies below the supremum of a
-set `S` of atoms, it already lies below the supremum of those members of `S` that are related to
-`p` (`le_sSup_atomRel`, and its two-sided form `productJoinIff`).
+this holds in particular when `L` has finite height, called length in the paper). If an atom `p`
+lies below the supremum of a set `S` of atoms, it already lies below the supremum of those members
+of `S` that are related to `p` (`le_sSup_atomRel`, and its two-sided form `productJoinIff`).
 
 The proof chooses an inclusion-minimal finite subset `T ⊆ S` whose join lies above `p`. For
 `x ∈ T` and `Y` the join of the rest, the exchange step `atomRel_of_le_sup_of_not_le` gives the

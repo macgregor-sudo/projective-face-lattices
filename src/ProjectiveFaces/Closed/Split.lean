@@ -6,14 +6,14 @@ public import ProjectiveFaces.Closed.Recession
 /-!
 # Splitting off the lineality space
 
-Let `K ⊆ ℝ^N` be nonempty, closed and convex, `D` the span of its lineality space
-`{v | ∀ x ∈ K, ∀ t, x + t v ∈ K}` and `W` a linear complement of `D`. This file proves:
+Let `K ⊆ ℝ^N` be nonempty, closed and convex, `L₀` the span of its lineality space
+`{v | ∀ x ∈ K, ∀ t, x + t v ∈ K}` and `W` a linear complement of `L₀`. This file proves:
 
-* `mem_lineality_of_mem_span`: the span `D` of the lineality space is the lineality space itself;
-* `face_add_mem`: every face of `K` is invariant under translation by `D` (each point of a face is
+* `mem_lineality_of_mem_span`: the span `L₀` of the lineality space is the lineality space itself;
+* `face_add_mem`: every face of `K` is invariant under translation by `L₀` (each point of a face is
   the midpoint of its translates by `±v`);
 * `linealitySplit`: the section `K₀ = K ∩ W` is closed, convex, nonempty and contains no line;
-  `K` is affinely isomorphic to `K₀ × ℝ^ℓ` with `ℓ = dim D`; and `F ↦ F ∩ W` is an order
+  `K` is affinely isomorphic to `K₀ × ℝ^ℓ` with `ℓ = dim L₀`; and `F ↦ F ∩ W` is an order
   isomorphism from the faces of `K` onto the faces of `K₀`;
 * `AffIsoOn.trans`, `AffIsoOn.prod_univ`: affine isomorphisms compose and multiply by `ℝ^ℓ`.
 
@@ -138,8 +138,7 @@ where
     intro y hy t; simpa using hv y hy (-t)
 
 omit hW in
-/-- The section is a face-respecting retract: `F ↦ F ∩ W` sends faces of `K` to faces of the
-section. -/
+/-- `F ↦ F ∩ W` sends faces of `K` to faces of the section. -/
 theorem isExtreme_inter_section {F : Set (U N)} (hF : IsExtreme ℝ K F) :
     IsExtreme ℝ (K ∩ (W : Set (U N))) (F ∩ W) := by
   exact ⟨fun x hx => ⟨hF.1 hx.1, hx.2⟩, fun x₁ h₁ x₂ h₂ x hx hseg =>
@@ -237,9 +236,9 @@ theorem affIsoOn_section_prod :
 end Section
 
 /-- **Splitting off the lineality space.** Let `K ⊆ ℝ^N` be nonempty, closed and convex and let
-`W` be a linear complement of the span `D` of its lineality space. Then `D` is the lineality
+`W` be a linear complement of the span `L₀` of its lineality space. Then `L₀` is the lineality
 space; the section `K₀ = K ∩ W` is closed, convex, nonempty and contains no line; `K` is affinely
-isomorphic to `K₀ × ℝ^ℓ` with `ℓ = dim D`; and `F ↦ F ∩ W` is an order isomorphism from the faces
+isomorphic to `K₀ × ℝ^ℓ` with `ℓ = dim L₀`; and `F ↦ F ∩ W` is an order isomorphism from the faces
 of `K` onto the faces of `K₀`. -/
 theorem linealitySplit {K : Set (U N)} (hne : K.Nonempty) (hK : IsClosed K) (hcv : Convex ℝ K)
     (W : Submodule ℝ (U N)) (hW : IsCompl (Submodule.span ℝ (lineality K)) W) :

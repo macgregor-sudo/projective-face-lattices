@@ -10,7 +10,8 @@ public import Mathlib.Algebra.Order.Star.Real
 
 `psd_perturb`: if `Q` is a real positive semidefinite matrix and the symmetric matrix `R` vanishes
 on the kernel of `Q`, then `Q + δ R` is positive semidefinite for some `δ > 0`. (Used in the proof
-of Lemma 6.6: the line through two supports with the same kernel continues beyond the boundary.)
+of Lemma 6.6: the line through two normalized supporting functionals with the same kernel continues
+beyond the boundary.)
 The proof is by compactness of the unit sphere of a complement of the kernel.
 -/
 

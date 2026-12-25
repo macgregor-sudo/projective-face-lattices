@@ -11,9 +11,9 @@ The standard triangle `T = stdSimplex ℝ (Fin 3)` in `ℝ³` satisfies `LineAxi
 faces are its three edges, two vertices lie on a common edge, and two distinct edges meet in a
 vertex. So the hypotheses of `compactLines`, `compactExt`, `joinContinuous`, `meetContinuous` and
 `containingLineContinuous` are jointly satisfiable (`Triangle.triangle_lineAxioms` and the examples
-below). The triangle is a pyramid over a segment, the second alternative of the pyramid
-proposition. A concrete body whose faces form a projective plane is a model `S₃(D)`; its face
-lattice is computed elsewhere, so no example of `PlaneFaces` is given here.
+below). The triangle is a pyramid over a segment, the second alternative of
+Proposition 2.3. A concrete body whose faces form a projective plane is a model `S₃(D)`; its face
+lattice is computed in `ModelFaces` (`modelFlats`), so no example of `PlaneFaces` is given here.
 
 The checks below record that `LineAxioms` fails for the empty set and in a space with at most one
 point, and the default values of `join`, `meet` and `containingLine` off their domains.

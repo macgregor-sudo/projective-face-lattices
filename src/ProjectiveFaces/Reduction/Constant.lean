@@ -4,10 +4,10 @@ public import ProjectiveFaces.Parallel.Model
 public import ProjectiveFaces.SpinBasic.Fibre
 
 /-!
-# The second normal component is a constant multiple of the first
+# The second normal component is a fixed linear map applied to the first
 
-In the proof of the reduction lemma (Lemma 7.4) the graph has two normal components with Hessians
-`B` and `C = α B`, `α` depending on the base point. Differentiating `C = α B` shows that
+In the proof of Lemma 7.4 the graph has two normal components with Hessians
+`B` and `B' = α B`, `α` depending on the base point. Differentiating `B' = α B` shows that
 `(∂_y α) B(x, z)` is symmetric in `x, y, z`. In model coordinates `B = J(·, ·)` on `C²`, this
 forces `∂_y α = 0`; that is `constantFactor`.
 
@@ -15,6 +15,7 @@ Proof as in the paper: for `y ≠ 0` and `n = J(y)`, a nonzero `x ∈ Σ_n` orth
 `J(y, x) = 0` and `J(x) ∈ ℝ_{>0} n`, so `(∂_y α)(n) = 0` after interchanging `x` and `y`; the
 symmetric trilinear map `(x, y, z) ↦ (∂_y α) J(x, z)` then vanishes on the diagonal, hence
 everywhere, and the values `J(x, z)` span `Herm₂(C)`.
+Here `Σ_n = ker n♯`, a real subspace of dimension `dim C`, with `n♯ = (tr n) I - n`.
 -/
 
 @[expose] public section

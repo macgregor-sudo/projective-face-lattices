@@ -4,7 +4,7 @@ public import ProjectiveFaces.Reduction.Smooth
 public import ProjectiveFaces.Reduction.Constant
 
 /-!
-# The second normal component is a constant multiple of the first
+# The second normal component is a fixed linear map applied to the first
 
 For a smooth graph `f` whose Hessians have type `D` (`dim D ≥ 2`), split `ℝ^b = W ⊕ W'` with `W`
 the first normal space at `0`. Near `0` the second component of `D²f(a)` is `α(a)` applied to the
@@ -12,6 +12,7 @@ first, for a smooth `α`. Differentiating gives that `(Dα(a) y)(B(x, z))` is sy
 so `Dα = 0` by `constantFactor` in model coordinates. Hence `α = α₀` near `0`, and
 `f` takes values in the `(d + 2)`-dimensional space `S = {y | κ y = α₀ (π y)}`, which is the first
 normal space at every nearby point (`graphLinear`). This is the last analytic step of Lemma 7.4.
+In the paper `α₀ = 0`, since the second component vanishes at `0`; this is not needed here.
 -/
 
 @[expose] public section
@@ -29,8 +30,8 @@ open scoped ContDiff
 variable {D : Type*} [NonAssocRing D] [Module ℝ D] [IsScalarTower ℝ D D] [SMulCommClass ℝ D D]
   [CompositionAlgebra D] [Nontrivial D] {d : ℕ}
 
-/-- If `(Dα y)(B(x, z))` is symmetric in `x, y` for `B` of model type (`dim D ≥ 2`), then
-`Dα = 0`. -/
+/-- If `(Dα y)(B(x, z))` is symmetric in `x, y` for `B` of model type (type `D` with
+values spanning the target space, `dim D ≥ 2`), then `Dα = 0`. -/
 theorem deriv_eq_zero_of_symm {V W W' : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup W'] [NormedSpace ℝ W']
     (hD : 2 ≤ finrank ℝ D) {B : V →L[ℝ] V →L[ℝ] W} (hB : Symbol.IsModelType D B)

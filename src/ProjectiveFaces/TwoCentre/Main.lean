@@ -7,7 +7,7 @@ public import ProjectiveFaces.Normalize.Main
 public import ProjectiveFaces.Hull.Exact
 
 /-!
-# The two-centre lemma
+# Lemma 6.5 (two centres of projection)
 
 The paper's Lemma 6.5. Let `K ⊆ ℝ^N` be a compact convex body with full affine hull whose extreme
 points form a compact connected embedded manifold `M`, covered by patches in the sense of

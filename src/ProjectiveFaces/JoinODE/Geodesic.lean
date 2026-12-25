@@ -13,9 +13,9 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 
 Let `E` be a finite-dimensional real normed space, `U ⊆ E` open and
 `Γ : E → E →L[ℝ] E →L[ℝ] E` of class `C^k`, `k ≥ 1`, on `U`. The second-order equation
-`γ'' = Γ(γ)(γ', γ')` is the geodesic equation of an affine connection written in a chart (with the
-sign convention of the chart). Near every point of `U`, any two points are joined by a solution on
-`[0, 1]` which stays in a prescribed neighbourhood.
+`γ'' = Γ(γ)(γ', γ')` is the geodesic equation of an affine connection written in a chart (`Γ` here
+has the opposite sign to the usual Christoffel symbols). Near every point of `U`, any two points
+are joined by a solution on `[0, 1]` which stays in a prescribed neighbourhood.
 
 The proof is a shooting argument. The first-order system for position and velocity satisfies the
 hypotheses of the Picard–Lindelöf theorem on a small ball, uniformly for small initial data, so each

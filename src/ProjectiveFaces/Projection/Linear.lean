@@ -5,9 +5,9 @@ public import ProjectiveFaces.Projection.Cut
 /-!
 # The space `W_p` for a regular centre
 
-Second paragraph of the proof of Proposition 3.2. On each line face on which `p` is smooth every
-`h G`, `G ∋ p`, restricts to zero or to a support at `p`, so it kills the tangent span. The two
-tangent spans have dimension `d + 1` and meet inside `ℝ (1, p)` (Lemma 3.1), so
+Third paragraph of the proof of Proposition 3.2. On each line face on which `p` is smooth every
+`h G`, `G ∋ p`, restricts to zero or to a supporting functional at `p`, so it kills the tangent
+span. The two tangent spans have dimension `d + 1` and meet inside `ℝ (1, p)` (Lemma 3.1), so
 `2d + 1 ≤ dim (T + T') ≤ dim W_p ≤ dim E_K - dim E_B = 2d + 1`.
 -/
 

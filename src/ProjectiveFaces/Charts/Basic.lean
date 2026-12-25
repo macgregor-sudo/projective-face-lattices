@@ -9,10 +9,11 @@ public import ProjectiveFaces.Cap.Main
 Setting of Section 4 of the paper: `K` compact convex with faces forming a projective plane, `h`
 an exposing family and `e` a triangle. This file collects
 
-* the behaviour of sides, vertex coordinates, side spaces and deletion maps under reordering the
+* the behaviour of sides, vertex coordinates, side spaces and projections `P_k` under reordering the
   vertices of a triangle (`side_perm`, `vcoord_perm`, `sideSpace_perm`, `deletion_perm`);
 * the six-term vectors `cvec e c₀ c₁ c₂ s₀ s₁ s₂ = Σ cₖ (1, e k) + s₀ + s₁ + s₂` of Lemma 4.1, with
-  their coordinates, their images under the deletion maps and the uniqueness of the coefficients;
+  their coordinates, their images under the projections `P_k` and the uniqueness of the
+  coefficients;
 * small incidence facts about the three sides.
 -/
 

@@ -10,9 +10,10 @@ public import ProjectiveFaces.Nested.StepTools
 * The constants of the step: Euclidean coordinates `e` on the graph space, the gain
   `oscGain E j = 2 (j + 1) + c ‖e‖` multiplying the oscillation, and `smallGain`, the constant in front of
   `ε'` in the coefficient of the step inequality.
-* `norm_frozen_pointwise`: the pointwise frozen inequality
+* `norm_frozen_pointwise`: the pointwise constant-coefficient inequality
   `‖A (η δ_h^j H)‖ ≤ ε ‖η δ_h^j H‖ + B 2^(j²) 1_K P` on the support of a cutoff `η`, from the
-  equation along the stencil and the closeness of the coefficient (`norm_leading_le`).
+  equation at the points `y + m h`, `m ≤ j`, and the closeness of the coefficient
+  (`norm_leading_le`).
 * `eLpNorm_graph_lowOrder`: `L²` bounds on the lower differences of the graph map `y ↦ (y, H y) - θ₀`
   from those of `H` and the oscillation bound.
 -/
@@ -80,7 +81,7 @@ section Pointwise
 variable {V W₂ G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W₂] [NormedSpace ℝ W₂] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **The pointwise frozen inequality** on the support of a cutoff. -/
+/-- **The pointwise constant-coefficient inequality** on the support of a cutoff. -/
 theorem norm_frozen_pointwise {Φ : V × W₂ → G} {j : ℕ} (hj : 2 ≤ j) (hΦ : ContDiff ℝ (j + 1) Φ)
     {B : ℝ} (hB : ∀ k ≤ j + 1, ∀ z, ‖iteratedFDeriv ℝ k Φ z‖ ≤ B) (L : V × W₂ →L[ℝ] G) {ε : ℝ}
     (H : V → W₂) (h x : V) {η : V → ℝ} (hη01 : ∀ y, 0 ≤ η y ∧ η y ≤ 1)

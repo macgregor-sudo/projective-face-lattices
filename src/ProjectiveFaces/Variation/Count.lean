@@ -3,12 +3,16 @@ module
 public import ProjectiveFaces.Variation.Coalesce
 
 /-!
-# Dimension bounds for the family of supports
+# Dimension bounds for the family `E`
 
-* `dim_add_three_le`: under hypothesis (a), compactness of `E` and `Embedded 1 E e`, at an exposed
-  point with `m > 0`, `e + 3 ≤ N`: the tangent space of `E` at a limit of supports with coalescing
-  zeros is annihilated by four independent functionals (evaluation at `c`, at `p`, at a second zero,
-  and the derivative along the direction of approach).
+Here `E` is the family of normalized supporting functionals with two distinct zeros among the
+extreme points. The set `U` consists of the extreme points with a normalized supporting functional
+whose only zero is that point and whose Hessian there is positive definite.
+
+* `dim_add_three_le`: under hypothesis (a), compactness of `E` and `Embedded 1 E e`, at a
+  point of `U` with `m > 0`, `e + 3 ≤ N`: the tangent space of `E` at a limit of members of `E` with
+  coalescing zeros is annihilated by four independent functionals (evaluation at `c`, at `p`, at a
+  second zero, and the derivative along the direction of approach).
 * `le_dim_add_two`: if every functional vanishing at `c` and at two distinct zeros `p`, `q` of a
   member `g` of `E` is the velocity of a curve in `E`, then `N ≤ e + 2`.
 -/
@@ -72,7 +76,8 @@ theorem surj_four {V : Type*} [AddCommGroup V] [Module ℝ V] (L : Fin 4 → V �
   · rw [hc']; field_simp; ring
   · rw [hd]; field_simp
 
-/-- A positive value at every zero other than `p` of the exposing support. -/
+/-- A normalized supporting functional whose only zero is `p` is positive at every extreme point
+other than `p`. -/
 theorem exposing_pos {K : Set (U N)} {c p : U N} {h : ℝ × U N} (hh : IsSupport K c h)
     (hz : zeros K h = {p}) {q : U N} (hq : q ∈ K.extremePoints ℝ) (hqp : q ≠ p) :
     0 < affEval h q := by
@@ -149,7 +154,7 @@ theorem dim_add_three_le {m e : ℕ} {K : Set (U N)} {c : U N} (ha : NearPairs K
 
 /-- **Lower bound for the dimension of `E`.** If every functional vanishing at `c` and at two
 distinct zeros `p`, `q` of `g ∈ E` is the velocity of a curve in `E` starting at `g`, and some
-support `h` vanishes at `p` but not at `q`, then `N ≤ e + 2`. -/
+affine function `h` with `h(c) = 1` vanishes at `p` but not at `q`, then `N ≤ e + 2`. -/
 theorem le_dim_add_two {e : ℕ} {K : Set (U N)} {c : U N}
     (hE : Embedded 1 (supportFamily K c) e) {g : ℝ × U N} (hgE : g ∈ supportFamily K c)
     {p q : U N} (hgp : affEval g p = 0) (hgq : affEval g q = 0) {h : ℝ × U N}

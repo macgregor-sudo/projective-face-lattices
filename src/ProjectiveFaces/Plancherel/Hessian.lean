@@ -8,7 +8,7 @@ public import ProjectiveFaces.Plancherel.Deriv
 For a real compactly supported `C²` function `ψ` on a finite-dimensional real inner product
 space, Plancherel's theorem expresses `∫ (∂ᵤ∂ᵥψ)²` as `∫ (4π² ⟪u,ξ⟫⟪v,ξ⟫)² |ψ̂(ξ)|²`, and more
 generally the square integral of any real linear combination of second derivatives through
-the corresponding combination of the multipliers. Two tests follow:
+the corresponding combination of the multipliers. Two consequences follow:
 
 * `sum_integral_hessian_sq_eq_integral_laplacian_sq`: the sum over an orthonormal basis of the
   square integrals of all second derivatives equals the square integral of the Laplacian;
@@ -204,10 +204,10 @@ theorem integrable_hessian_multiplier_sq {ψ : V → ℝ} (hψ : ContDiff ℝ 2 
   rw [fourier_hessian_apply hψ hψc, norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs,
     sq_abs, neg_sq]
 
-/-- **Test (a).** For a real compactly supported `C²` function, the sum over an orthonormal basis
-of the square integrals of all second derivatives equals the square integral of the Laplacian.
-Classical; see Gilbarg–Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-equation (9.29). -/
+/-- **The Laplacian identity.** For a real compactly supported `C²` function, the sum over an
+orthonormal basis of the square integrals of all second derivatives equals the square integral of
+the Laplacian. Classical; see Gilbarg–Trudinger, *Elliptic Partial Differential Equations of Second
+Order*, equation (9.29). -/
 theorem sum_integral_hessian_sq_eq_integral_laplacian_sq {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ V) {ψ : V → ℝ} (hψ : ContDiff ℝ 2 ψ)
     (hψc : HasCompactSupport ψ) :
@@ -237,11 +237,11 @@ theorem sum_integral_hessian_sq_eq_integral_laplacian_sq {ι : Type*} [Fintype �
   refine Finset.sum_congr rfl fun b _ => ?_
   ring
 
-/-- **Test (b).** For a real compactly supported `C²` function and any two directions, the square
-integral of the mixed second derivative is at most half the sum of those of the two pure second
-derivatives. In two variables this bounds the whole Hessian by the two pure second derivatives,
-an operator whose symbol `(ξ₁², ξ₂²)` is injective but which does not contain the mixed
-derivative. -/
+/-- **The bound for the mixed derivative.** For a real compactly supported `C²` function and any two
+directions, the square integral of the mixed second derivative is at most half the sum of those of
+the two pure second derivatives. In two variables this bounds the whole Hessian by the two pure
+second derivatives, an operator whose symbol `(ξ₁², ξ₂²)` is injective but which does not contain
+the mixed derivative. -/
 theorem integral_mixed_sq_le {ψ : V → ℝ} (hψ : ContDiff ℝ 2 ψ) (hψc : HasCompactSupport ψ)
     (u v : V) :
     ∫ x, (fderiv ℝ (fderiv ℝ ψ) x u v) ^ 2 ≤

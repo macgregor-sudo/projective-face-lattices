@@ -6,12 +6,12 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
-# The support family of the state space at the maximally mixed state
+# The family `E` of the state space, normalized at the point `I/N`
 
 Normalize at `c = I/N` (`N` the size). The nonnegative normalized functionals are
 `ρ ↦ Re tr (P ρ)` with `P` positive semidefinite of trace `N`; such a functional vanishes at a
-pure state `u u*` exactly when `P u = 0`. So the family `E` of normalized supports with two
-distinct extreme zeros is the set of positive semidefinite `P` of trace `N` whose kernel
+pure state `u u*` exactly when `P u = 0`. So the family `E` of normalized supporting functionals
+with two distinct extreme zeros is the set of positive semidefinite `P` of trace `N` whose kernel
 contains an orthonormal pair, that is, of rank at most `N - 2`. It is compact, and any two
 pure states are zeros of `N ψ ψ*` for a unit `ψ` orthogonal to both.
 -/

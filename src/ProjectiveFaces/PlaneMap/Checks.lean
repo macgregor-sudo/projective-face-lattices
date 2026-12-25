@@ -6,11 +6,12 @@ public import ProjectiveFaces.Triangle.Checks
 /-!
 # Checks for Theorem 4.5
 
-Non-vacuity: the hypotheses of `triangleConeEquiv` hold for the real model `St₃(ℝ)` in
+Non-vacuity: the hypotheses of `triangleConeEquiv` hold for the real model `S₃(ℝ)` in
 coordinates (`ProjectiveFaces.Triangle.Checks.hyps_satisfiable`); the cone equivalence then
 separates the lifted vertex `(1, e₁)`, which lies in the cone and has nonzero image, from its
-negative, which lies in neither cone. Junk values: the statement has no division; the dimension
-`d` is tied to the side spaces (`finrank Z = d`) and is one of `1, 2, 4, 8` (`Allowed 3 d`).
+negative, which lies in neither cone. Default values outside the intended domain: the statement has
+no division; the dimension `d` is tied to the side spaces (`finrank Z = d`) and is one of
+`1, 2, 4, 8` (`Allowed 3 d`).
 -/
 
 @[expose] public section

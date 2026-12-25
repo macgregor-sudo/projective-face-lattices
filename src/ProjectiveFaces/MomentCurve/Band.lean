@@ -3,8 +3,10 @@ module
 public import ProjectiveFaces.MomentCurve.Family
 
 /-!
-# The trigonometric moment curve: the support family is an embedded smooth surface
+# The trigonometric moment curve: the family `E` is an embedded smooth surface
 
+`E` is the family of normalized supporting functionals with two distinct zeros among the extreme
+points.
 Write `x = e^{ia}`, `y = e^{ib}`. In complex coordinates the linear part of `Phi a b` is
 `(-(x + y)/D, x y/(2D))` with `D = 1 + cos(a - b)/2`. The rational functions
 `S₁ = -conj A/(2 conj B)` and `S₂ = (2/conj B - S₁²)/2` of the two complex coordinates `A, B` of
@@ -350,7 +352,7 @@ theorem image_parV {δ : ℂ} (hδ0 : δ ≠ 0) (a₀ b₀ : ℝ) :
     rw [gam_eq_iff_exp.1 h, sub_self, zero_div, zero_re] at hw
     exact lt_irrefl _ hw
 
-/-- **The support family of the moment curve is an embedded smooth surface.** -/
+/-- **The family `E` of the moment curve is an embedded smooth surface.** -/
 theorem curve_family_embedded : Embedded ∞ (supportFamily curveHull 0) 2 := by
   intro e he
   rw [supportFamily_curve] at he

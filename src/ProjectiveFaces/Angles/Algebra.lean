@@ -17,8 +17,8 @@ Let `q_X, q_Y, q_Z` be positive definite quadratic forms and `μ : X × Y → Z`
 between `s` and `t` for `b_X` and `cos θ = b_X(s, t)/√(q_X(s) q_X(t))` (`angleFormulas`).
 Here `b_X`, `b_Y` are the polarizations `QuadraticMap.associated`, with `b(x, x) = q(x)`.
 
-This is the algebraic part of the corollary after Proposition 4.3 of the paper. That a composition
-of quadratic forms makes each `μ_x` a similarity is classical (Hurwitz, *Über die Composition der
+This is the algebraic part of Corollary 4.4 of the paper. That a composition
+of quadratic forms makes each `μ_x` a similarity is classical (Hurwitz, *Ueber die Composition der
 quadratischen Formen von beliebig vielen Variabeln*, 1898).
 -/
 
@@ -140,7 +140,7 @@ theorem trace_eq_of_associated [FiniteDimensional ℝ Y] (hY : QY.PosDef) {R : Y
   simp only [hterm, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   rw [LinearEquiv.finrank_eq e]
 
-/-- **The angle and trace formulas** (corollary after Proposition 4.3, algebraic part). Let
+/-- **The angle and trace formulas** (Corollary 4.4, algebraic part). Let
 `q_Z(μ(x, y)) = q_X(x) q_Y(y)` with `q_X`, `q_Y` positive definite, let `s, t ∈ X` be nonzero
 and `A : Y → Y` linear with `μ_s ∘ A = μ_t` (that is, `A = μ_s⁻¹ μ_t`). Put
 `ρ = √(q_X(t)/q_X(s))`, `R = A/ρ`, `d = dim Y` and `c = b_X(s, t)/√(q_X(s) q_X(t))`. Then

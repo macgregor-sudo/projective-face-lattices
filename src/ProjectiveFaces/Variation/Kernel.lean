@@ -3,14 +3,18 @@ module
 public import ProjectiveFaces.Variation.KernelForm
 
 /-!
-# The kernel dimension at an exposed point (proof of Lemma 6.6, condition (i))
+# The kernel dimension at a point of the set `U` (proof of Lemma 6.6, condition (i))
 
-At an exposed point `p` with a `C²` local graph, for every `G ∈ E` vanishing at `p` with a second
+The set `U` of Lemma 6.6 consists of the extreme points with a normalized supporting functional
+whose only zero is that point and whose Hessian there is positive definite.
+At a point `p` of `U` with a `C²` local graph, for every `G ∈ E` vanishing at `p` with a second
 zero `q`, the tangent space of `E` at `G` is
 `{φ : φ(c) = φ(p) = φ(q) = 0, φ(A⁻¹(u, 0)) = 0 for u ∈ ker A_G}` (`variation` gives one
-inclusion, `tangent_kernel` the other). Counting dimensions, `dim ker A_G + dim E + 2 = N`
-(`kernel_count`). Every nonzero singular positive semidefinite member of the pencil is, after
-normalization, the Hessian of such a `G` (interior points of `D_p` have definite Hessians), so
+inclusion, `tangent_kernel` the other), `A_G` the Hessian of `G` along `M` at `p` (Definition 6.2).
+Counting dimensions, `dim ker A_G + dim E + 2 = N` (`kernel_count`). Every nonzero singular positive
+semidefinite member of the pencil (the space `𝓛_p` of Hessians at `p` in the paper) is, after
+normalization, the Hessian of such a `G` (interior points of `D_p`, the set of normalized supporting
+functionals vanishing at `p`, have definite Hessians), so
 condition (i) of Proposition 6.3 holds with `k = N - dim E - 2` (`condI_of_exposed`).
 -/
 
@@ -188,7 +192,7 @@ theorem kernel_count {G : ℝ × U N} (hGE : G ∈ supportFamily K c) (hGp : aff
   linarith
 
 include hne hKc hcv hfull hc hM hm ha hEc hE hp hg in
-/-- **Condition (i) at an exposed point.** Every nonzero singular positive semidefinite member of
+/-- **Condition (i) at a point of `U`.** Every nonzero singular positive semidefinite member of
 the Hessian pencil has kernel dimension `N - dim E - 2`. -/
 theorem condI_of_exposed : CondI f (N - e - 2) := by
   classical

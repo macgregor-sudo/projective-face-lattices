@@ -286,7 +286,7 @@ theorem isPatch_Mm : IsPatch Mm Mm 1 := by
 example : ∃ B : (ℝ × U 5) ≃ₗ[ℝ] hermSub 3 1, ∀ x ∈ Mm, (B (lift x) : Mat 3) ∈ rankOne 3 1 :=
   patchEquiv (Or.inl ⟨by norm_num, Or.inl rfl⟩) isPatch_Mm
 
-/-- Junk-value check: the dimension conclusion of `twoCentre` has content; in `ℝ⁴` no compact
+/-- The dimension conclusion of `twoCentre` has content: in `ℝ⁴` no compact
 convex body satisfies its hypotheses for the real case `d = 1` (which would force `N = 5`). -/
 example (K : Set (U 4)) (hK : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤)
     (hMc : IsCompact (Set.extremePoints ℝ K)) (hMconn : IsConnected (Set.extremePoints ℝ K))

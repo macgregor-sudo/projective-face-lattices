@@ -3,11 +3,12 @@ module
 public import ProjectiveFaces.Spectral.Assoc
 
 /-!
-# Jordan automorphisms, and transitivity on frames in the associative models
+# Jordan automorphisms, and transitivity on Jordan frames in the associative models
 
 `IsJordanAut g` says that a linear automorphism `g` of `Herm n d` preserves the Jordan product
-and the trace. Given the spectral package, such a `g` also preserves the pairing `hinner`, the
-trace-one idempotents, the positive cone and the trace-one section.
+and the trace (the paper's Jordan automorphism, with preservation of the trace included). Given the
+spectral package (the facts listed in `SpectralPackage`), such a `g` also preserves the pairing
+`hinner`, the trace-one idempotents, the positive cone and the trace-one section.
 
 In the associative models (`D = ℝ, ℂ, ℍ`) any two Jordan frames are related by such an
 automorphism: the frames are `uᵢ uᵢ*` and `vᵢ vᵢ*` for orthonormal bases `u`, `v` of `Dⁿ`, and
@@ -89,7 +90,7 @@ variable {D : Type*} [NormedRing D] [NormedAlgebra ℝ D] [StarRing D]
 
 include f in
 open ProjectiveFaces.Assoc in
-/-- A frame of an associative model is `uᵢ uᵢ*` for an orthonormal family `u`. -/
+/-- A Jordan frame of an associative model is `uᵢ uᵢ*` for an orthonormal family `u`. -/
 theorem frame_vectors (hd : d = 1 ∨ d = 2 ∨ d = 4) {P : Fin n → Mat n} (hP : IsFrame n d P) :
     ∃ x : Fin n → Fin n → D, (∀ i j, star (x i) ⬝ᵥ x j = if i = j then 1 else 0) ∧
       ∀ i, P i = matMap f (vecMulVec (x i) (star (x i))) := by
@@ -137,7 +138,7 @@ theorem conj_rankOne (U : Matrix (Fin n) (Fin n) D) (i : Fin n) :
 
 include f in
 open ProjectiveFaces.Assoc in
-/-- **Transitivity on frames**, associative models: two Jordan frames are related by a Jordan
+/-- **Transitivity on Jordan frames**, associative models: two Jordan frames are related by a Jordan
 automorphism. -/
 theorem assoc_frame_trans (hd : d = 1 ∨ d = 2 ∨ d = 4) {P Q : Fin n → Mat n}
     (hP : IsFrame n d P) (hQ : IsFrame n d Q) :

@@ -7,14 +7,14 @@ public import ProjectiveFaces.Reverse
 # The order-three models satisfy both conditions
 
 Let `K ⊆ ℝ^N` (full affine hull) be an affine copy of `S₃(D)` and `c` an interior point. The
-members of `E` are the functions `x ↦ ⟨f x, R⟩ / ⟨f c, R⟩` for trace-one idempotents `R`, whose
-zeros in `M` are the images of the idempotents orthogonal to `R`. Two distinct idempotents have
-exactly one trace-one idempotent orthogonal to both (`ModelFaces.join`), which gives condition (ii);
-condition (i) is `Reverse.Pres.shared`. Moreover `M` has no isolated points, since it is connected
-and has two distinct points.
+members of `E` are the functions `x ↦ ⟨f x, R⟩ / ⟨f c, R⟩` for trace-one idempotents `R`, where `f`
+is the affine isomorphism of `K` onto `S₃(D)`; their zeros in `M` are the images of the idempotents
+orthogonal to `R`. Two distinct idempotents have exactly one trace-one idempotent orthogonal to both
+(`ModelFaces.join`), which gives condition (ii); condition (i) is `Reverse.Pres.shared`. Moreover
+`M` has no isolated points, since it is connected and has two distinct points.
 
-This is the third paragraph of the proof of the paper's proposition on pairwise intersections of
-zero sets, made explicit for the models.
+This is the third paragraph of the proof of the paper's Proposition 5.5 (pairwise intersections of
+zero sets), made explicit for the models.
 -/
 
 @[expose] public section

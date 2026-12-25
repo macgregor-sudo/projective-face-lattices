@@ -12,6 +12,7 @@ The matrix form of `pencilCoreGeneral`, with the conditions written exactly as t
 definitions `SingularPSD`, `CondI` and `CondII` write them for the pencil of a local graph: a
 linear space `L` of real symmetric `m × m` matrices such that every nonzero singular positive
 semidefinite member has a kernel of dimension `k` and these kernels cover `ℝ^m`.
+For a local graph at `p` this is the space `𝓛_p` of Hessians at `p` in the paper.
 -/
 
 @[expose] public section
@@ -78,8 +79,8 @@ symmetric `m × m` matrices such that (i) every nonzero singular positive semide
 `L` has a kernel of dimension `k`, and (ii) every `v ∈ ℝ^m` is killed by such a member. Then
 `m = 2k`, `k ∈ {1, 2, 4, 8}`, `dim L = k + 2`, and for `D = ℝ, ℂ, ℍ, 𝕆` of real dimension `k`
 there are linear isomorphisms `σ : ℝ^m ≃ D²` and `Λ : Herm₂(D) ≃ L` with
-`vᵀ Λ(h) v = tr(h J(σ v))` for all `h` and `v`, where `J(x, y) = s s* = (|x|², |y|², y x̄)` and the
-trace pairing `hpair` is `tr(h n) = a a' + b b' + 2 ⟨z, w⟩`. -/
+`vᵀ Λ(h) v = tr(h J(σ v))` for all `h` and `v`, where `J(s) = s s* = (|x|², |y|², y x̄)` for
+`s = (x, y)`, and the trace pairing `hpair` is `tr(h n) = a a' + b b' + 2 ⟨z, w⟩`. -/
 theorem pencilCoreMatrix (L : Submodule ℝ (Matrix (Fin m) (Fin m) ℝ))
     (hsym : ∀ A ∈ L, A.IsHermitian) {k : ℕ}
     (hi : ∀ Q ∈ L, SingularPSD Q → finrank ℝ (LinearMap.ker Q.mulVecLin) = k)

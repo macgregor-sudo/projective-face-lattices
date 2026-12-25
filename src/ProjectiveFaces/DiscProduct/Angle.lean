@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 For a real number `a`, the map `angleAt a z = a + arg (e^{-ia} z)` is a smooth left inverse of
 `t ↦ e^{it}` on the open interval `(a - π, a + π)`, defined and smooth on the open set of `z`
 with `e^{-ia} z` off the closed negative real half-line. These charts give the local graphs of
-the circles, tori and curves in the examples of this module and of the curve example.
+the circles, tori and curves in the examples of this module and of Example 8.6.
 
 Reference: the principal branch of the complex logarithm, e.g. L. V. Ahlfors, *Complex analysis*,
 3rd ed., Chapter 3, §2.4.

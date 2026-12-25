@@ -9,7 +9,7 @@ Matrix facts for the induction step of the proof of Theorem 5.2 (Lemma 2.7(ii) o
 `pad M` adds a zero last row and column, and preserves the minor identities; a trace-one
 idempotent of order `m + 1` either has zero last diagonal entry, and is then the padding of a
 trace-one idempotent of order `m`, or a positive last diagonal entry `α`, and is then `α` times the
-dyad of its last column divided by `α`.
+outer product `ζ ζ*`, where `ζ` is its last column divided by `α`.
 -/
 
 @[expose] public section

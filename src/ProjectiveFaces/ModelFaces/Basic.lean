@@ -11,15 +11,16 @@ For an allowed model `St n d` (positive Hermitian matrices of trace one):
 * the zero set in `St n d` of a linear functional that is nonnegative on `St n d` is a face
   (`isFaceOf_zeroSet`); in particular `lineSet n d R = {A ∈ St n d | ⟨A, R⟩ = 0}` is a face;
   each trace-one idempotent is a point face;
-* a face containing a state all of whose spectral coefficients are positive is all of
-  `St n d` (`face_eq_st_of_pos`), and a face containing a state contains every trace-one
+* a face containing a state (an element of `St n d`) all of whose spectral coefficients are
+  positive is all of `St n d` (`face_eq_st_of_pos`),
+  and a face containing a state contains every trace-one
   idempotent of its spectral decomposition with positive coefficient (`mem_face_of_coeff`);
 * every trace-one idempotent belongs to a Jordan frame, and is the image of any chosen diagonal
   matrix unit under a Jordan automorphism (`exists_aut_to`).
 
-Reference: the paper's Lemma 2.7 and the description of the faces of `St_n(D)` after
+Reference: the paper's Lemma 2.7 and the description of the faces of `Sₙ(D)` after
 Definition 2.6; J. Faraut and A. Korányi, *Analysis on symmetric cones*, Oxford 1994,
-Theorem IV.2.5 (transitivity on frames).
+Theorem IV.2.5 (transitivity on Jordan frames).
 -/
 
 @[expose] public section
@@ -68,7 +69,7 @@ theorem isFaceOf_point (h : Allowed n d) {P : Mat n} (hP : P ∈ Idem n d) :
   refine ⟨convex_singleton P, isExtreme_singleton.2 ?_⟩
   rw [(idempotentExtreme h hP).2.2.2]; exact hP
 
-/-! ### Frames -/
+/-! ### Jordan frames -/
 
 theorem frame_perm {F : Fin n → Mat n} (hF : IsFrame n d F) (σ : Equiv.Perm (Fin n)) :
     IsFrame n d (F ∘ σ) :=
@@ -135,8 +136,8 @@ theorem hone_sub_mem_posCone (h : Allowed n d) {B : Mat n} (hB : B ∈ St n d) :
   exact pkg.sum_mem _ _ _ (fun i _ => sub_nonneg.2
     (hs1 ▸ Finset.single_le_sum (fun j _ => hs j) (Finset.mem_univ i))) fun i _ => hG.1 i
 
-/-- A face containing a state whose spectral coefficients are all positive is the whole
-section. -/
+/-- A face containing a state whose spectral coefficients are all positive is all of
+`St n d`. -/
 theorem face_eq_st_of_pos (h : Allowed n d) {F : Set (Mat n)} (hF : IsFaceOf (St n d) F)
     {A : Mat n} (hA : A ∈ F) {t : Fin n → ℝ} {Q : Fin n → Mat n} (hQ : IsFrame n d Q)
     (hAQ : A = ∑ i, t i • Q i) (ht : ∀ i, 0 < t i) : F = St n d := by

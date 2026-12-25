@@ -3,16 +3,17 @@ module
 public import ProjectiveFaces.MomentCurve.Basic
 
 /-!
-# The trigonometric moment curve: its support family
+# The trigonometric moment curve: its family `E`
 
-A normalized support vanishing at two distinct points `gam a ≠ gam b` of the curve has a double
-zero at each, and a trigonometric polynomial of degree two with mean one is determined by two
-double zeros. Hence it equals `Phi a b`, whose polynomial is
-`(1 - cos(t - a))(1 - cos(t - b)) / (1 + cos(a - b)/2)`. So the family `E` is the image of the
-unordered pairs of distinct points of the circle under `Phi`; every two distinct extreme points
-share a support (hypothesis (a) holds for every pair); and as `b → a` the members of `E` tend to
-the functional with polynomial `(2/3)(1 - cos(t - a))²`, which has a single zero, so `E` is not
-closed and not compact.
+A normalized supporting functional vanishing at two distinct points `gam a ≠ gam b` of the curve has
+a double zero at each, and a trigonometric polynomial of degree two with mean one is determined by
+two double zeros. Hence it equals `Phi a b`, whose polynomial is
+`(1 - cos(t - a))(1 - cos(t - b)) / (1 + cos(a - b)/2)`. So the family `E` of normalized supporting
+functionals with two distinct zeros among the extreme points is the image of the unordered pairs of
+distinct points of the circle under `Phi`; every two distinct extreme points share a supporting
+functional (hypothesis (a) holds for every pair); and as `b → a` the members of `E` tend to the
+functional with polynomial `(2/3)(1 - cos(t - a))²`, which has a single zero,
+so `E` is not closed and not compact.
 -/
 
 @[expose] public section
@@ -181,8 +182,8 @@ theorem Phi_mem {a b : ℝ} (hab : gam a ≠ gam b) : Phi a b ∈ supportFamily 
   · rw [affEval_gam]; exact trig_Phi_eq_zero.2 (Or.inl rfl)
   · rw [affEval_gam]; exact trig_Phi_eq_zero.2 (Or.inr rfl)
 
-/-- **The support family of the moment curve at its mean** is the image of the pairs of distinct
-points of the circle under `Phi`. -/
+/-- **The family `E` of the moment curve, normalized at its mean,** is the image of the pairs of
+distinct points of the circle under `Phi`. -/
 theorem supportFamily_curve :
     supportFamily curveHull 0 = {e | ∃ a b : ℝ, gam a ≠ gam b ∧ e = Phi a b} := by
   ext e
@@ -228,7 +229,8 @@ theorem Phi_eq_iff {a b a' b' : ℝ} (hab : gam a ≠ gam b) :
     · exact Phi_congr h1 h2
     · rw [Phi_congr h1 h2, Phi_symm]
 
-/-- **Hypothesis (a) holds, for all pairs**: every two distinct extreme points share a support. -/
+/-- **Hypothesis (a) holds, for all pairs**: every two distinct extreme points share a
+supporting functional. -/
 theorem all_pairs_share {p q : U 4} (hp : p ∈ curveHull.extremePoints ℝ)
     (hq : q ∈ curveHull.extremePoints ℝ) (hpq : p ≠ q) : SharedSupport curveHull 0 p q := by
   rw [extremePoints_curveHull] at hp hq
@@ -265,8 +267,8 @@ theorem gam_ne_of_small {a h : ℝ} (h0 : 0 < h) (h1 : h < π) : gam (a + h) ≠
   have := sin_sq_add_cos_sq h
   rw [hc] at this; nlinarith
 
-/-- **The support family is not compact**: as `b → a` its members tend to `Phi a a`, which has a
-single zero and so lies outside the family. -/
+/-- As `b` decreases to `a`, the members `Phi a b` of the family `E` tend to `Phi a a`. The
+limit is not in `E` (`Phi_diag_not_mem`), so `E` is not compact (`curve_family_not_compact`). -/
 theorem tendsto_Phi_diag (a : ℝ) :
     Tendsto (fun h => Phi a (a + h)) (𝓝[>] 0) (𝓝 (Phi a a)) := by
   have : Tendsto (fun h => a + h) (𝓝[>] 0) (𝓝 a) := by

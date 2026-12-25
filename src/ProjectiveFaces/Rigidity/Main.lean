@@ -5,11 +5,13 @@ public import ProjectiveFaces.Rigidity.Patch
 /-!
 # Rigidity of the second fundamental form (Theorem 7.1)
 
-The statement is identical to that of `ProjectiveFacesTargets.secondForm`. Proof: the
-reduction lemma (Lemma 7.4) gives `N = 3d + 2`, smoothness and the spanning property; the moving
-quadrics of `Rigidity.patchCover`, built from the chord lemma (Lemma 7.6), cover the extreme
-points by patches; the two-centre lemma (Lemma 6.5) then gives the projective equivalence with
-the trace-one idempotents of `Herm₃(D)` and the affine isomorphism with `S₃(D)`.
+The statement is identical to that of `ProjectiveFacesTargets.secondForm`. Proof:
+Lemma 7.4 gives `N = 3d + 2`, smoothness and the spanning property; `Rigidity.patchCover`, built
+from the chord lemma (Lemma 7.6), covers the extreme points by patches, each with a nondegenerate
+quadratic form on the quotient `V / T̂_q`, for every `q` near its centre, vanishing on the image of
+the patch; Lemma 6.5 (two centres of projection) then
+gives the projective equivalence with the trace-one idempotents of `Herm₃(D)` and the affine
+isomorphism with `S₃(D)`.
 -/
 
 @[expose] public section

@@ -4,12 +4,13 @@ public import ProjectiveFaces.Glue.Extend
 public import ProjectiveFaces.ModelFacesN
 
 /-!
-# The pivot identity, and checks for the gluing step
+# The conjugation identity, and checks for the gluing step
 
-`forceAssoc`: the pivot identity `|α|² (βγ) = (βᾱ)(αγ)` on all of `coef d` rules out the octonions
-(the last step of the proof of Theorem 5.2). The examples check that the hypotheses of the main
-statements of this module are jointly satisfiable, on the real state body `St₄(ℝ)` for the
-geometric ones, and record the behaviour of the definitions at degenerate values.
+`forceAssoc`: the conjugation identity `|α|² (βγ) = (βᾱ)(αγ)` on all of `coef d` rules out the
+octonions (paragraph "Associativity" of the proof of Theorem 5.2). The examples check that the
+hypotheses of the main statements of this module are jointly satisfiable, on an affine copy of the
+Hermitian model `S₄(ℝ)` for the geometric ones, and record the behaviour of the definitions at
+degenerate values.
 
 Reference: J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. 39 (2002), §2.2.
 -/
@@ -26,7 +27,7 @@ open ProjectiveFacesTargets (U Flat Face Coef Mat cmul cconj coef Idem Allowed I
 open ProjectiveFaces.Homogeneous ProjectiveFaces.Incidence ProjectiveFaces.Frame
   ProjectiveFaces.Compression ProjectiveFaces.Minors ProjectiveFaces.Herm ProjectiveFaces.Scalar
 
-/-- **The octonions fail the pivot identity** (proof of Theorem 5.2): if
+/-- **The octonions fail the conjugation identity** (proof of Theorem 5.2): if
 `|α|² (βγ) = (βᾱ)(αγ)` for all `α, β, γ ∈ coef d`, then `d ≠ 8`. -/
 theorem forceAssoc {d : ℕ}
     (h : ∀ α ∈ coef d, ∀ β ∈ coef d, ∀ γ ∈ coef d,
@@ -35,7 +36,7 @@ theorem forceAssoc {d : ℕ}
   obtain ⟨α, β, γ, hne⟩ := octWitness
   exact hne (h α (mem_coef_eight α) β (mem_coef_eight β) γ (mem_coef_eight γ))
 
-/-- Non-vacuity of `forceAssoc`: the pivot identity holds over the quaternions. -/
+/-- Non-vacuity of `forceAssoc`: the conjugation identity holds over the quaternions. -/
 example : ∀ α ∈ coef 4, ∀ β ∈ coef 4, ∀ γ ∈ coef 4,
     csq α • cmul β γ = cmul (cmul β (cconj α)) (cmul α γ) := by
   intro α hα β hβ γ hγ
@@ -44,15 +45,17 @@ example : ∀ α ∈ coef 4, ∀ β ∈ coef 4, ∀ γ ∈ coef 4,
   rw [cmul_assoc_four hβ hc (hs.2.2.1 α hα γ hγ), ← cmul_assoc_four hc hα hγ,
     (cmul_cconj_self α).2, cmul_smul_left, cmul_one_left, cmul_smul_right]
 
-/-- Junk check: the octonions are not allowed in order four, so `extendFrame` never returns them. -/
+/-- Boundary case: the octonions are not allowed in order four, so `extendFrame` never returns
+them. -/
 example : ¬ Allowed 4 8 := by
   rintro (⟨-, h | h | h⟩ | ⟨h, -⟩) <;> omega
 
-/-- Junk check: no frame index lies below `0`. -/
+/-- Degenerate case: no frame index lies below `0`. -/
 example (n : ℕ) : Gs n 0 = ∅ := by ext i; simp [mem_Gs]
 
-/-- The standing hypotheses `Ctx` are satisfiable: on a model of `St₄(ℝ)` (projective dimension
-three) a frame and vertex coordinates exist. -/
+/-- The standing hypotheses `Ctx` are satisfiable: on an affine copy of `S₄(ℝ)` (projective
+dimension three) a frame, that is, four projectively independent points, and vertex coordinates
+exist. -/
 theorem ctx_satisfiable : ∃ (M : ℕ) (L : Set (U M)) (P : Type) (ℒ : Set (Set P))
     (hf : Flat ℒ ≃o Face L) (p : Fin 4 → P) (e : Fin 4 → U M)
     (a : Fin 4 → (ℝ × U M →ₗ[ℝ] ℝ)), Ctx hf 3 p e a := by

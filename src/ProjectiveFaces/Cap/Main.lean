@@ -7,7 +7,8 @@ public import ProjectiveFaces.Spans.LineSpans
 # The Veronesean cap of a projective plane of faces (Proposition 3.6)
 
 Let `K` be a compact convex set in a finite-dimensional real normed space whose faces form a
-projective plane, lifted to height one in `ℝ × V`. Proposition 3.6 of the paper: the projectivized
+projective plane, lifted to height one (first coordinate one) in `ℝ × V`. Proposition 3.6 of the
+paper: the projectivized
 extreme rays `ℝ (1, p)`, `p ∈ ext K`, together with the projective subspaces `ℙ(E_L)` of the lifted
 spans of the line faces, form a Veronesean cap in the sense of Krauss, Schillewaert and Van
 Maldeghem (O. Krauss, J. Schillewaert, H. Van Maldeghem, *Veronesean representations of Moufang
@@ -137,7 +138,8 @@ theorem veroneseanCap (hK : IsCompact K) (hcv : Convex ℝ K) (hP : PlaneFaces K
       hne hp₁ hp₂ hf₁ hf₂]
     exact ProjectiveFaces.AllCentres.tangentSpan_le_centreSpace hK hcv hP hh hL₃ ⟨hp₃, hp⟩ hf₃
 
-/-- **A unique secant through a pole** (used in Proposition 4.2(i)). Let `p` be an extreme point
+/-- **A unique secant through an extreme point** (used in Proposition 4.2(i)).
+Let `p` be an extreme point
 of `K` on the line face `L`, `T` the tangent span `T_p(L)` (in the sense of `IsTangentSpan`), and
 `v ∈ E_L` outside `T`. Then the projective line `ℝ (1, p) + ℝ v` contains the lift of exactly one
 extreme point of `K` on `L` other than `p`. -/

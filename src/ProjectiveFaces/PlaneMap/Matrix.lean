@@ -10,8 +10,9 @@ public import ProjectiveFaces.Minors
 entries `w` (position `(0,1)`), `u` (position `(0,2)`) and `v` (position `(1,2)`). The three kinds
 of rank-one matrices met in the proof of Theorem 4.5 are of this form (`dyad_three`, `dyad_two`,
 `dyad_one`), lie in the positive cone (`dyad_mem_posCone`), and every trace-one idempotent of
-`Herm₃(D)` is a positive multiple of one of them, with the pivot `1` in the last position whose
-diagonal entry is positive (`idem_cases`, from the pivot charts of Lemma 2.7).
+`Herm₃(D)` is a positive multiple of one of them, `ξξ*`, with the entry `1` of `ξ` in the last
+position whose diagonal entry is positive (`idem_cases`, from the charts `P_kk > 0` of Lemma
+2.7(iii)).
 -/
 
 @[expose] public section
@@ -102,7 +103,7 @@ theorem dyad_one : dyad ![cone, 0, 0] = upperMat ![1, 0, 0] 0 0 0 := by
     simp [dyad, upperMat, cconj_one, cmul_one_left, cmul_one_right, cconj_zero, cmul_zero_left,
       cmul_zero_right]
 
-/-- A dyad `ξξ*` with entries in `coef d` and some entry `1` lies in the positive cone. -/
+/-- An outer product `ξξ*` with entries in `coef d` and some entry `1` lies in the positive cone. -/
 theorem dyad_mem_posCone {d : ℕ} (h : Allowed 3 d) {ξ : Fin 3 → Coef} (hξ : ∀ i, ξ i ∈ coef d)
     {k : Fin 3} (hk : ξ k = cone) : dyad ξ ∈ PosCone 3 d := by
   have pkg := allowedPackage h
@@ -121,9 +122,9 @@ theorem pivotParam_diag_re {d : ℕ} (k : Fin 3) (s : Param 3 d k) (i : Fin 3) :
     (pivotParam k s i i).1.re = (htr (dyad (pivotVec k s)))⁻¹ * csq (pivotVec k s i) := by
   simp [pivotParam, dyad_diag]
 
-/-- **The three pivot forms.** Every trace-one idempotent of `Herm₃(D)` is
+/-- **The three forms of a trace-one idempotent.** Every trace-one idempotent of `Herm₃(D)` is
 `ξξ*/tr(ξξ*)` with `ξ = (u, v, 1)`, or `ξ = (w, 1, 0)`, or `ξ = (1, 0, 0)`, entries in `coef d`
-(Lemma 2.7(ii) with the pivot at the last index whose diagonal entry is positive). -/
+(Lemma 2.7(ii) with the entry `1` at the last index whose diagonal entry is positive). -/
 theorem idem_cases {d : ℕ} (h : Allowed 3 d) {P : Mat 3} (hP : P ∈ Idem 3 d) :
     (∃ u ∈ coef d, ∃ v ∈ coef d,
       P = (htr (dyad ![u, v, cone]))⁻¹ • dyad ![u, v, cone]) ∨

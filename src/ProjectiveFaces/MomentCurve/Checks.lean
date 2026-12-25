@@ -14,7 +14,8 @@ namespace ProjectiveFaces.MomentCurve
 
 open ProjectiveFacesTargets ProjectiveFaces.SupportBase Set
 
-/-- The support through the antipodal pair `γ(0), γ(π)` belongs to the family. -/
+/-- The normalized supporting functional with zeros at the antipodal pair `γ(0), γ(π)` belongs to
+the family. -/
 example : Phi 0 Real.pi ∈ supportFamily curveHull 0 := by
   rw [supportFamily_curve]
   refine ⟨0, Real.pi, fun h => ?_, rfl⟩

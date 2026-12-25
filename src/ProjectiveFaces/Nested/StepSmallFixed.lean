@@ -7,17 +7,19 @@ public import ProjectiveFaces.Nested.StepSmallParts
 
 `smallStep_fixed`: let `ṽ` be `C²` with Hessian `H̃`, and suppose that on the ball `B(x₀, T)` the
 equation `Φ (y, H̃ y) = 0` holds, the derivative of `Φ` along the graph is within `ε` of a fixed `L`, and
-the graph stays within `ε'` of a point `θ₀`. Let `A = L ∘ inr` satisfy the frozen estimate with constant
-`C_A`, `C_A ε ≤ 1/2`, and let the lower differences of `H̃` of orders `< j` be `O(‖h‖^i)` in `L²(B(x₀, T))`.
-For a step `h` with `8 j ‖h‖ ≤ R - r` and cutoffs `η` (between `r` and `r + (R - r)/4`) and `χ` (between
-`r + 5(R - r)/8` and `r + 3(R - r)/4`), the `L²` norms `S t` of `δ_h^j H̃` on `B(x₀, t)` satisfy
+the graph stays within `ε'` of a point `θ₀`. Let `A = L ∘ inr` satisfy the constant-coefficient
+estimate with constant `C_A`, `C_A ε ≤ 1/2`, and let the lower differences of `H̃` of orders `< j`
+be `O(‖h‖^i)` in `L²(B(x₀, T))`. For a step `h` with `8 j ‖h‖ ≤ R - r` and cutoffs `η` (between `r`
+and `r + (R - r)/4`) and `χ` (between `r + 5(R - r)/8` and `r + 3(R - r)/4`),
+the `L²` norms `S t` of `δ_h^j H̃` on `B(x₀, t)` satisfy
 `S r ≤ smallGain · ε' · S R + C ‖h‖^j`, with `C` explicit in the cutoff bounds.
 
-The proof is the frozen-coefficient argument of L. Nirenberg (*On elliptic partial differential
-equations*, Ann. Sc. Norm. Pisa 13 (1959), Lecture II): the frozen estimate applied to `η δ_h^j ṽ`
+The proof is a frozen-coefficient argument, as in L. Nirenberg (*On elliptic partial differential
+equations*, Ann. Sc. Norm. Pisa 13 (1959), Lecture VI):
+the constant-coefficient estimate applied to `η δ_h^j ṽ`
 (`eLpNorm_frozen_absorb`), the commutator bound (`eLpNorm_hessian_cutoff_sub_le`), the pointwise
 leading-term bound (`norm_frozen_pointwise`), Hölder and interpolation for the products of differences
-(`eLpNorm_prodWeight_le`) and the discrete Leibniz rule for the cut-off graph
+(`eLpNorm_prodWeight_le`) and the discrete Leibniz rule for the cutoff graph
 (`eLpNorm_fwdDiff_cutoff_le`).
 -/
 
@@ -90,7 +92,7 @@ theorem smallStep_fixed {vt : V → W} (hvt : ContDiff ℝ 2 vt) {j : ℕ} (hj :
   have hRT : R < T := by linarith
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0 (Nat.zero_le _) 0)
   set K := ball x₀ (r + 3 * d / 8) with hK
-  -- stencils
+  -- the points `x + k h`, `k ≤ 2 j`, stay in a larger ball
   have hst : ∀ x ∈ K, ∀ k : ℕ, k ≤ 2 * j → x + k • h ∈ closedBall x₀ (r + 5 * d / 8) := by
     intro x hx k hk
     rw [mem_closedBall, dist_eq_norm]
@@ -110,7 +112,7 @@ theorem smallStep_fixed {vt : V → W} (hvt : ContDiff ℝ 2 vt) {j : ℕ} (hj :
     simpa using hstT x hx 0 (Nat.zero_le _)
   have hηK : ∀ y, η y ≠ 0 → y ∈ K := fun y hy =>
     closedBall_subset_ball (by rw [hd]; linarith) (hηs (subset_tsupport _ hy))
-  -- the pointwise frozen inequality
+  -- the pointwise constant-coefficient inequality
   set A := L.comp (ContinuousLinearMap.inr ℝ V (V →L[ℝ] V →L[ℝ] W)) with hA
   set pw : V → ℝ := fun x => prodWeight U h x j with hpw
   set Bc := B * 2 ^ (j * j) with hBc
@@ -120,7 +122,7 @@ theorem smallStep_fixed {vt : V → W} (hvt : ContDiff ℝ 2 vt) {j : ℕ} (hj :
       ε * ‖η x • (fwdDiff h)^[j] Ht x‖ + P x := fun x =>
     norm_frozen_pointwise hj hΦ hB L Ht h x hη01 hηK
       (fun y hy m hm => hzero _ (hstT y hy m (by omega))) (fun y hy => hDΦ y (hKT y hy))
-  -- the cut-off difference `w` and the commutator `E1`
+  -- the cutoff difference `w` and the commutator `E1`
   set w : V → W := fun y => η y • (fwdDiff h)^[j] vt y with hw
   have hη2 : ContDiff ℝ 2 η := hηC.of_le (by simp)
   have hwC : ContDiff ℝ 2 w := hη2.smul (contDiff_fwdDiff_iter hvt h j)
@@ -165,7 +167,7 @@ theorem smallStep_fixed {vt : V → W} (hvt : ContDiff ℝ 2 vt) {j : ℕ} (hj :
     refine eLpNorm_const_smul_le.trans (le_of_eq ?_)
     rw [eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_ball.nullMeasurableSet,
       Real.eNorm_of_nonneg hBc0]
-  -- the Euclidean cut-off graph `g`
+  -- the Euclidean cutoff graph `g`
   set e := eucMap (V × (V →L[ℝ] V →L[ℝ] W)) with he
   set g : V → EuclideanSpace ℝ (Fin (Module.finrank ℝ (V × (V →L[ℝ] V →L[ℝ] W)))) :=
     fun y => e (χ y • (U y - θ₀)) with hg

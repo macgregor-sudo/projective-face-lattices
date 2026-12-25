@@ -8,8 +8,9 @@ public import Mathlib.Geometry.Convex.Cone.Face.Lattice
 
 For a convex set `K`, the map `F ↦ C(F)` is an order isomorphism from the faces of `K` (sets `F`
 with `Convex ℝ F` and `IsExtreme ℝ K F`, ordered by inclusion, the empty face included) onto the
-faces of the pointed cone `C(K)` in the sense of `PointedCone.Face`. The empty face goes to the
-zero cone `{0}`; the inverse is the slice at height one.
+faces of the convex cone `C(K)` (a Mathlib `PointedCone`) in the sense of `PointedCone.Face`. The
+empty face goes to the zero cone `{0}`; the inverse is the slice at height one (first coordinate
+one).
 -/
 
 @[expose] public section

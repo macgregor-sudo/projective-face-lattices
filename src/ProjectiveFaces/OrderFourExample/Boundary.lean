@@ -28,7 +28,8 @@ namespace ProjectiveFaces.OrderFourExample
 
 open ProjectiveFacesTargets Set Filter Topology
 
-/-- **A half-segment with a one-sided functional blocks a `C¹` graph chart.** -/
+/-- **A segment ending at `p`, with a functional nonnegative on the set, zero at `p` and positive in
+the direction of the segment, blocks a `C¹` graph chart.** -/
 theorem not_graphAt_of_halfSegment {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {M : Set X} {p D : X} (φ : X →L[ℝ] ℝ) (hseg : ∀ t ∈ Icc (0 : ℝ) 1, p + t • D ∈ M)
     (hφ : ∀ x ∈ M, 0 ≤ φ x) (hp : φ p = 0) (hD : 0 < φ D) {j : WithTop ℕ∞} (hj : 1 ≤ j)

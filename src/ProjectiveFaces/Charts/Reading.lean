@@ -3,13 +3,14 @@ module
 public import ProjectiveFaces.Charts.Side
 
 /-!
-# Reading a point off `L₁₂` through the deletion maps
+# The images of a point off `L₁₂` under the projections `P₁`, `P₂`
 
-For an extreme point `p` off the side `L₁₂ = side K e 2`, normalized by `a₃ = 1`, the deletion map
+For an extreme point `p` off the side `L₁₂ = side K e 2`, normalized by `a₃ = 1`, the projection
 `P₂` (from `e 1` onto `L₁₃`) sends it to the normalized representative of the point where the
 line face through `e 1` and `p` meets `L₁₃` (`reading_one`); symmetrically `P₁` (from `e 0` onto
-`L₂₃`) reads the point on `L₂₃` (`reading_zero`). This is the remark after Lemma 4.1 in the paper:
-"the projections `P₁, P₂` keep `a₃`, so in the chart `a₃ = 1` they need no rescaling."
+`L₂₃`) gives the point on `L₂₃` (`reading_zero`). This is the remark after Lemma 4.1 in the paper:
+"The projections `P₁, P₂` keep `a₃`, so in the normalization `a₃ = 1`, called a chart, they need no
+rescaling."
 
 The file also transports the side chart of `ProjectiveFaces.Charts.sideChartX` to the other sides
 by reordering the triangle (`sideChart_gen`).
@@ -54,7 +55,7 @@ theorem sideChart_gen {e : Fin 3 → V} (hT : IsTriangle K e) (σ : Equiv.Perm (
 variable {e : Fin 3 → V} (hT : IsTriangle K e)
 include hT
 
-/-- **Reading through `P₂`.** -/
+/-- **The image under `P₂`.** -/
 theorem reading_one {p σ : V} (hp : p ∈ K.extremePoints ℝ) (hp2 : p ∉ side K e 2)
     (hσ : σ ∈ side K e 1 ∩ K.extremePoints ℝ) (hpj : p ∈ (join K (e 1) σ : Set V)) {c t : ℝ}
     (ht : 0 < t) {x : ℝ × V} (hx : x ∈ sideSpace K h e 1)
@@ -88,7 +89,7 @@ theorem reading_one {p σ : V} (hp : p ∈ K.extremePoints ℝ) (hp2 : p ∉ sid
   rw [hw, map_smul, ha2rhs, smul_eq_mul, mul_one] at ha2w
   rw [hw, ha2w, one_smul]
 
-/-- **Reading through `P₁`.** -/
+/-- **The image under `P₁`.** -/
 theorem reading_zero {p τ : V} (hp : p ∈ K.extremePoints ℝ) (hp2 : p ∉ side K e 2)
     (hτ : τ ∈ side K e 0 ∩ K.extremePoints ℝ) (hpj : p ∈ (join K (e 0) τ : Set V)) {c t : ℝ}
     (ht : 0 < t) {y : ℝ × V} (hy : y ∈ sideSpace K h e 0)

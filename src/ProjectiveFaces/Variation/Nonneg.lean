@@ -3,14 +3,17 @@ module
 public import ProjectiveFaces.Variation.Criterion
 
 /-!
-# Nonnegativity from the Hessian (proof of Lemma 6.6, "Consequently ...")
+# Nonnegativity from the Hessian (proof of Lemma 6.6, "Testing nonnegativity on `K`")
 
-At an exposed point `p`, under the hypotheses of Theorem 6.1, a functional critical at `p` with
-positive definite Hessian is nonnegative on `K` (`nonneg_of_posDef`): along the segment from the
-exposing support, the last functional nonnegative on `K` would otherwise be a positive multiple of
-a support with a positive definite Hessian, which is impossible both when its only zero is `p`
-(`singleZeroOpen`) and when it lies in `E` (`boundary_not_posDef`). Adding small multiples of the
-exposing support gives the semidefinite case (`nonneg_of_psd`).
+The set `U` consists of the extreme points with a normalized supporting functional whose only zero
+is that point and whose Hessian there is positive definite.
+At a point `p` of `U`, under the hypotheses of Theorem 6.1, a functional critical at `p` with
+positive definite Hessian is nonnegative on `K` (`nonneg_of_posDef`): along the segment from
+a supporting functional `h` as in the definition of `U`, the last functional nonnegative on
+`K` would otherwise be a positive multiple of a normalized supporting functional with a positive
+definite Hessian, which is impossible both when its only zero is `p` (`singleZeroOpen`) and when it
+lies in `E` (`boundary_not_posDef`). Adding small multiples of `h` gives the semidefinite case
+(`nonneg_of_psd`).
 -/
 
 @[expose] public section
@@ -32,7 +35,7 @@ theorem embedded_one_of_two {M : Set (U N)} {m : ℕ} (hM : Embedded 2 M m) : Em
     obtain ⟨b, f, hf⟩ := hM x hx
     exact ⟨b, f, GraphAt.mono hf (by norm_num)⟩
 
-/-- **Positive definite Hessians give nonnegative functionals** at an exposed point. -/
+/-- **Positive definite Hessians give nonnegative functionals** at a point of `U`. -/
 theorem nonneg_of_posDef {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
     (hM : Embedded 2 (K.extremePoints ℝ) m) (hm : 0 < m) (ha : NearPairs K c)
@@ -100,7 +103,7 @@ theorem nonneg_of_posDef {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonemp
     simp only [hgn, renormAt, normalDual_smul]
     exact mul_pos (inv_pos.2 hg0c) this
   by_cases hzn : zeros K gn = {p}
-  · -- nearby functionals on the segment are still supports
+  · -- nearby functionals on the segment are still nonnegative on `K`
     obtain ⟨V, hV, V', hV', hgood⟩ :=
       singleZeroOpen hKc hcv hfull hc (embedded_one_of_two hM) hEc.isClosed hsupp hzn
     have hcB : ContinuousAt (fun l => affEval (B l) c) L :=
@@ -139,7 +142,7 @@ theorem nonneg_of_posDef {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonemp
       ⟨hsupp.1, hsupp.2.1, p, hpM, q, hqz.1, fun h' => hqp h'.symm, hgnp, hqz.2⟩
     exact boundary_not_posDef hne hKc hcv hfull hc hM hm ha hEc hE hp hg hgnE hgnp hgnpd
 
-/-- **Positive semidefinite Hessians give nonnegative functionals** at an exposed point (the
+/-- **Positive semidefinite Hessians give nonnegative functionals** at a point of `U` (the
 forward half of the criterion). -/
 theorem nonneg_of_psd {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)

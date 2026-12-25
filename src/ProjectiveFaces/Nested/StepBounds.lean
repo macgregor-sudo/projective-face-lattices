@@ -145,7 +145,7 @@ theorem eLpNorm_hessian_cutoff_sub_le {u : V → W} (hu : ContDiff ℝ 2 u) {j :
         rw [ENNReal.ofReal_mul (by norm_num)]; simp
 
 set_option maxSynthPendingDepth 3 in
-/-- **The cut-off top difference.** By the discrete Leibniz rule,
+/-- **The top difference with a cutoff.** By the discrete Leibniz rule,
 `δ_h^j (χ (U - θ₀))` with `U y = (y, H y)` is bounded in `L²` by `(j + 1) ‖δ_h^j H‖_{L²(B_R)}` plus a
 constant times `‖h‖^j`, when the lower differences of `U - θ₀` are `O(‖h‖^b)` on a larger ball. -/
 theorem eLpNorm_fwdDiff_cutoff_le {H : V → V →L[ℝ] V →L[ℝ] W} (hH : Continuous H)

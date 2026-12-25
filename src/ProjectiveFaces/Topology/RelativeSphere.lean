@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 # The relative boundary of a compact convex set is a sphere
 
 For a compact convex set `K` in a finite-dimensional real normed space, of affine dimension `k`
-(the dimension of the direction of its affine span), the relative boundary
+(the dimension of the direction of its affine hull), the relative boundary
 `intrinsicFrontier ℝ K` is homeomorphic to the unit sphere of `ℝᵏ`.  This is the classical radial
 projection argument; see R. T. Rockafellar, *Convex Analysis*, and the gauge rescaling
 homeomorphism `exists_homeomorph_image_interior_closure_frontier_eq_unitBall` in Mathlib.  For
@@ -73,7 +73,7 @@ private theorem affineChart_symm_affine (A : AffineSubspace ℝ E) {a : E} (ha :
   module
 
 /-- **Relative boundary of a compact convex set.** If `K` is a compact convex subset of a
-finite-dimensional real normed space and `k` is the dimension of the direction of its affine span
+finite-dimensional real normed space and `k` is the dimension of the direction of its affine hull
 (its affine dimension), then the relative boundary `intrinsicFrontier ℝ K` is homeomorphic to the
 unit sphere of `ℝᵏ = EuclideanSpace ℝ (Fin k)`.  For `k ≥ 1` this is the sphere `Sᵏ⁻¹`; for
 `k = 0` both sides are empty. -/

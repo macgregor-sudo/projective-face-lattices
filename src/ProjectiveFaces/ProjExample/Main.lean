@@ -16,7 +16,7 @@ uniqueness in Remark 3.3). On the line face `B'` supported on the plane `v₁ = 
 onto `(0, 0, 1)`. The midpoint of these two projectors goes, after normalization, to the average
 of their normalized images with weights `1/3` and `2/3`, not to their midpoint.
 
-The same data show that `St 3 1` satisfies all hypotheses of the projection theorem at an
+The same data show that `St 3 1` satisfies all hypotheses of Proposition 3.2 at an
 explicit centre (`projection_hypotheses`).
 
 The matrix space carries the sup norm over its entries (`Matrix.normedAddCommGroup`, a local

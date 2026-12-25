@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.PerturbedVeronese.Third
 
 /-!
-# Example 8.4: the pointwise conditions in every local graph, and the form type `ℝ`
+# Example 8.4: the pointwise conditions in every local graph, and the type `ℝ`
 -/
 
 @[expose] public section
@@ -18,7 +18,7 @@ open ProjectiveFacesTargets ProjectiveFaces.PointwiseExamples ProjectiveFaces.Gr
     ProjectiveFaces.Jet
 
 /-- At every point of `M_ε`, for every `C²` local graph: `m = 2`, `b = 3`, (iii), a pencil of
-dimension three, (i) with `k = 1` and (ii). -/
+Hessians (the space `𝓛_p` in the paper) of dimension three, (i) with `k = 1` and (ii). -/
 theorem surf_point {ε : ℝ} (hε : |ε| < 1 / 2) {p : U 5} (hp : p ∈ surf ε) {m b : ℕ}
     {f : U m → U b} (hf : GraphAt 2 (surf ε) p m b f) :
     m = 2 ∧ b = 3 ∧ CondIII f ∧
@@ -47,7 +47,7 @@ theorem surf_point {ε : ℝ} (hε : |ε| < 1 / 2) {p : U 5} (hp : p ∈ surf ε
   refine ⟨rfl, rfl, h3, ?_, hI, hII⟩
   rw [span_range_pencilMat, hfin]
 
-/-- **Form type `ℝ` at every point.** The second fundamental form of `M_ε` has type `ℝ`
+/-- **Type `ℝ` at every point.** The second fundamental form of `M_ε` has type `ℝ`
 (`d = 1`) at each point (Proposition 6.3 with `k = 1`, `Pencil.pencilAtPoint`). -/
 theorem surf_formType {ε : ℝ} (hε : |ε| < 1 / 2) {p : U 5} (hp : p ∈ surf ε) :
     SecondFormType (surf ε) p 1 := by

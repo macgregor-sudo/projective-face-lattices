@@ -14,9 +14,10 @@ Form, for every family `u = (u_s)`, the Hermitian array `M(u)` with diagonal `Q_
 Lemma 2.7 and `m ≥ 3`, then (`overlap`) there are linear isometries `y_s : X_s → D` onto `coef d`
 with `B_{st}(x, x') = y_s(x) · conj (y_t(x'))`, and (`Scalar.octWitness`) `D` is not the octonions.
 
-This is the paragraph of the proof of Theorem 5.2 that fixes `u` with `Q₁(u) = 1`, sets
-`y_i = conj B_{1i}(u, ·)`, uses every index as a pivot and finally evaluates the pivot identity
-`|α|²(βγ) = (βᾱ)(αγ)`, which fails for the octonions.
+This covers the paragraphs "Coordinates over `𝔻`" and "Associativity" of the proof of Theorem 5.2:
+fix `u` with `Q₁(u) = 1` (index `0` below), set `y_i = conj B_{1i}(u, ·)`, use every index as the
+middle index `k` of the identity `Q_k B_{ij} = B_{ik} B_{kj}`, (5.1) in the paper, and evaluate the
+conjugation identity `|α|²(βγ) = (βᾱ)(αγ)`, which fails for the octonions.
 
 References: the paper's proof of Theorem 5.2; J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. 39
 (2002), §2.2, for the loss of associativity from the quaternions to the octonions.
@@ -128,7 +129,7 @@ theorem norm_ent {i j : Fin m} (hij : i ≠ j) (x : X i) (x' : X j) :
   exact h
 
 include hM in
-/-- The pivot identity `Q_k(x'') E_{ij}(x, x') = E_{ik}(x, x'') E_{kj}(x'', x')`. -/
+/-- Identity (5.1) of the paper: `Q_k(x'') E_{ij}(x, x') = E_{ik}(x, x'') E_{kj}(x'', x')`. -/
 theorem pivot_ent {i j k : Fin m} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (x : X i) (x' : X j)
     (x'' : X k) :
     Q k x'' • ent B i j x x' = cmul (ent B i k x x'') (ent B k j x'' x') := by
@@ -262,7 +263,7 @@ theorem overlap {m d : ℕ} (hm : 3 ≤ m) (hd : d = 1 ∨ d = 2 ∨ d = 4 ∨ d
         simp only [ent, hst, ↓reduceIte] at h
         rw [h, y_ne s hs, y_ne t ht]
     refine ⟨?_, y, hrange, csqY, hBall⟩
-    -- the pivot identity at `o` excludes the octonions
+    -- (5.1) with middle index `o` gives the conjugation identity, which excludes the octonions
     rintro rfl
     obtain ⟨α, β, γ, hne⟩ := octWitness
     have hall : ∀ s (z : Coef), ∃ x, y s x = z := fun s z => by

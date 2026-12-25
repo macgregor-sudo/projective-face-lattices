@@ -7,7 +7,7 @@ public import ProjectiveFaces.Projection.Main
 
 * Non-vacuity of the vocabulary: exposing families exist for every convex set; the segment
   `[0, 1] ⊆ ℝ` is smooth at `0`, with a tangent span.
-* Junk value: `projection` is zero when `E_B` and `W_p` are not complementary in `E_K`.
+* Default value: `projection` is zero when `E_B` and `W_p` are not complementary in `E_K`.
 
 For each admissible coefficient algebra the order-three model has a projective plane of faces
 (`ProjectiveFaces.ModelFaces.modelBody_plane`).
@@ -44,7 +44,7 @@ theorem smoothAt_zero : SmoothAt (Icc (0 : ℝ) 1) 0 := by
 example : ∃ T, IsTangentSpan (Icc (0 : ℝ) 1) 0 T :=
   ⟨_, isTangentSpan_tangentSpan smoothAt_zero support_id⟩
 
-/-- Junk value: without complementarity the projection is zero. -/
+/-- Default value: without complementarity the projection is zero. -/
 example {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     (K : Set V) (h : Set V → (ℝ × V →ₗ[ℝ] ℝ)) (p : V) (B : Set V)
     (hc : ¬ IsCompl (spanLift B)

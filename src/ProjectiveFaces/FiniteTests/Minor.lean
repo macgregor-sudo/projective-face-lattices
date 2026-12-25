@@ -67,8 +67,8 @@ theorem invertMinor {n : WithTop ℕ∞} {L : P → E →L[ℝ] F} {U₀ : Set P
     have := congrArg ((Ring.inverse (Mp p)).comp K) hxy
     simpa [← ContinuousLinearMap.comp_apply, hRL] using this
 
-/-- **Smooth normalized choice.** If `L` and `y` are `C^n` on an open set `U₀` and `L p₀` is
-injective, then near `p₀` there is a `C^n` map `x` such that every solution `z` of
+/-- **Smooth dependence of the solution.** If `L` and `y` are `C^n` on an open set `U₀` and `L p₀`
+is injective, then near `p₀` there is a `C^n` map `x` such that every solution `z` of
 `L p z = y p` equals `x p`. -/
 theorem smoothNormalizedChoice {n : WithTop ℕ∞} {L : P → E →L[ℝ] F} {y : P → F} {U₀ : Set P}
     {p₀ : P} (hU₀ : IsOpen U₀) (hp₀ : p₀ ∈ U₀) (hL : ContDiffOn ℝ n L U₀)

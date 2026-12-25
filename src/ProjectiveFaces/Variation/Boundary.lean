@@ -6,19 +6,21 @@ public import ProjectiveFaces.Variation.Kernel
 public import ProjectiveFaces.Pencil.Point
 
 /-!
-# How supports move (Lemma 6.6)
+# How normalized supporting functionals move (Lemma 6.6)
 
 Hypotheses of Theorem 6.1 (forward direction): `K ⊆ ℝ^N` nonempty, compact, convex, with full
 affine hull; `c` interior; `M = ext K` compact, connected, an embedded `C²` submanifold of dimension
-`m > 0`; (a) nearby pairs of distinct extreme points share a support (`NearPairs K c`); (b) the
-family `E = supportFamily K c` is compact and an embedded `C¹` submanifold of dimension `e`.
+`m > 0`; (a) nearby pairs of distinct extreme points share a supporting functional
+(`NearPairs K c`); (b) the family `E = supportFamily K c` is compact and an embedded `C¹`
+submanifold of dimension `e`.
 
-Lemma 6.6 of the paper. The points `p` admitting a support whose only zero is `p` and whose Hessian
-is positive definite form a dense open set `U = exposedSet K c` (`exposedOpenDense`). At each
-`p ∈ U` conditions (i)–(iii) of Proposition 6.3 hold with `k = d ∈ {1, 2, 4, 8}` and `dim E = 2d`
-(`pencilConds`). In the coordinates of Proposition 6.3 the normal coordinate of every point of `M`
-sharing a support with `p` is a Hermitian `2 × 2` matrix of determinant zero (`sharedNull`).
-`supportBoundary` collects these conclusions in the form used for the proof of Theorem 6.1.
+Lemma 6.6 of the paper. The points `p` admitting a supporting functional whose only zero is `p` and
+whose Hessian is positive definite form a dense open set `U = exposedSet K c` (`exposedOpenDense`).
+At each `p ∈ U` conditions (i)–(iii) of Proposition 6.3 hold with `k = d ∈ {1, 2, 4, 8}` and
+`dim E = 2d` (`pencilConds`). In the coordinates of Proposition 6.3 the normal coordinate of every
+point of `M` sharing a supporting functional with `p` is a Hermitian `2 × 2` matrix of determinant
+zero (`sharedNull`). `supportBoundary` collects these conclusions in the form used for the proof of
+Theorem 6.1.
 
 `exposedOpenDense` comes from `ProjectiveFaces.SupportData`; `psdCriterion` and `sharedNull` from
 `nonneg_of_psd`; conditions (ii) and (iii) from `condII_of_exposed` and `condIII_of_exposed`;
@@ -35,7 +37,7 @@ open Set Filter ProjectiveFacesTargets ProjectiveFaces.SupportBase ProjectiveFac
 open scoped _root_.Topology
 
 /-- **Lemma 6.6, first sentence.** Under the hypotheses of Theorem 6.1 (only compactness of `E`
-is used from (b), and (a) is not used), the exposed points form a relatively open dense subset of
+is used from (b), and (a) is not used), the set `U` is a relatively open dense subset of
 the extreme points. -/
 theorem exposedOpenDense {N m : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
@@ -49,9 +51,9 @@ theorem exposedOpenDense {N m : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty
   have hN : 0 < N := by have := dim_eq_of_graphAt hf; omega
   exact exposureOpenDense hKc hcv hfull hN hc hMc hM hEc.isClosed
 
-/-- **The Hessian criterion** (proof of Lemma 6.6, fourth paragraph). At an exposed point, under
-the hypotheses of Theorem 6.1, a functional critical along `M` at `p` has positive semidefinite
-Hessian exactly when it is nonnegative on `K`. -/
+/-- **The Hessian criterion** (proof of Lemma 6.6, paragraph "Testing nonnegativity on `K`").
+At a point `p` of `U`, under the hypotheses of Theorem 6.1, a functional critical along `M` at `p`
+has positive semidefinite Hessian exactly when it is nonnegative on `K`. -/
 theorem psdCriterion {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
     (hMc : IsCompact (K.extremePoints ℝ)) (hMconn : IsConnected (K.extremePoints ℝ))
@@ -64,8 +66,9 @@ theorem psdCriterion {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
   exact ⟨fun hpsd => nonneg_of_psd hne hKc hcv hfull hc hM hm ha hEc hE hp hg hβ hpsd,
     fun hnn => psd_of_nonneg hg (fun x hx => hnn x (extremePoints_subset hx)) hβ.1⟩
 
-/-- **Lemma 6.6, condition (i) and the dimension of `E`.** At every exposed point the nonzero
-singular positive semidefinite members of the Hessian pencil all have kernel dimension
+/-- **Lemma 6.6, condition (i) and the dimension of `E`.** At every point `p` of `U` the
+nonzero singular positive semidefinite members of the Hessian pencil (the space `𝓛_p` of Hessians
+at `p` in the paper) all have kernel dimension
 `d ∈ {1, 2, 4, 8}`, in every `C²` local graph, and `dim E = 2d`.
 
 Proof: `condI_of_exposed` gives condition (i) with `d = N - dim E - 2` in every chart;
@@ -93,7 +96,7 @@ theorem kernelDim {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
   have hN := ((normalCount hgr₀ hi₀ hii₀).2).2 hiii₀
   exact ⟨N - e - 2, hd, by omega, hI⟩
 
-/-- **Lemma 6.6, conditions (i)–(iii).** At every exposed point conditions (i)–(iii) of
+/-- **Lemma 6.6, conditions (i)–(iii).** At every point of `U` conditions (i)–(iii) of
 Proposition 6.3 hold in every `C²` local graph, with kernel dimension `d ∈ {1, 2, 4, 8}`, and
 `dim E = 2d`. Conditions (ii) and (iii) are `condII_of_exposed` and `condIII_of_exposed`;
 condition (i) and `dim E = 2d` are `kernelDim`. -/
@@ -111,14 +114,14 @@ theorem pencilConds {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     condII_of_exposed hne hKc hcv hfull hc hM hm ha hEc hE hp hg,
     condIII_of_exposed hne hKc hcv hfull hc hM hm ha hEc hE hp hg⟩⟩
 
-/-- **Lemma 6.6, last sentence.** At an exposed point, in any `C²` local graph and any coordinates
+/-- **Lemma 6.6, last sentence.** At a point `p` of `U`, in any `C²` local graph and any coordinates
 `σ`, `χ` of Proposition 6.3 in which `χ (J (σ s)) = ½ D²f(0)(s, s)` and `χ` maps `Herm 2 d` onto
-the normal space, the normal coordinate `(A (y - p))₂` of every extreme point `y` sharing a support
-with `p` is `χ H` for a Hermitian `H` of determinant zero.
+the normal space, the normal coordinate `(A (y - p))₂` of every extreme point `y` sharing a
+supporting functional with `p` is `χ H` for a Hermitian `H` of determinant zero.
 
 Proof: `H` lies in the cone generated by the `J(t)`, since every functional nonnegative on the
 `J(σ s)` gives, through `χ`, a critical functional with positive semidefinite Hessian, hence (by
-`psdCriterion`) nonnegative on `K` and at `y`; and the shared support is a nonzero functional of the
+`psdCriterion`) nonnegative on `K` and at `y`; and the shared functional is a nonzero member of the
 dual cone vanishing at `H` (`hdet_zero_of_cone`). The hypothesis `d ∈ {1, 2, 4, 8}` (supplied by
 `pencilConds`) makes `J(σ s)` Hermitian. -/
 theorem sharedNull {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
@@ -162,7 +165,7 @@ theorem sharedNull {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
   have hnd : ∀ ν, normalDual A (mkβ ν) = ν := fun ν =>
     LinearMap.ext fun k => by rw [normalDual_apply, hlinβ]; simp
   obtain ⟨H, hH, hHχ⟩ : (A (y - p)).2 ∈ χ '' Herm 2 d := hχr ▸ trivial
-  -- the shared support
+  -- the shared supporting functional
   obtain ⟨g, hgE, hgp, hgy⟩ := hsh
   have hgnn : ∀ x ∈ K, 0 ≤ affEval g x := (isSupport_of_mem hgE).1
   have hgc : affEval g c = 1 := (isSupport_of_mem hgE).2.1
@@ -191,7 +194,7 @@ theorem sharedNull {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     have := nonneg_of_psd hne hKc hcv hfull hc hM hm ha hEc hE hp hg (hcritβ ν) hpsd y
       (extremePoints_subset hy)
     rwa [haffβ, ← hHχ, hνχ H hH] at this
-  · -- the shared support is nonnegative on the `J(σ s)`
+  · -- the shared functional is nonnegative on the `J(σ s)`
     intro t ht
     rw [← hσr] at ht
     obtain ⟨s, rfl⟩ := ht
@@ -211,12 +214,12 @@ theorem sharedNull {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     rw [hgc, hgp, hglin, h0] at this
     norm_num at this
 
-/-- **How supports move (Lemma 6.6).** Under the hypotheses of Theorem 6.1: the exposed set `U` is
-relatively open and dense in `M`; at each `p ∈ U` there is `d ∈ {1, 2, 4, 8}` with `m = 2d`,
-`dim E = 2d` and `N = 3d + 2`, and in every `C²` local graph at `p` conditions (i)–(iii) of
-Proposition 6.3 hold with `k = d`, and there are coordinates `σ`, `χ` of that proposition
+/-- **How normalized supporting functionals move (Lemma 6.6).** Under the hypotheses of Theorem 6.1:
+the set `U` is relatively open and dense in `M`; at each `p ∈ U` there is `d ∈ {1, 2, 4, 8}` with
+`m = 2d`, `dim E = 2d` and `N = 3d + 2`, and in every `C²` local graph at `p` conditions (i)–(iii)
+of Proposition 6.3 hold with `k = d`, and there are coordinates `σ`, `χ` of that proposition
 (`χ (J (σ s)) = ½ D²f(0)(s, s)`, `χ` onto the normal space) in which every extreme point sharing a
-support with `p` has normal coordinate of determinant zero. -/
+supporting functional with `p` has normal coordinate of determinant zero. -/
 theorem supportBoundary {N m e : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
     (hMc : IsCompact (K.extremePoints ℝ)) (hMconn : IsConnected (K.extremePoints ℝ))

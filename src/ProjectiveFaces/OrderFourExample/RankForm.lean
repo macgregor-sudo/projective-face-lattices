@@ -5,14 +5,14 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 /-!
-# The four-by-four support family as matrices of rank one or two
+# The family `E` for four-by-four matrices: rank one or two
 
 For a positive semidefinite `N × N` matrix `P` over `ℝ` or `ℂ` with trace `N`, the kernel
 contains an orthonormal pair exactly when its dimension is at least two, that is, by rank and
-nullity, exactly when `rank P ≤ N - 2`. For `N = 4` the family `E` of normalized supports with
-two distinct extreme zeros (`famE`) is therefore the set of positive semidefinite matrices of
-trace four and rank one or two; rank zero is excluded by the trace. This is the description
-printed in the example of the four-by-four state spaces.
+nullity, exactly when `rank P ≤ N - 2`. For `N = 4` the family `E` of normalized supporting
+functionals with two distinct extreme zeros (`famE`) is therefore the set of positive semidefinite
+matrices of trace four and rank one or two; rank zero is excluded by the trace. This is the
+description printed in Example 8.7.
 -/
 
 @[expose] public section
@@ -150,7 +150,7 @@ theorem famE_eq_rank :
   · rintro ⟨hP, htr, hr⟩
     exact (famE_iff_rank hP htr).2 hr
 
-/-! Non-vacuity and junk checks. -/
+/-! Non-vacuity and boundary cases. -/
 
 /-- The scaled pure state `4 e₀ e₀*` lies in `E`, so it has rank one or two. -/
 example : 1 ≤ (P₁ : Matrix (Fin 4) (Fin 4) ℂ).rank ∧ (P₁ : Matrix (Fin 4) (Fin 4) ℂ).rank ≤ 2 := by

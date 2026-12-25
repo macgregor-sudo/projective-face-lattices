@@ -11,11 +11,12 @@ compact set `K ⊆ ℝ^N`.
 
 * `faceModular`: the face lattice is modular (`FaceModular K`).
 * `pointFace_iff`: the faces `h {p}` are exactly the singletons of extreme points of `K`.
-* `lineFace_iff`: the faces `h L`, `L ∈ ℒ`, are exactly the faces of height two.
+* `lineFace_iff`: the faces `h L`, `L ∈ ℒ`, are exactly the faces of height two in the face lattice.
 * `face_le_of_extreme`: a face is determined by its extreme points (atomistic face lattice).
 * `atomRel_flats`, `exists_third_point`: irreducibility, i.e. one class of atoms: the line through
   two distinct points has a third point, so the join of two point faces contains a third.
-* `height_top_face`: if `HasProjDim ℒ r`, the face lattice has height `r + 1`.
+* `height_top_face`: if `HasProjDim ℒ r`, the face lattice has height `r + 1` (its *length*
+  in the paper).
 * `basisJoin_flats`, `exists_frame_flats`: `r + 1` independent points of a projective space of
   dimension `r` span it, and two distinct points extend to such a frame.
 -/

@@ -7,12 +7,12 @@ public import Mathlib.Analysis.Matrix.Normed
 /-!
 # The projector onto the first axis is a regular centre of `St 3 1`
 
-The line face of `St 3 1` orthogonal to the projector onto the `k`-th axis (`k = 2, 3`) consists
-of the matrices `x E₁₁ + (1 - x) E_mm + w (E₁ₘ + E_m₁)` with `x (1 - x) ≥ w²`, where `m` is the
-remaining index: a round disc. The projector `E₁₁` is a boundary point of this disc with a unique
-supporting line. We prove this directly: a supporting functional `g` at `E₁₁` has
-`g(y) - g(E₁₁) = (1 - x) α + w β` on the face; the points with `x = 1/(1+t²)`, `w = t/(1+t²)`
-force `t² α + t β ≥ 0` for all real `t`, hence `β = 0`, and `α > 0`.
+The line face of `St 3 1` orthogonal to the projector onto the `k`-th axis (`k = 1, 2`,
+numbering from `0`) consists of the matrices `x E₀₀ + (1 - x) E_mm + w (E₀ₘ + E_m₀)` with
+`x (1 - x) ≥ w²`, where `m` is the remaining index: a round disc. The projector `E₀₀` is a boundary
+point of this disc with a unique supporting line. We prove this directly: a supporting functional
+`g` at `E₀₀` has `g(y) - g(E₀₀) = (1 - x) α + w β` on the face; the points with `x = 1/(1+t²)`,
+`w = t/(1+t²)` force `t² α + t β ≥ 0` for all real `t`, hence `β = 0`, and `α > 0`.
 -/
 
 @[expose] public section

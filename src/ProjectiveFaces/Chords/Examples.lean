@@ -9,7 +9,8 @@ public import ProjectiveFaces.Connection.Examples
 Over the complex numbers, `f(s) = ½ J(s, s)` on `ℂ²` with values in `Herm₂(ℂ)` has constant
 Hessian `J(·, ·)` of model type and vanishing third derivative, so `G = 0` satisfies
 `D³f + Λ_B(G) = 0` on all of `ℂ²`. The hypotheses of `geodesicChords` and `chords` hold together
-with `Ω = ℂ²`, and `dim_ℝ ℂ = 2`.
+with `Ω = ℂ²`, and `dim_ℝ ℂ = 2`. Here `J(s, t)` is the polarization of `J(s) = s s*`, and model
+type is the paper's type `D` with values that also span the whole target space.
 -/
 
 @[expose] public section

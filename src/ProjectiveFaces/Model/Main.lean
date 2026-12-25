@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.Atlas
 
 /-!
-# The Hermitian models: every clause of the setup lemma
+# The Hermitian models: every clause of Lemma 2.7
 
 `hermitianFacts` assembles, for every allowed pair `(n, d)` (`d = 1, 2, 4` with `n ≥ 1`, or
 `n = 3`, `d = 8`), all clauses of the paper's Lemma 2.7:
@@ -14,13 +14,16 @@ idempotent, and `T` is positive iff all `tᵢ ≥ 0`; hence the positive cone is
 trace-one idempotents, the trace is positive on nonzero positive elements, and `Sₙ(D)` is the
 convex hull of the compact set `Jₙ(D)`;
 
-(ii) the minor criterion for real multiples of trace-one idempotents, the pivot dyads, the exposure
-identity `⟨I - P, Q⟩ = ‖Q - P‖²/2` and its consequences, and `Jₙ(D) = ext Sₙ(D)`;
+(ii) the minor criterion for real multiples of trace-one idempotents, the outer
+products of columns with an entry equal to `1`,
+the exposure identity `⟨I - P, Q⟩ = ‖Q - P‖²/2` and its consequences, and `Jₙ(D) = ext Sₙ(D)`;
 
-(iii) the pivot atlas: `Jₙ(D)` is a compact connected embedded submanifold of dimension
-`(n - 1) d`, covered by the `n` pivot charts parametrized by `D^{n-1}`; open pieces span; rank one
-propagates from an open piece; and a ray equivalence from a connected extreme set fixes the cone up
-to one sign. Clauses (iii) are stated for every allowed `n`, which includes the printed `n ≥ 2`.
+(iii) the charts `P_kk > 0`: `Jₙ(D)` is a compact connected embedded submanifold of dimension
+`(n - 1) d`, covered by these `n` charts, each parametrized by `D^{n-1}`; open pieces span; rank one
+propagates from an open piece; and if `K` is the convex hull of its extreme
+points and these form a connected set, a linear isomorphism that maps the lines `ℝp`, `p` extreme in
+`K`, onto the lines `ℝP`, `P ∈ Jₙ(D)`, maps the cone over `K` onto the positive cone or its
+negative. Clauses (iii) are stated for every allowed `n`, which includes the printed `n ≥ 2`.
 
 Reference: the paper's Lemma 2.7 and its proof.
 -/

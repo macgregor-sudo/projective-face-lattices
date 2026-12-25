@@ -9,9 +9,9 @@ public import ProjectiveFaces.LocalSmooth.Leibniz
 
 * Differences of the graph map `y ↦ (y, H y)`: of order `n ≥ 2` they are `(0, δ_h^n H)`, of order
   `n ≥ 1` they have norm at most `‖h‖ + ‖δ_h^n H‖`.
-* `norm_leading_le`: if `Φ (y, H y) = 0` along the stencil of `x` and `DΦ` at `(x, H x)` is within
-  `ε` of `L`, then `‖L (0, δ_h^j H x)‖ ≤ ε ‖δ_h^j H x‖ + B 2^(j²) P(x)`, where `P` is the sum of products
-  of lower differences produced by `norm_fderiv_fwdDiff_le`.
+* `norm_leading_le`: if `Φ (y, H y) = 0` at the points `x + m h`, `m ≤ j`, and `DΦ` at `(x, H x)` is
+  within `ε` of `L`, then `‖L (0, δ_h^j H x)‖ ≤ ε ‖δ_h^j H x‖ + B 2^(j²) P(x)`, where `P` is the sum
+  of products of lower differences produced by `norm_fderiv_fwdDiff_le`.
 -/
 
 @[expose] public section

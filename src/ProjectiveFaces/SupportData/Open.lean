@@ -5,7 +5,7 @@ public import ProjectiveFaces.Topology.OpenMaps
 public import Mathlib.Algebra.Order.Star.Real
 
 /-!
-# Openness of single-zero supports and the boundary of the cone of supports at a point
+# Openness of supporting functionals with a single zero, and the boundary of the set `D_p`
 
 Let `K ⊆ ℝ^N` be a compact convex body with full affine hull, `c` interior, `M` its extreme points
 an embedded `C¹` submanifold of dimension `m`, and the family `E` closed.
@@ -19,9 +19,10 @@ an embedded `C¹` submanifold of dimension `m`, and the family `E` closed.
   is continuous and injective, hence open by invariance of domain.
 * `boundaryContacts`: at a point `p` admitting a support with the single zero `p`, a support `e`
   vanishing at `p` lies in `E` (has a second zero) exactly when it is not an interior point of
-  `D_p` relative to the affine space of functions critical at `p` with value one at `c`.
-* `exposureOpen`, `exposureOpenDense`: for `M` of class `C²`, the set `U = exposedSet K c` is
-  relatively open in `M`, and dense when `M` is compact.
+  `D_p`, the set of normalized supporting functionals vanishing at `p`, relative to the affine space
+  of functions critical at `p` with value one at `c`.
+* `exposureOpen`, `exposureOpenDense`: for `M` of class `C²`, the set `U = exposedSet K c`
+  of Lemma 6.6 is relatively open in `M`, and dense when `M` is compact.
 
 Reference: invariance of domain, L. E. J. Brouwer, *Beweis der Invarianz des n-dimensionalen
 Gebiets*, Math. Ann. 71 (1912) 305–313.
@@ -123,7 +124,7 @@ theorem singleZeroOpen {m : ℕ} {K : Set (U N)} (hKc : IsCompact K) (hcv : Conv
   · rw [mem_singleton_iff, ← hzq]; exact huniq y (extremePoints_subset hy.1) hy.2
   · rw [mem_singleton_iff] at hy; subst hy; exact ⟨hqM, hcrit.1⟩
 
-/-- **Boundary of the cone of supports at a point.** -/
+/-- **Boundary of the set `D_p` of normalized supporting functionals at a point.** -/
 theorem boundaryContacts {m : ℕ} {K : Set (U N)} (hKc : IsCompact K) (hcv : Convex ℝ K)
     (hfull : affineSpan ℝ K = ⊤) {c : U N} (hc : c ∈ interior K)
     (hM : Embedded 1 (K.extremePoints ℝ) m) (hE : IsClosed (supportFamily K c))
@@ -187,7 +188,7 @@ theorem boundaryContacts {m : ℕ} {K : Set (U N)} (hKc : IsCompact K) (hcv : Co
     refine ⟨V', hV', fun e' he' hcrit hval => ?_⟩
     exact ⟨(hopen p ⟨hp, mem_of_mem_nhds hV⟩ e' he' hcrit hval).1, hcrit.1⟩
 
-/-- **Openness of exposed points.** The set `U` is relatively open in the extreme points. -/
+/-- **Openness of `U`.** The set `U` is relatively open in the extreme points. -/
 theorem exposureOpen {m : ℕ} {K : Set (U N)} (hKc : IsCompact K) (hcv : Convex ℝ K)
     (hfull : affineSpan ℝ K = ⊤) {c : U N} (hc : c ∈ interior K)
     (hM : Embedded 2 (K.extremePoints ℝ) m) (hE : IsClosed (supportFamily K c)) :
@@ -278,7 +279,7 @@ theorem exposureOpen {m : ℕ} {K : Set (U N)} (hKc : IsCompact K) (hcv : Convex
     have hev : ∀ᶠ a in 𝓝 (0 : U m),
         a ∈ Ω ∧ q a ∈ V ∧ ea a ∈ V' ∧ 0 < r a ∧ (Q a).PosDef :=
       hΩev.and (hqev.and (heev.and (hrev.and hQpd)))
-    -- every such `a` gives an exposed point
+    -- every such `a` gives a point of `U`
     have hgood : ∀ a, (a ∈ Ω ∧ q a ∈ V ∧ ea a ∈ V' ∧ 0 < r a ∧ (Q a).PosDef) →
         q a ∈ exposedSet K c := by
       rintro a ⟨ha, hqV, heV, hrpos, hQa⟩
@@ -325,7 +326,7 @@ theorem exposureOpen {m : ℕ} {K : Set (U N)} (hKc : IsCompact K) (hcv : Convex
   · intro hx
     exact ⟨mem_biUnion hx (mem_interior_iff_mem_nhds.2 (hT x hx)), hx.1⟩
 
-/-- **The exposed points form a dense open subset of the extreme points.** -/
+/-- **The set `U` is a dense open subset of the extreme points.** -/
 theorem exposureOpenDense {m : ℕ} {K : Set (U N)} (hKc : IsCompact K) (hcv : Convex ℝ K)
     (hfull : affineSpan ℝ K = ⊤) (hN : 0 < N) {c : U N} (hc : c ∈ interior K)
     (hMc : IsCompact (K.extremePoints ℝ)) (hM : Embedded 2 (K.extremePoints ℝ) m)

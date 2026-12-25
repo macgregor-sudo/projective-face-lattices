@@ -5,19 +5,19 @@ public import CompositionAlgebras.Composition.Defs
 /-!
 # Two-by-two Hermitian matrices over a composition algebra
 
-Let `C` be a real composition algebra (in the sense of `CompositionAlgebra`: unital, not
-necessarily associative, with a positive definite multiplicative norm form). This file sets up
-the real vector space `Herm₂(C) = ℝ × ℝ × C` of Hermitian matrices
-`n = [[a, z̄], [z, b]]`, recorded as the triple `(a, b, z)`, together with
+Let `C` be a real composition algebra (the paper's `𝔻`, in the sense of `CompositionAlgebra`:
+unital, not necessarily associative, with a positive definite multiplicative norm form). This file
+sets up the real vector space `Herm₂(C) = ℝ × ℝ × C` of Hermitian matrices
+`n = [[a, z̄], [z, b]]`, the paper's `ν`, recorded as the triple `(a, b, z)`, together with
 
 * the determinant `det n = a b - |z|²`, the trace `tr n = a + b` and its polarization `beta`;
 * the adjugate `n♯ = (tr n) I - n = (b, a, -z)`;
 * the action of `n` on the column space `C²` by left multiplication,
   `n (x, y) = (a x + z̄ y, z x + b y)`, and the real inner product on `C²`;
-* the quadratic map `J (x, y) = s s* = [[|x|², x ȳ], [y x̄, |y|²]]`, recorded as
-  `(|x|², |y|², y x̄)`, and its polarization `Jpair`.
+* the quadratic map `J(s) = s s* = [[|x|², x ȳ], [y x̄, |y|²]]` for `s = (x, y)`, recorded as
+  `(|x|², |y|², y x̄)`, and its polarization `Jpair`, written `J(s, t)` for two columns.
 
-The identities proved here are the algebraic part of the two-by-two lemma: symmetry of the
+The identities proved here are the algebraic part of Lemma 6.4: symmetry of the
 action, `n n♯ = n♯ n = (det n) I`, `2 β(n, J(s,t)) = ⟨n♯ s, t⟩` and `J(s) s = |s|² s`.
 They use only the composition law, through the adjoint identities
 `⟨z x, y⟩ = ⟨x, z̄ y⟩ = ⟨z, y x̄⟩` and alternativity (Baez, *The octonions*, Bull. AMS 2002,
@@ -119,7 +119,7 @@ def nsq (s : C × C) : ℝ := ip2 s s
 def act (n : Herm2 C) (s : C × C) : C × C :=
   (n.1 • s.1 + cstar n.2.2 * s.2, n.2.2 * s.1 + n.2.1 • s.2)
 
-/-- The quadratic map `J (x, y) = s s* = [[|x|², x ȳ], [y x̄, |y|²]]`. -/
+/-- The quadratic map `J(s) = s s* = [[|x|², x ȳ], [y x̄, |y|²]]`, `s = (x, y)`. -/
 def J (s : C × C) : Herm2 C := (nf s.1, nf s.2, s.2 * cstar s.1)
 
 /-- The polarization `J(s, t) = (J(s + t) - J(s) - J(t)) / 2`, written out. -/
@@ -291,7 +291,7 @@ theorem eq_of_ip2_eq {s t : C × C} (h : ∀ w, ip2 s w = ip2 t w) : s = t := by
     rw [nsq, ip2_sub_left, h, sub_self]
   exact sub_eq_zero.mp (nsq_eq_zero_iff.mp h0)
 
-/-! ### The identities of the two-by-two lemma -/
+/-! ### The identities of Lemma 6.4 -/
 
 /-- Every `n` acts on `C²` as a symmetric operator. -/
 theorem act_symm (n : Herm2 C) (s t : C × C) : ip2 (act n s) t = ip2 s (act n t) := by

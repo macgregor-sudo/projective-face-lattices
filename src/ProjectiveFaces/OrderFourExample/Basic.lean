@@ -9,7 +9,8 @@ public import Mathlib.Analysis.Convex.Extreme
 # Density matrices: trace pairings, zeros and extreme points
 
 For `𝕜 = ℝ` or `ℂ` (any `RCLike` field) the state space is the set of positive semidefinite
-matrices of trace one. The affine functional attached to a Hermitian `P` is
+matrices of trace one; its elements are called states. In order `n` it is the Hermitian model
+`Sₙ(𝕜)` (`matMap_states`). The affine functional attached to a Hermitian `P` is
 `ρ ↦ Re tr (P ρ)`. For positive semidefinite `P` and `ρ` this is nonnegative, and it vanishes
 exactly when `P ρ = 0`; writing `ρ` as a sum of rank-one terms `v v*` reduces this to the
 quadratic form of `P`. The extreme points of the state space are the pure states `v v*` with

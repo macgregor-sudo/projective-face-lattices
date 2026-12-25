@@ -6,7 +6,7 @@ public import ProjectiveFaces.ModelFacesN
 /-!
 # Checks for Theorem 5.2
 
-Non-vacuity of `higherState` on a model of `St₄(ℝ)` (projective dimension three), and the
+Non-vacuity of `higherState` on an affine copy of `S₄(ℝ)` (projective dimension three), and the
 dimension formula at the boundary values.
 -/
 
@@ -16,7 +16,7 @@ namespace ProjectiveFaces.Higher.Checks
 
 open ProjectiveFacesTargets
 
-/-- Non-vacuity of `higherState`: its hypotheses hold for a model of `St₄(ℝ)` with `r = 3`. -/
+/-- Non-vacuity of `higherState`: its hypotheses hold for an affine copy of `S₄(ℝ)` with `r = 3`. -/
 example : ∃ (M : ℕ) (L : Set (U M)) (P : Type) (ℒ : Set (Set P)), IsCompact L ∧ Convex ℝ L ∧
     IsProjectiveSpace ℒ ∧ 2 ≤ 3 ∧ HasProjDim ℒ 3 ∧ Nonempty (Flat ℒ ≃o Face L) := by
   obtain ⟨M, L, -, h2, h3, -, P, ℒ, hP, hd, he⟩ :=
@@ -32,7 +32,7 @@ example : ∃ (M : ℕ) (L : Set (U M)) (d : ℕ), Allowed 4 d ∧ d ≠ 8 ∧ A
   rintro rfl
   rcases hA with ⟨-, h | h | h⟩ | ⟨h, -⟩ <;> omega
 
-/-- Junk check: the dimension formula uses only natural addition and multiplication; at `r = 2`,
+/-- Boundary case: the dimension formula uses only natural addition and multiplication; at `r = 2`,
 `d = 8` it gives `dim K = 26`, at `r = 3`, `d = 1` it gives `dim K = 9`. -/
 example : 2 * 26 = 2 * 2 + 8 * 2 * (2 + 1) ∧ 2 * 9 = 2 * 3 + 1 * 3 * (3 + 1) := by norm_num
 

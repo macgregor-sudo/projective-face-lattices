@@ -166,8 +166,9 @@ theorem zeroFirst_realMat (M : Matrix (Fin 3) (Fin 3) ℝ) :
   split_ifs <;> simp
 
 /-- The map induced by `zeroFirst` on the lifted space `ℝ × Mat 3`: the new height is the trace
-of the matrix with first row and column removed, `(s, A) ↦ (tr (Z A), Z A)`. On the span of the
-cone over `St 3 1` the height is the trace, so this is the map `Z` of the matrix space. -/
+of the matrix with first row and column removed, `(s, A) ↦ (tr (Z A), Z A)` with `Z = zeroFirst`. On
+the span of the cone over `St 3 1` the height is the trace, so this is the map `Z` of the matrix
+space. -/
 noncomputable def zeroFirstLift : ℝ × Mat 3 →ₗ[ℝ] ℝ × Mat 3 :=
   LinearMap.prod ((htrL 3).comp (zeroFirst.comp (LinearMap.snd ℝ ℝ (Mat 3))))
     (zeroFirst.comp (LinearMap.snd ℝ ℝ (Mat 3)))

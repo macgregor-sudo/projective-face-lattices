@@ -6,13 +6,14 @@ public import ProjectiveFaces.PlaneMap
 /-!
 # The plane face of three frame points as a triangle
 
-For three frame indices `i, j, k`, the face `F_{ijk}` of the plane through the frame points
+For three indices `i, j, k` of a frame (`r + 1` projectively independent points), the face
+`F_{ijk}` of the plane through the frame points
 `p_i, p_j, p_k` is a compact convex set whose faces form a projective plane
 (`ProjectiveFaces.Incidence.planeRestriction`), and `e_i, e_j, e_k` is a triangle in it. The vertex
 coordinates `a_i, a_j, a_k` of the frame restrict to an exposing family of the three sides, so the
 side spaces of the triangle (Section 4) are the side spaces `X_{jk}, X_{ik}, X_{ij}` of the frame
-(`planeBridge`). This is the sentence "a triangle already controls the entries on any three
-indices" of the proof of Theorem 5.2.
+(`planeBridge`). This is the sentence "A triangle controls the entries on any three indices" of
+the proof of Theorem 5.2.
 -/
 
 @[expose] public section

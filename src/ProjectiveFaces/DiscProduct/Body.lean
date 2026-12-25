@@ -105,7 +105,7 @@ theorem adim_discs : adim discs = 4 := by
 
 /-! ### Extreme points -/
 
-/-- The functional `v ↦ ⟨p, v⟩` attains its maximum `2` on `discs` only at a torus point `p`. -/
+/-- In the plane, `⟨p, v⟩ ≤ 1` when `|p| = 1` and `|v| ≤ 1`. -/
 theorem pair_le {p0 p1 v0 v1 : ℝ} (hp : p0 ^ 2 + p1 ^ 2 = 1) (hv : v0 ^ 2 + v1 ^ 2 ≤ 1) :
     p0 * v0 + p1 * v1 ≤ 1 := by
   nlinarith [sq_nonneg (p0 - v0), sq_nonneg (p1 - v1)]
@@ -119,7 +119,8 @@ theorem pair_eq {p0 p1 v0 v1 : ℝ} (hp : p0 ^ 2 + p1 ^ 2 = 1) (hv : v0 ^ 2 + v1
   · have := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 a0; linarith
   · have := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 a1; linarith
 
-/-- The exposing value of a torus point. -/
+/-- The pairing `⟨p, v⟩`. For `p` on the torus its maximum on `discs` is `2`, attained only at `p`
+(`expo_le`, `expo_eq`), so it exposes `p`. -/
 def expo (p v : U 4) : ℝ := p 0 * v 0 + p 1 * v 1 + (p 2 * v 2 + p 3 * v 3)
 
 theorem expo_le {p v : U 4} (hp : p ∈ torus) (hv : v ∈ discs) : expo p v ≤ 2 := by

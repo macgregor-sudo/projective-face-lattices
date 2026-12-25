@@ -9,8 +9,8 @@ The real projective space `ℝP³` is the unit sphere of `ℝ⁴` modulo `ψ ~ -
 topology. The map `ψ ↦ 4 ψ ψᵀ` is continuous on the sphere and identifies exactly `ψ` and `-ψ`; the
 sphere is compact and the matrices are Hausdorff, so the induced map from `ℝP³` onto the rank-one
 matrices is a homeomorphism. Composing with the coefficient map `Ξ`, injective on symmetric
-matrices, gives the same for the rank-one members of the support family of an affine copy of
-`S₄(ℝ)`.
+matrices, gives the same for the rank-one members of the family `E` of an affine copy of
+`S₄(ℝ)`, the normalized supporting functionals with two distinct zeros among the extreme points.
 -/
 
 @[expose] public section
@@ -113,7 +113,7 @@ namespace Coords
 
 variable {d N : ℕ} {K : Set (U N)}
 
-/-- **The rank-one members of the support family of an affine copy of `S₄(ℝ)` form a copy of
+/-- **The rank-one members of the family `E` of an affine copy of `S₄(ℝ)` form a copy of
 `ℝP³`.** -/
 theorem rankOne_rp3 (C : Coords ℝ d N K) :
     ∃ Φ : RP3 ≃ₜ C.Ξ '' rankOneFam ℝ (Fin 4),

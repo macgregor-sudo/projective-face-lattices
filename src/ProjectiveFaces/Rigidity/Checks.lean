@@ -6,9 +6,10 @@ public import ProjectiveFaces.Symbol.Examples
 /-!
 # Checks for Theorem 7.1
 
-* Non-vacuity of the model-type hypothesis used by `nullForm` and `patchCover`: the complex model
+* Non-vacuity of the model-type hypothesis (type `D` with values spanning the target space) used by
+  `nullForm` and `patchCover`: the complex model
   `B(x, y) = J(x, y)` on `ℂ²` has model type `ℂ`, and `nullForm` yields its quadric.
-* Junk value (dimension zero): in `ℝ⁰` the one-point set has no second fundamental form of type
+* Degenerate case (dimension zero): in `ℝ⁰` the one-point set has no second fundamental form of type
   `ℂ`, so the dimension count `N = 3d + 2` of `secondForm` is never obtained from a degenerate
   chart.
 -/
@@ -26,7 +27,8 @@ example : ∃ Q : Herm2 ℂ →L[ℝ] Herm2 ℂ →L[ℝ] ℝ, (∀ x y, Q x y =
     (∀ x, (∀ y, Q x y = 0) → x = 0) ∧ ∀ v : ℂ × ℂ, Q (modelB v v) (modelB v v) = 0 :=
   nullForm modelB_isModelType
 
-/-- Junk check in dimension zero: the type hypothesis of `secondForm` fails at the one-point set. -/
+/-- Degenerate case, dimension zero: the type hypothesis of `secondForm` fails at the one-point set.
+-/
 example : ¬ SecondFormType ({0} : Set (U 0)) 0 2 := by
   rintro ⟨m, b, f, ⟨A, -, -, -⟩, σ, χ, hσ, hσr, -⟩
   have hm : m = 0 := by

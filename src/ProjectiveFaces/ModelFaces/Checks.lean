@@ -6,7 +6,7 @@ public import ProjectiveFaces.ModelFaces.Zeros
 /-!
 # Checks for the model faces
 
-Non-vacuity of the hypotheses of the main statements and boundary cases: the normalization
+Non-vacuity of the hypotheses of the main statements and boundary cases: the normalizing
 point `I/3` satisfies the hypotheses of `commonZeroModel` in every model of order three, so `E`
 is nonempty; the line of the zero matrix is all of `St 3 d` (the idempotent hypothesis of
 `isLineFace_lineSet` is needed); the octonionic plane is covered.
@@ -23,7 +23,7 @@ open ProjectiveFacesTargets ProjectiveFaces.Scalar ProjectiveFaces.Herm Projecti
 
 variable {d : ℕ}
 
-/-- The centre `I/3` as an element of `Herm 3 d`. -/
+/-- The normalizing point `I/3` as an element of `Herm 3 d`. -/
 def centre (h : Allowed 3 d) : hermSub 3 d :=
   ⟨(1 / 3 : ℝ) • hone 3, (hermSub 3 d).smul_mem _ (hone_herm h)⟩
 
@@ -52,7 +52,8 @@ example (h : Allowed 3 d) : (suppE (centre h)).Nonempty := by
     (fun e => frame_ne hfr (by decide : (0 : Fin 3) ≠ 1) (congrArg Subtype.val e))
   exact ⟨ℓ, hℓ⟩
 
-/-- Junk value: without the idempotent hypothesis, `lineSet 3 d 0` is everything, not a line. -/
+/-- Degenerate case: without the idempotent hypothesis, `lineSet 3 d 0` is everything,
+not a line. -/
 example : lineSet 3 d 0 = St 3 d := by
   ext A
   simp only [lineSet, Set.mem_ofPred_eq, and_iff_left_iff_imp]

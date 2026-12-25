@@ -6,14 +6,15 @@ public import ProjectiveFaces.DiscProduct.Main
 /-!
 # The trigonometric moment curve: the compactness hypothesis cannot be dropped
 
-The body is the convex hull of `t ↦ (cos t, sin t, cos 2t, sin 2t)` in `ℝ⁴`, with centre `0`.
+The body is the convex hull of `t ↦ (cos t, sin t, cos 2t, sin 2t)` in `ℝ⁴`, with normalizing
+point `0`.
 Its extreme points form an embedded smooth closed curve, every pair of distinct extreme points
-shares a normalized support functional (so the nearby-pairs hypothesis holds with the whole
-square). The normalized supports with two distinct extreme zeros form an embedded smooth surface.
-It is noncompact. As `b → a` the support through `γ(a), γ(b)` tends to a functional whose only zero
-on the curve is at `γ(a)`. The limit therefore lies outside the family. This is the trigonometric analogue of
-the cyclic polytopes and neighbourly bodies of Carathéodory and Gale; the closed form of the
-supporting polynomial is `(1 - cos(t - a))(1 - cos(t - b))/(1 + cos(a - b)/2)`.
+shares a normalized supporting functional (so hypothesis (a) of Theorem 6.1 holds with the whole
+square). The normalized supports with two distinct extreme zeros (the family `E`) form an embedded
+smooth surface. It is noncompact. As `b → a` the support through `γ(a), γ(b)` tends to a functional
+whose only zero on the curve is at `γ(a)`. The limit therefore lies outside the family. This is the
+trigonometric analogue of the cyclic polytopes and neighbourly bodies of Carathéodory and Gale; the
+closed form of the supporting polynomial is `(1 - cos(t - a))(1 - cos(t - b))/(1 + cos(a - b)/2)`.
 -/
 
 @[expose] public section
@@ -54,8 +55,8 @@ theorem momentCurve :
     fun a => ⟨tendsto_Phi_diag a, Phi_diag_not_mem a⟩,
     curve_family_not_closed, curve_family_not_compact⟩
 
-/-- Every hypothesis of the nearby-supports theorem holds for the moment curve, including
-condition (a), except compactness of the support family. -/
+/-- Every hypothesis of Theorem 6.1 holds for the moment curve, including hypothesis (a), except
+compactness of the family `E`. -/
 theorem momentCurve_hypotheses :
     curveHull.Nonempty ∧ IsCompact curveHull ∧ Convex ℝ curveHull ∧
     affineSpan ℝ curveHull = ⊤ ∧ (0 : U 4) ∈ interior curveHull ∧

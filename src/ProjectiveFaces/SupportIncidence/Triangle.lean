@@ -5,11 +5,12 @@ public import ProjectiveFaces.SupportIncidence.Main
 /-!
 # A triangle: non-vacuity of the pyramid alternative
 
-The triangle `K = conv{0, e₀, e₁} ⊆ ℝ²` is the pyramid with apex `0` over the segment
-`B = [e₀, e₁]`. The segment is strictly convex (its relative boundary is its two endpoints) and has
-a unique supporting hyperplane in its affine hull at each endpoint. So all hypotheses of the
-pyramid statements hold together (`triangle_hyps`), and by `commonZeroIff` the triangle satisfies
-conditions (i) and (ii) (`triangle_conditions`), while its extreme points are isolated.
+The triangle `K = conv{0, b₀, b₁} ⊆ ℝ²`, with `b₀`, `b₁` the unit vectors, is the pyramid with
+apex `0` over the segment `B = [b₀, b₁]`. The segment is strictly convex (its relative boundary is
+its two endpoints) and has a unique supporting hyperplane in its affine hull at each endpoint. So
+all hypotheses of the pyramid statements hold together (`triangle_hyps`), and by `commonZeroIff` the
+triangle satisfies conditions (i) and (ii) (`triangle_conditions`), while its extreme points are
+isolated.
 -/
 
 @[expose] public section

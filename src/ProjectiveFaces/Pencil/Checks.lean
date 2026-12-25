@@ -7,7 +7,7 @@ public import ProjectiveFaces.Pencil.Bridge
 
 * Non-vacuity of `firstNormalForm`: the real model `f(s) = (s₀², s₁², 2 s₀ s₁)` on `ℝ²`, whose
   Hessians are all symmetric `2 × 2` matrices, satisfies (i) with `k = 1` and (ii).
-* Junk values: (i) and (ii) cannot hold with `k = 0`, and (ii) fails in tangent dimension `0`.
+* Boundary cases: (i) and (ii) cannot hold with `k = 0`, and (ii) fails in tangent dimension `0`.
 -/
 
 @[expose] public section
@@ -60,7 +60,7 @@ theorem pencilMat_modelF (e : Module.Dual ℝ (U 3)) :
     simp [pencilMat, secondDeriv_modelF, modelB_apply, hv,
       map_add, map_smul] <;> ring
 
-/-- Every nonzero singular `2 × 2` matrix has a kernel of dimension one. -/
+/-- Every nonzero singular positive semidefinite `2 × 2` matrix has a kernel of dimension one. -/
 theorem kernel_one {Q : Matrix (Fin 2) (Fin 2) ℝ} (hQ : SingularPSD Q) :
     finrank ℝ (LinearMap.ker Q.mulVecLin) = 1 := by
   obtain ⟨hQ0, -, v, hv, hQv⟩ := hQ
@@ -116,13 +116,13 @@ example : 2 = 2 * 1 ∧ finrank ℝ (firstNormal modelF) = 1 + 2 :=
   let h := firstNormalForm (modelF_contDiff.contDiffAt) modelF_condI modelF_condII
   ⟨h.1.1, h.1.2.2.1⟩
 
-/-- Junk check: (i) with `k = 0` and (ii) are never satisfied together. -/
+/-- Boundary case: (i) with `k = 0` and (ii) are never satisfied together. -/
 example {m b : ℕ} (f : U m → U b) (hf : ContDiffAt ℝ 2 f 0) (hi : CondI f 0)
     (hii : CondII f) : False := by
   obtain ⟨⟨-, hk, -⟩, -⟩ := firstNormalForm hf hi hii
   omega
 
-/-- Junk check: in tangent dimension `0`, condition (ii) fails, so Proposition 6.3 says
+/-- Boundary case: in tangent dimension `0`, condition (ii) fails, so Proposition 6.3 says
 nothing there (and its hypothesis `1 ≤ m` excludes it anyway). -/
 example {b : ℕ} (f : U 0 → U b) : ¬ CondII f := by
   intro h

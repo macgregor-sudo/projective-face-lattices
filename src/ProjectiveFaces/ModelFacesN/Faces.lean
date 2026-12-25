@@ -10,15 +10,15 @@ For `D = ℝ, ℂ, ℍ` and every `n`, the faces of the set `stA n D` of positiv
 Hermitian matrices of trace one correspond to the subspaces of `Dⁿ`. Here a subspace is a left
 subspace of row vectors, `W : Submodule D (Fin n → D)`; under `y ↦ star y` these are the right
 subspaces of column vectors used in the paper. The face of `W` (`faceOf W`) consists of the
-states all of whose rows lie in `W` (`mem_faceOf`), equivalently the states that annihilate the
-orthogonal complement `perp W` (`faceOfKer`). The map `W ↦ faceOf W` is an order isomorphism from
-the subspace lattice onto the faces ordered by inclusion (`faceIsoA`).
+states (elements of `stA n D`) all of whose rows lie in `W` (`mem_faceOf`), equivalently the states
+that annihilate the orthogonal complement `perp W` (`faceOfKer`). The map `W ↦ faceOf W` is an order
+isomorphism from the subspace lattice onto the faces ordered by inclusion (`faceIsoA`).
 
-Proof. For a face `F` let `kerOfFace F` be the common row kernel of its members. A member `C` of
+Proof. For a face `F` let `kerOfFace F` be the common left kernel of its members. A member `C` of
 `F` with minimal kernel has kernel `kerOfFace F`, since the kernel of a midpoint is the
 intersection of the kernels. Every state `B` annihilating that kernel lies in `F`
 (`mem_face_of_ker`), so `F` is recovered from `kerOfFace F`; conversely a functional separating a
-vector from a subspace gives a rank-one state proving that the common kernel of the face of a
+vector from a subspace gives a rank-one state proving that the common left kernel of the face of a
 subspace `K` is exactly `K`.
 
 Reference: E. M. Alfsen and F. W. Shultz, *State spaces of operator algebras*, Birkhäuser 2001,
@@ -37,7 +37,7 @@ set_option linter.unusedSectionVars false
 variable {D : Type} [NormedDivisionRing D] [NormedAlgebra ℝ D] [StarRing D] [AssocScalar D]
   [FiniteDimensional ℝ D] {n : ℕ}
 
-/-! ### Row kernels and orthogonal complements -/
+/-! ### Left kernels and orthogonal complements -/
 
 /-- Right multiplication `y ↦ y A` of row vectors, a left-linear map. -/
 def rowMap (A : Matrix (Fin n) (Fin n) D) : (Fin n → D) →ₗ[D] (Fin n → D) where
@@ -169,7 +169,7 @@ theorem kerOfFace_anti {F G : Set (Matrix (Fin n) (Fin n) D)} (h : F ⊆ G) :
     kerOfFace G ≤ kerOfFace F :=
   le_iInf₂ fun _ hA => kerOfFace_le (h hA)
 
-/-- The common kernel of the face of `K` is `K`. -/
+/-- The common left kernel of the face of `K` is `K`. -/
 theorem kerOfFace_faceOfKer (K : Submodule D (Fin n → D)) : kerOfFace (faceOfKer K) = K := by
   refine le_antisymm (fun y hy => ?_) (le_iInf₂ fun A hA => hA.2)
   by_contra hyK
@@ -200,7 +200,7 @@ theorem kerOfFace_faceOfKer (K : Submodule D (Fin n → D)) : kerOfFace (faceOfK
   · exact hyx h
   · exact hx0 h
 
-/-- A face is recovered from its common kernel. -/
+/-- A face is recovered from its common left kernel. -/
 theorem faceOfKer_kerOfFace {F : Set (Matrix (Fin n) (Fin n) D)}
     (hF : Convex ℝ F ∧ IsExtreme ℝ (stA n D) F) : faceOfKer (kerOfFace F) = F := by
   rcases F.eq_empty_or_nonempty with rfl | ⟨A0, hA0⟩

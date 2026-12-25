@@ -6,12 +6,13 @@ public import ProjectiveFaces.FiniteTests.Minor
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
-# The unique correction on a smooth graph of model type
+# The unique field `G` of Lemma 7.5 on a smooth graph of model type
 
 Let `f : V → W` be a smooth map on an open set `Ω` of a finite-dimensional real space `V` whose
 Hessian `B(s) = D²f(s)` has model type `C` at every point: `B(s)(x, y) = h(J(γx, γy))` for linear
 isomorphisms `γ : V ≃ C²`, `h : Herm₂(C) ≃ W` (depending on `s`), where `C` is a real
-composition algebra of dimension at least two. For a linear `G : W → V` put
+composition algebra of dimension at least two. Model type is type `C` with values spanning the whole
+target space. For a linear `G : W → V` put
 
 `Λ_B(G)(x, y, z) = B(x, G B(y, z)) + B(y, G B(z, x)) + B(z, G B(x, y))` (`shearB`).
 
@@ -44,7 +45,7 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
   [NormedSpace ℝ W]
 
 /-- `Λ_B(G)(x, y, z) = B(x, G B(y, z)) + B(y, G B(z, x)) + B(z, G B(x, y))`: the change of the
-covariant derivative of the second fundamental form `B` when the normal complement is sheared by
+covariant derivative of the second fundamental form `B` when the normal complement is moved by
 `G`. -/
 def shearB (B : V →L[ℝ] V →L[ℝ] W) (G : W →L[ℝ] V) (x y z : V) : W :=
   B x (G (B y z)) + B y (G (B z x)) + B z (G (B x y))
@@ -226,7 +227,7 @@ theorem shear_exists_at (hC : 2 ≤ finrank ℝ C) {Ω : Set V} (hΩ : IsOpen Ω
   have hD : D3 x y z = h (P' (γ x) (γ y) (γ z)) := by simp [hP']
   rw [hD, ← map_add, hG', map_zero]
 
-/-- **Lemma 7.5 (unique correction).** Let `f` be smooth on an open set `Ω` of a
+/-- **Lemma 7.5 (the unique field `G`).** Let `f` be smooth on an open set `Ω` of a
 finite-dimensional real space `V`, with values in a finite-dimensional space `W`, and suppose
 that its Hessian `B(s) = D²f(s)` has model type `C` at every `s ∈ Ω`, where `C` is a real
 composition algebra of dimension at least two. Then there is a smooth map `G : Ω → L(W, V)` with

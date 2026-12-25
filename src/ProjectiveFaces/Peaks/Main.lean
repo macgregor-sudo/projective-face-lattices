@@ -14,7 +14,7 @@ chooses a triangle for which they do:
 
 choose a line face `B`, let `e₁` maximize `x ↦ h_B (1, x)` on `K`, take an extreme point `e₂` of
 `K` on `B`, and let `e₃` maximize `x ↦ h_{L₁₂} (1, x)` on `B`, where `L₁₂` is the line face
-through `e₁` and `e₂`. Both maxima are attained at a single point, `e₁, e₂, e₃` form a triangle
+through `e₁` and `e₂`. Each maximum is attained at exactly one point, `e₁, e₂, e₃` form a triangle
 with `L₂₃ = B`, and `η = a₁ + a₂ + a₃` on the lifted span `E_K`.
 
 The vertices `e₁, e₂, e₃` are `e 0, e 1, e 2` with `e = ![e₁, e₂, e₃]`, and `a_k` is

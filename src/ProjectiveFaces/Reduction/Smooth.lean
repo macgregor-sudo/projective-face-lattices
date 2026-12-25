@@ -9,10 +9,10 @@ public import ProjectiveFaces.Regularity
 
 Let `f` be a `C²` map on an open set `Ω ∋ 0` of `ℝ^m` whose Hessian has type `D` at every point
 (`dim D ≥ 2`). Split `ℝ^b = W ⊕ W'` with `W` the span of the values of `D²f(0)`. Near `0` the first
-component of `D²f` has model type and the second factors through it (`Reduction.Nearby`), so the
-Hessian solves the tensor system of `Symbol.tensorSystem`, whose symbol is injective on rank-one
-tensors. After transport to Euclidean coordinates the regularity lemma
-(`Regularity.injectiveEllipticSmooth`, Lemma 7.3) makes `f` smooth near `0` (`graphSmooth`).
+component of `D²f` has model type (type `D` with values spanning `W`) and the second factors through
+it (`Reduction.Nearby`), so the Hessian solves the tensor system of `Symbol.tensorSystem`, whose
+symbol is injective on rank-one tensors. After transport to Euclidean coordinates Lemma 7.3
+(regularity, `Regularity.injectiveEllipticSmooth`) makes `f` smooth near `0` (`graphSmooth`).
 This is the regularity step in the proof of Lemma 7.4.
 -/
 
@@ -60,7 +60,7 @@ theorem split_nearby (e : CoefEmb D d) (hd : d = 1 ∨ d = 2 ∨ d = 4 ∨ d = 8
   · obtain ⟨α, hα⟩ := factor_through _ π κ (hnear a ha).1 (hnear a ha).2
     exact ⟨α, fun x x' => hα x x'⟩
 
-/-- Transport of the regularity lemma from Euclidean coordinates to the sup-norm coordinate
+/-- Transport of Lemma 7.3 from Euclidean coordinates to the sup-norm coordinate
 spaces `ℝ^m`, `ℝ^b`: if the Hessian of a `C²` map `f` on an open set solves `F = 0` for a smooth
 `F` whose symbol is injective on rank-one tensors, then `f` is `C^∞` there. -/
 theorem smooth_of_transport {V E G : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]

@@ -6,7 +6,7 @@ public import ProjectiveFaces.Assoc.Pair
 /-!
 # Hermitian matrices over `ℝ`, `ℂ`, `ℍ` as ordinary matrices
 
-For `d = 1, 2, 4` the coefficient carrier `coef d` is a copy of the associative algebra
+For `d = 1, 2, 4` the set of coefficients `coef d` is a copy of the associative algebra
 `D = ℝ, ℂ, ℍ[ℝ]`. A `MatEmb D d` is a real-linear injection of `D` onto `coef d` carrying the
 product to `cmul`, the involution `star` to `cconj` and the real part `re` (of
 `ProjectiveFaces.Assoc`) to the real part of the first quaternion. Applying it entrywise,
@@ -20,7 +20,7 @@ product to `cmul`, the involution `star` to `cconj` and the real part `re` (of
   (`hinner_matMap`), the positive cone `ProjectiveFaces.Assoc.posCone` onto `PosCone n d`
   (`matMap_mem_posCone_iff`, `posCone_eq_image`), and trace-one idempotents to `Idem n d`
   (`matMap_mem_idem_iff`), so that the spectral theorem and positivity results proved there for
-  Mathlib matrices apply to the shared carrier.
+  Mathlib matrices apply to the matrices over `Coef`.
 
 The three embeddings are `matReal`, `matComplex`, `matQuat`.
 -/
@@ -199,7 +199,7 @@ theorem matMap_mem_idem_iff (P : Matrix (Fin n) (Fin n) D) :
   norm_num
   exact (matMap_injective f).eq_iff
 
-/-- States correspond (for `d ≠ 8`). -/
+/-- The states, that is, the elements of `St n d`, correspond (for `d ≠ 8`). -/
 theorem matMap_mem_St_iff (hd : d ≠ 8) (A : Matrix (Fin n) (Fin n) D) :
     matMap f A ∈ St n d ↔
       A ∈ ProjectiveFaces.Assoc.posCone n D ∧ ProjectiveFaces.Assoc.re (trace A) = 1 := by

@@ -4,11 +4,12 @@ public import ProjectiveFaces.Compression.Main
 public import ProjectiveFaces.Frame.Checks
 
 /-!
-# Checks for the deletion maps
+# Checks for the maps `keepSlots I`
 
-Non-vacuity: on the model body of projective dimension 3 with a frame `e₀, …, e₃` and vertex
-coordinates, `projectExtreme` applies with `I = {0, 1}` to the vertex `e₀` (which is not in
-`T = F_{{2,3}}`), and `keepSlots_discard` applies to `e₂`. Junk values: `keepSlots ∅` and the
+Non-vacuity: on an affine copy of the Hermitian model `S₄(ℝ)` (projective dimension 3), with a
+frame `e₀, …, e₃`, that is, four projectively independent points, and with vertex coordinates,
+`projectExtreme` applies with `I = {0, 1}` to the vertex `e₀` (which is not in
+`T = F_{{2,3}}`), and `keepSlots_discard` applies to `e₂`. Degenerate cases: `keepSlots ∅` and the
 case `|I| ≤ 1` are not excluded by the definition, but `projectExtreme` requires `2 ≤ |I|`; for
 `I = univ` the statement holds with `T = ⊥` and `q = x`.
 -/

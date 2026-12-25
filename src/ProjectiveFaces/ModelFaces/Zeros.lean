@@ -5,17 +5,19 @@ public import ProjectiveFaces.ModelFaces.Plane
 /-!
 # Supporting functionals with one common zero, in the models of order three
 
-Proposition "supporting functionals with one common zero" of the paper, converse part for
-`St 3 d` (`d = 1, 2, 4, 8`). Fix `c ∈ St 3 d` positive definite (pairing positively with every
+Proposition 5.5 of the paper, converse part for `St 3 d` (`d = 1, 2, 4, 8`).
+Fix `c ∈ St 3 d` positive definite (pairing positively with every
 trace-one idempotent; these are the relative interior points). A *normalized supporting
 functional* is a real-linear functional `ℓ` on `Herm 3 d` with `ℓ ≥ 0` on `St 3 d` and
 `ℓ c = 1`; its zeros are the trace-one idempotents (extreme points) where it vanishes; `E` is the
-set of those with two distinct zeros. Then (i) any two distinct extreme points are common zeros of
-some member of `E`, and (ii) two distinct members of `E` have exactly one common zero
+set of those with two distinct zeros. (The paper also asks a normalized supporting functional to
+vanish somewhere on the body; for members of `E` this is automatic.) Then (i) any two distinct
+extreme points are common zeros of some member of `E`,
+and (ii) two distinct members of `E` have exactly one common zero
 (`commonZeroModel`). The members of `E` are exactly `A ↦ ⟨A, R⟩/⟨c, R⟩` for trace-one idempotents
 `R` (`support_eq`).
 
-Reference: the paper's proposition on supporting functionals with one common zero (Proposition 5.5).
+Reference: the paper's Proposition 5.5.
 -/
 
 @[expose] public section
@@ -31,7 +33,7 @@ set_option linter.unusedSectionVars false
 
 variable {d : ℕ}
 
-/-- `ℓ` is a supporting functional of `St 3 d` normalized at `c`. -/
+/-- `ℓ` is a supporting functional of `St 3 d` normalized at `c` (no zero is required here). -/
 def IsNormSupport (c : hermSub 3 d) (ℓ : Module.Dual ℝ (hermSub 3 d)) : Prop :=
   (∀ A : hermSub 3 d, (A : Mat 3) ∈ St 3 d → 0 ≤ ℓ A) ∧ ℓ c = 1
 
@@ -110,7 +112,7 @@ theorem support_eq (h : Allowed 3 d) {c : hermSub 3 d} (hc : (c : Mat 3) ∈ St 
   rw [mul_assoc, mul_comm (hinner (A : Mat 3) R), ← mul_assoc, ← hcR, one_mul]
 
 /-- **Common zeros of supporting functionals in the models of order three** (`d = 1, 2, 4, 8`):
-for a positive definite normalization point `c`, (i) any two distinct extreme points are common
+for a positive definite normalizing point `c`, (i) any two distinct extreme points are common
 zeros of a member of `E`, and (ii) two distinct members of `E` have exactly one common zero. -/
 theorem commonZeroModel (h : Allowed 3 d) (c : hermSub 3 d) (hc : (c : Mat 3) ∈ St 3 d)
     (hcpos : ∀ R ∈ Idem 3 d, 0 < hinner (c : Mat 3) R) :

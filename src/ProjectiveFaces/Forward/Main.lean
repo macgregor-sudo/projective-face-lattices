@@ -8,16 +8,19 @@ public import ProjectiveFaces.TwoCentre.Main
 # The forward direction of Theorem 6.1
 
 Let `K ⊆ ℝ^N` be a compact convex body with full affine hull, `c` an interior point, `M` its
-extreme points and `E` the family of normalized supports vanishing at two distinct extreme points.
+extreme points and `E` the family of normalized supporting functionals with two distinct
+zeros among the extreme points.
 Suppose `M` is a compact connected embedded `C²` manifold of positive dimension `m`, every pair of
 distinct extreme points close to the diagonal shares a member of `E`, and `E` is a compact embedded
 `C¹` manifold of dimension `e`. Then `K` is affinely isomorphic to `S₃(D)` for one of
 `D = ℝ, ℂ, ℍ, 𝕆`, and `m = e = 2 dim D`.
 
-Proof, following the paper. By compactness hypothesis (a) holds below a uniform distance `δ`
-(`SupportBase.nearPairs`). The exposed points `U` (Lemma 6.6, `Variation.supportBoundary`) are
-relatively open and dense in `M`. For `p ∈ U` the points of `M` within `δ/2` of `p` form a patch:
-every nonempty relatively open part spans (`span_of_open`), `p` carries the coordinates of
+Proof, following the paper. By compactness, hypothesis (a) of Theorem 6.1 (nearby pairs share
+a member of `E`) holds below a uniform distance `δ` (`SupportBase.nearPairs`). The points of the
+set `U` of Lemma 6.6 are the extreme points at which some normalized supporting functional has its
+only zero among the extreme points and a positive definite Hessian. They are relatively open and
+dense in `M` (`Variation.supportBoundary`). For `p ∈ U` the points of `M` within `δ/2` of `p` form
+a patch: every nonempty relatively open part spans (`span_of_open`), `p` carries the coordinates of
 Proposition 6.3, and at every `q ∈ U` within `δ/2` of `p` the determinant in the coordinates at `q`
 is a nondegenerate quadratic form vanishing on the normal coordinates of the patch
 (`nullAt_of_exposed`), since all its points lie within `δ` of `q`. These patches cover `M` by
@@ -39,8 +42,8 @@ variable {N : ℕ}
 theorem allowed_of {d : ℕ} (hd : d = 1 ∨ d = 2 ∨ d = 4 ∨ d = 8) : Allowed 3 d := by
   unfold Allowed; omega
 
-/-- **Patches cover the extreme set.** Under the hypotheses of Theorem 6.1, with `m = 2d`, every
-extreme point lies in a patch in the sense of Lemma 6.5. -/
+/-- **Patches cover the set of extreme points.** Under the hypotheses of Theorem 6.1, with
+`m = 2d`, every extreme point lies in a patch in the sense of Lemma 6.5. -/
 theorem patchCover {m e d : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
     (hKc : IsCompact K) (hcv : Convex ℝ K) (hfull : affineSpan ℝ K = ⊤) (hc : c ∈ interior K)
     (hMc : IsCompact (K.extremePoints ℝ)) (hMconn : IsConnected (K.extremePoints ℝ))
@@ -92,9 +95,9 @@ theorem patchCover {m e d : ℕ} {K : Set (U N)} {c : U N} (hne : K.Nonempty)
 affine hull and `c` an interior point. Suppose the extreme points form a compact connected
 embedded `C²` manifold of positive dimension `m`; some neighbourhood of the diagonal of `M × M`
 has each pair of distinct points vanishing together on some member of the family `E` of
-normalized supports with two distinct extreme zeros; and `E` is compact and an embedded `C¹`
-manifold of dimension `e`. Then `K` is affinely isomorphic to `S₃(D)`, `d = dim D ∈ {1, 2, 4, 8}`,
-and `m = e = 2d`. -/
+normalized supporting functionals with two distinct zeros among the extreme points; and `E` is
+compact and an embedded `C¹` manifold of dimension `e`. Then `K` is affinely isomorphic to `S₃(D)`,
+`d = dim D ∈ {1, 2, 4, 8}`, and `m = e = 2d`. -/
 theorem supportRecognition :
     ∀ (N : ℕ) (K : Set (U N)) (c : U N) (m e : ℕ),
       K.Nonempty → IsCompact K → Convex ℝ K → affineSpan ℝ K = ⊤ → c ∈ interior K →

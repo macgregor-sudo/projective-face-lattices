@@ -10,7 +10,7 @@ For a triangle `e` in a compact convex set whose faces form a projective plane:
 * at each vertex `e k`, the tangent span of a side through it is the kernel of the third vertex
   coordinate on that side's lifted span (`isTangentSpan_side`), which gives the paper's
   implication (4.1) (`sideSupport`);
-* the deletion map `P_k` keeps the two vertex coordinates of the opposite side and its side
+* the projection `P_k` keeps the two vertex coordinates of the opposite side and its side
   coordinate and kills the rest (`deletion_decomp`);
 * every vector of `E_K` is the sum of its three vertex terms and three side terms, uniquely
   (`exists_decomp`, `vcoord_decomp`, `sideCoord_decomp`);
@@ -135,7 +135,7 @@ theorem sideSupport {j k m : Fin 3} (hjk : j ≠ k) (hmj : m ≠ j) (hmk : m ≠
   rw [map_sub, map_smul, smul_eq_mul] at h0
   linarith
 
-/-! ### The deletion maps -/
+/-! ### The projections `P_k` -/
 
 theorem deletion_spec (k : Fin 3) :
     (∀ z ∈ spanLift K, deletion K h e k z ∈ spanLift (side K e k) ∧
@@ -179,7 +179,7 @@ theorem deletion_sideSpace (k j : Fin 3) {s : ℝ × V} (hs : s ∈ sideSpace K 
     exact s2 _ (mem_sideSpace_iff.1 hs).1
   · exact s3 _ (sideSpace_le_centreSpace hK hcv hP hh hT hjk hs)
 
-/-- **The deletion maps.** `P_k` keeps the two vertex terms of the opposite side and its side
+/-- **The projections `P_k`.** `P_k` keeps the two vertex terms of the opposite side and its side
 term, and sets the other three terms to zero. -/
 theorem deletion_decomp (c : Fin 3 → ℝ) (s : Fin 3 → ℝ × V) (hs : ∀ j, s j ∈ sideSpace K h e j)
     (k : Fin 3) :

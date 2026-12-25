@@ -36,16 +36,17 @@ open ProjectiveFacesTargets ProjectiveFaces.PointwiseExamples ProjectiveFaces.Gr
   are at least `(1 − 2|ε|)(1 − (u·w)²)`, so `f_w` is nonnegative on `K_ε` and vanishes there only
   at `Y(w)`;
 * `M_ε` is a compact connected smooth surface, and at each of its points, for every `C²` local
-  graph of `M_ε`: `m = 2`, `b = 3`, (iii) holds, the pencil of Hessians has dimension `3`, (i) holds
+  graph of `M_ε`: `m = 2`, `b = 3`, (iii) holds,
+  the pencil of Hessians (the space `𝓛_p` in the paper) has dimension `3`, (i) holds
   with `k = 1` and (ii) holds; the second fundamental form has type `ℝ` at every point;
 * the lifted cone parametrization `Ψ` has derivative `dpsi ε u` with three-dimensional image
   `T̂_u` at each `u ≠ 0`, and for `a = (1,0,0)`, `b = (1,t,t)`, `t ≠ 0`, `T̂_a ∩ T̂_b = 0` and
   `T̂_a + T̂_b` is everything;
 * hence no nonzero affine function nonnegative on `K_ε` vanishes at both `Y(a)` and `Y(b/|b|)`,
   although these distinct points of `M_ε` come together as `t → 0`; so hypothesis (a) of
-  Theorem 6.1 fails for every centre `c`;
+  Theorem 6.1 fails for every normalizing point `c`;
 * `M_ε` is not projectively equivalent to the trace-one idempotents of `Herm₃(ℝ)`, and `K_ε` is not
-  affinely isomorphic to `St₃(ℝ)`. -/
+  affinely isomorphic to `S₃(ℝ)`. -/
 theorem perturbedVeronese {ε : ℝ} (hε0 : ε ≠ 0) (hε : |ε| < 1 / 2) :
     (∀ x, shift (-ε) (shift ε x) = x) ∧ (∀ x, shift ε (shift (-ε) x) = x) ∧
     shift ε '' Set.extremePoints ℝ (body 0) = surf ε ∧

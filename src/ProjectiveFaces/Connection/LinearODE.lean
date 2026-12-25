@@ -31,7 +31,8 @@ namespace ProjectiveFaces.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Local existence on a short interval: if `‖A(t)‖ ≤ M` on `[c, c']` and `M (c' - c) ≤ 1/2`. -/
+/-- Local existence on a short interval: if `‖A(t)‖ ≤ M` on `[c, c']` and `M (c' - c) ≤ 1/2`,
+the system `z' = A(t) z` has a solution on `[c, c']` with any initial value at `c`. -/
 theorem linear_local [CompleteSpace E] {A : ℝ → E →L[ℝ] E} {c c' M : ℝ} (hcc : c ≤ c')
     (hM0 : 0 ≤ M) (hA : ContinuousOn A (Icc c c')) (hAM : ∀ t ∈ Icc c c', ‖A t‖ ≤ M)
     (hδ : M * (c' - c) ≤ 1 / 2) (x₀ : E) :

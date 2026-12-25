@@ -55,8 +55,8 @@ def IsTangentSpan (L : Set V) (p : V) (T : Submodule ℝ (ℝ × V)) : Prop :=
   liftPt p ∈ T ∧ T ≤ spanLift L ∧ finrank ℝ T + 1 = finrank ℝ (spanLift L) ∧
     ∀ f : ℝ × V →ₗ[ℝ] ℝ, (∀ x ∈ L, 0 ≤ f (liftPt x)) → f (liftPt p) = 0 → ∀ t ∈ T, f t = 0
 
-/-- A point with tangent spans `T`, `T'` on two distinct line faces through it; this is what the
-projection theorem uses of a regular centre (see `isTangentCentre_of_regular`). -/
+/-- A point with tangent spans `T`, `T'` on two distinct line faces through it; this is what
+Proposition 3.2 uses of a regular centre (see `isTangentCentre_of_regular`). -/
 def IsTangentCentre (K : Set V) (p : V) : Prop :=
   ∃ L L' : Set V, ∃ T T' : Submodule ℝ (ℝ × V), IsLineFace K L ∧ IsLineFace K L' ∧ L ≠ L' ∧
     p ∈ L ∧ p ∈ L' ∧ IsTangentSpan L p T ∧ IsTangentSpan L' p T'

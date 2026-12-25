@@ -196,7 +196,7 @@ theorem exists_two_lines (hK : IsCompact K) (hcv : Convex ℝ K) (hP : PlaneFace
   obtain ⟨L', hL', hpL', hne⟩ := hA.exists_other_line hK hcv hL hpL hp
   exact ⟨L, L', hL, hL', hne.symm, hpL, hpL'⟩
 
-/-- **Every extreme point is a regular centre** (Proposition 3.5 with Lemma 3.4 removed): it is
+/-- **Every extreme point is a regular centre** (consequence of Proposition 3.5): it is
 smooth on two distinct line faces through it. -/
 theorem isRegularCentre_of_extreme (hK : IsCompact K) (hcv : Convex ℝ K) (hP : PlaneFaces K)
     {p : V} (hp : p ∈ K.extremePoints ℝ) : IsRegularCentre K p := by

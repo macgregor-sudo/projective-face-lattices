@@ -5,11 +5,11 @@ public import ProjectiveFaces.Hull.Compact
 public import ProjectiveFaces.Hull.Exact
 
 /-!
-# Exposure of extreme points by supports with positive Hessian
+# Exposure of extreme points by normalized supporting functionals with positive Hessian
 
-`exposedSet K c` is the set `U` of extreme points `p` admitting a normalized support `h` whose only
-zero on the extreme points is `p` and whose Hessian along the extreme set is positive definite in
-every `C²` local graph at `p`.
+`exposedSet K c` is the set `U` of Lemma 6.6: the extreme points `p` admitting a normalized support
+`h` whose only zero on the extreme points is `p` and whose Hessian along the set of extreme points
+is positive definite in every `C²` local graph at `p`.
 
 `exposureDense`: every open set meeting the extreme points meets `U`. Given an extreme point `x` in
 the open set `O`, a linear functional `L` strictly separates `x` from the convex hull of the
@@ -31,8 +31,8 @@ open scoped _root_.Topology
 
 variable {N : ℕ}
 
-/-- The set `U` of extreme points exposed by a normalized support with a single zero and positive
-definite Hessian. -/
+/-- The set `U` of Lemma 6.6: the extreme points with a normalized supporting functional whose only
+zero is that point and whose Hessian there is positive definite. -/
 def exposedSet (K : Set (U N)) (c : U N) : Set (U N) :=
   {p | p ∈ K.extremePoints ℝ ∧ ∃ h : ℝ × U N, IsSupport K c h ∧ zeros K h = {p} ∧
     PosHessAt (K.extremePoints ℝ) p h}
@@ -76,7 +76,7 @@ theorem expand (L : U N →L[ℝ] ℝ) (ε : ℝ) (c p y : U N) :
   refine Finset.sum_congr rfl fun i _ => ?_
   ring
 
-/-- **Density of exposed points.** For a compact convex body with full affine hull in `ℝ^N`,
+/-- **Density of `U`.** For a compact convex body with full affine hull in `ℝ^N`,
 `N > 0`, compact set of extreme points and interior normalizing point `c`, every open set meeting
 the extreme points meets `exposedSet K c`. -/
 theorem exposureDense {K : Set (U N)} (hKc : IsCompact K) (hcv : Convex ℝ K)
@@ -116,7 +116,7 @@ theorem exposureDense {K : Set (U N)} (hKc : IsCompact K) (hcv : Convex ℝ K)
     have h4 : F x ≤ F p := hpmax hxM
     have h5 : L x ≤ F x := le_add_of_nonneg_right (mul_nonneg hε.le (sqn_nonneg _))
     simp only [F] at h4 h5; linarith
-  -- the exposing affine function
+  -- the supporting functional, before normalization at `c`
   set g : ℝ × U N := (-(∑ i, (-(L (Pi.single i 1)) - 2 * ε * (p i - c i)) * p i),
     fun i => -(L (Pi.single i 1)) - 2 * ε * (p i - c i)) with hgdef
   have hgM : ∀ y ∈ M, ε * sqn (y - p) ≤ affEval g y := by

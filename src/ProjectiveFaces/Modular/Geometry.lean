@@ -6,11 +6,12 @@ public import ProjectiveFaces.Split
 /-!
 # Irreducible modular atomistic lattices of finite height are projective geometries
 
-Let `L` be a complete, modular, atomistic lattice of finite height in which any two atoms are
-related (equal, or a third atom lies below their join). Take the atoms of `L` as points and, for
-two distinct atoms `a, b`, the set of atoms below `a ⊔ b` as a line (`atomLines`). These points
-and lines form a projective space in the sense of `ProjectiveFacesTargets.IsProjectiveSpace`:
-two distinct points lie on a unique line, every line has at least three points, and Veblen's
+Let `L` be a complete, modular, atomistic lattice of finite height (length in the paper) in which
+any two atoms are related (equal, or a third atom lies below their join). Take the atoms of `L` as
+points and, for two distinct atoms `a, b`, the set of atoms below `a ⊔ b` as a line (`atomLines`).
+These points and lines form a projective space in the sense of
+`ProjectiveFacesTargets.IsProjectiveSpace`: two distinct points lie on a unique line,
+every line has at least three points, and Veblen's
 axiom holds. The map sending `x` to the set of atoms below `x` is an order isomorphism from `L`
 onto the flats (`belowIso`), so the projective dimension is the height of `⊤` minus one
 (`projective_of_irreducible`).

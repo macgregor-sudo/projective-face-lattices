@@ -6,7 +6,7 @@ public import ProjectiveFaces.FiniteTests
 public import ProjectiveFaces.Herm.Basic
 
 /-!
-# The type of the Hessian at nearby points of a graph
+# The type of the (vector-valued) Hessian at nearby points of a graph
 
 Let `M` be written near `p` as a `C²` graph `f` over an open set `Ω` of `ℝ^m`, and suppose the
 second fundamental form of `M` has type `D` at every point. Then:
@@ -18,7 +18,8 @@ second fundamental form of `M` has type `D` at every point. Then:
   span and onto near `0` (`projection_nearby`), because the values on finitely many fixed pairs
   stay a basis;
 * consequently, for a splitting `e : ℝ^b ≃ W × W'` whose first component is such a `π`, the first
-  component of `D²f(a)` has model type and the second factors through it (`split_nearby`).
+  component of `D²f(a)` has model type (type `D` with values spanning `W`) and the second factors
+  through it (`split_nearby`).
 -/
 
 @[expose] public section
@@ -102,7 +103,7 @@ theorem hessType_of_graph {N m b d : ℕ} {M : Set (U N)} {p : U N}
   rw [formTypeIn_iff, secondDeriv_recentre h.1 h.2.2.1 ha] at ht
   exact ht
 
-/-- Values of `π ∘ B` on finitely many pairs, as a linear map of the coefficients. -/
+/-- A linear map vanishing on all values of `B` vanishes on their span. -/
 theorem valueSpan_le_ker_iff {m b : ℕ} {W : Type*} [AddCommGroup W] [Module ℝ W]
     (B : U m →L[ℝ] U m →L[ℝ] U b) (y : U b) (hy : y ∈ valueSpan B) (g : U b →ₗ[ℝ] W)
     (hg : ∀ u v, g (B u v) = 0) : g y = 0 := by

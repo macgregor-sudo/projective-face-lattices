@@ -3,7 +3,7 @@ module
 public import ProjectiveFaces.Frame.Span
 
 /-!
-# The decomposition along a frame (proof of Theorem 5.2, first part)
+# The decomposition along a frame (proof of Theorem 5.2, "The decomposition")
 
 Let `K` be compact and convex with faces forming the flats of a projective space of dimension
 `r ≥ 2`, and let `e₀, …, e_r` be a frame (`n = r + 1` independent points) with vertex coordinates

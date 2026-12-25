@@ -13,7 +13,8 @@ normal part in the chart `A` is `β` (`normalDual_bend`).
 
 `bend_expand` is the first-order expansion used in the proof of Lemma 6.6: along `a = t v`, the
 critical functionals with normal part `ν_g + t ν_φ` equal `g + t φ + o(t)` when `g` is critical at
-`p` and the tangential part of `φ` is `-A_g(v, ·)`.
+`p` and the tangential part of `φ` is `-A_g(v, ·)`, `A_g` the Hessian of `g` along `M` at `p`
+(Definition 6.2).
 -/
 
 @[expose] public section

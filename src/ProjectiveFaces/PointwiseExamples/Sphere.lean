@@ -7,7 +7,7 @@ public import ProjectiveFaces.PointwiseExamples.SphereChart
 
 `K` is the convex hull of `M = {(u, u₁² − u₂²) : u ∈ S³} ⊂ ℝ⁵`, with `u = (u₀, u₁, u₂, u₃)`.
 Each point of `M` is exposed by `1 − u · w`, so `M` is the set of extreme points; `K` spans `ℝ⁵`.
-At the point `p` over `e₀`, in the tangent coordinates `v = (u₁, u₂, u₃)`, the pencil of
+At the point `p` over `e₀`, in the tangent coordinates `v = (u₁, u₂, u₃)`, the pencil `𝓛_p` of
 Hessians is `{diag(t + s, t − s, t)}`; condition (iii) holds, condition (i) holds with `k = 1`
 (the kernels are the `u₂`-axis or the `u₁`-axis), and condition (ii) fails.
 -/

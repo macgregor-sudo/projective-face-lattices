@@ -4,23 +4,24 @@ public import ProjectiveFaces.SpinBasic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-# The rank-one symbol test in model coordinates
+# The linearized symbol at rank-one tensors `ξ ⊗ ξ ⊗ c`, in model coordinates
 
 Let `C` be a real composition algebra of dimension `d ≥ 2`, `J(s) = s s*` on `C²` and `β` the
 polarization of `det` on `Herm₂(C)`. The two algebraic facts behind the injectivity of the
-rank-one symbol of the system for the second fundamental form are:
+linearized symbol at rank-one tensors, for the system of the second fundamental form, are:
 
 * `exists_ker_mem_plane`: for every nonzero `s` and every linear functional `ξ` on `C²`, the
-  `d`-plane `Σ_{J(s)}` contains a nonzero `t` with `ξ(t) = 0`, and then `J(t)` is a positive
+  `d`-plane `Σ_{J(s)} = ker J(s)♯`, `n♯ = (tr n) I - n`, a real subspace of dimension `d`,
+  contains a nonzero `t` with `ξ(t) = 0`, and then `J(t)` is a positive
   multiple of `J(s)`. This is where `d ≥ 2` is used.
 * `firstSymbol`: if `Q̇(J(x)) + κ ξ(x)² β(J(x), u) = 0` for all `x`, with `Q̇` homogeneous of
   degree two, `κ ≠ 0` and `ξ ≠ 0`, then `u = 0`.
 * `secondSymbol`: if `ξ(x)² c = ℓ(J(x))` for all `x`, with `ℓ` linear and `ξ ≠ 0`, then `c = 0`;
   that is, no scalar component of `J` is a rank-one quadratic form.
 
-They are the model-coordinate form of the symbol computation in the proof of the reduction
-lemma for the second fundamental form, and rest on the two-by-two lemma (the planes `Σ_n` and
-the polarization of `J`): J. C. Baez, *The octonions*, Bull. AMS 39 (2002), §3.4; J. Faraut and
+They are the model-coordinate form of the symbol computation in the proof of Lemma 7.4
+for the second fundamental form, and rest on Lemma 6.4 (the planes `Σ_{J(s)}` and
+the polarization of `J`): J. C. Baez, *The octonions*, Bull. AMS 39 (2002), §3.3; J. Faraut and
 A. Korányi, *Analysis on symmetric cones*, Ch. V.
 -/
 

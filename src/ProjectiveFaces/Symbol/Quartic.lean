@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Basic.Real.Basic
 
 /-!
-# The space of quartic forms through a second-order map
+# The space of quartic forms through the map `x ↦ x ⊗ x`
 
 For a real vector space `V`, `quarticSpace V` is the space of real functions
 `x ↦ K(x ⊗ x, x ⊗ x)` with `K` bilinear on `V ⊗ V`: the homogeneous quartic polynomial functions

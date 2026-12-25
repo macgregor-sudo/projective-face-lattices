@@ -5,7 +5,7 @@ public import ProjectiveFaces.SpinBasic
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
-# Gauss formulas and the curvature identity for the sheared normal complement
+# Gauss formulas and the curvature identity for the normal complement moved by `G`
 
 Setting. `f : V → W` is smooth on an open set `Ω` of a finite-dimensional real space `V`; its graph
 `X(s) = (s, f(s))` is a submanifold of `V × W` with tangent map `ι(s) x = (x, Df(s) x)`
@@ -23,13 +23,14 @@ symmetric tensor `Parallel.shearB`; Lemma 7.5 of the paper (`Parallel.uniqueShea
 that it vanishes.
 
 `gauss`: if `D³f + Λ_B(G) = 0` on `Ω`, then for `n = B(x, x)` every value `B(y, Sₙ x)` lies in the
-image of `B(x, ·)`. This is the curvature identity of the paper's proof of Lemma 7.6 (the Ricci
-equation `R⊥ n = B(y, Sₙ x) − B(x, Sₙ y)` combined with `2B(x, R x) = R⊥ n`), obtained here by
-differentiating `D³f + Λ_B(G) = 0` once more and using the symmetry of the fourth derivative
-(H. A. Schwarz, *Ueber ein vollständiges System von einander unabhängiger Voraussetzungen zum
-Beweise des Satzes ∂/∂y(∂f/∂x) = ∂/∂x(∂f/∂y)*, 1873; Mathlib's `ContDiffAt.isSymmSndFDerivAt`).
+image of `B(x, ·)`. This is the relation `B(y, S_ν x) ∈ B(x, T)` in the second paragraph of the
+paper's proof of Lemma 7.6, with `ν = B(x, x)` and `T` the tangent space. This library calls it
+the curvature identity. The paper compares the `ȷ`-components of `∂ₓ∂_y(ȷ ν)` and `∂_y∂ₓ(ȷ ν)`. Here
+it is obtained by differentiating `D³f + Λ_B(G) = 0` once more and using the symmetry of the fourth
+derivative (H. A. Schwarz, *Ueber ein vollständiges System von einander unabhängiger Voraussetzungen
+zum Beweise des Satzes ∂/∂y(∂f/∂x) = ∂/∂x(∂f/∂y)*, 1873; Mathlib's `ContDiffAt.isSymmSndFDerivAt`).
 In model coordinates (`gauss_plane`) it says that `Sₙ x` lies in the plane `Σₙ = ker n♯` of
-Lemma 6.4.
+Lemma 6.4, for `x ≠ 0` a real subspace of dimension `dim_ℝ C`, where `n♯ = (tr n) I − n`.
 -/
 
 @[expose] public section
@@ -122,7 +123,7 @@ theorem gauss_normal {f : V → W} {G : V → W →L[ℝ] V} {s : V}
   rw [((hGn.prodMk (hf.hasFDerivAt.clm_apply hGn)).const_add ((0 : V), n)).fderiv]
   ext <;> simp [tangentLift, normalLift, shapeOp]
 
-/-- **Curvature identity** (paper, proof of Lemma 7.6, first paragraph). If `G` makes the second
+/-- **Curvature identity** (paper, proof of Lemma 7.6, second paragraph). If `G` makes the second
 fundamental form parallel, `D³f + Λ_B(G) = 0` on `Ω`, then at every point of `Ω`, for
 `n = B(x, x)` and every `y`, `B(y, Sₙ x)` lies in the image of `B(x, ·)`. -/
 theorem gauss {f : V → W} {Ω : Set V} (hΩ : IsOpen Ω) (hf : ContDiffOn ℝ ∞ f Ω)

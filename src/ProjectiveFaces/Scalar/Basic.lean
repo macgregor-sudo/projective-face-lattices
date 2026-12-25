@@ -5,7 +5,7 @@ public import CompositionAlgebras.Composition.Isomorphisms
 public import CompositionAlgebras.Composition.Doubling
 
 /-!
-# The coefficient carrier: pairs of quaternions with the Cayley–Dickson product
+# The coefficients: pairs of quaternions with the Cayley–Dickson product
 
 The definitions of `ProjectiveFaces.Canonical` use `Coef = ℍ × ℍ` with the Cayley–Dickson product
 `cmul (a, b) (c, d) = (a c - d̄ b, d a + b c̄)` and conjugation `cconj (a, b) = (ā, -b)`.
@@ -13,7 +13,7 @@ This file records
 
 * the real-linear structure of the eight coordinates (`coordL`), the Euclidean pairing
   `cip x y = ∑ coord x c * coord y c` and its square `csq x = cip x x`;
-* the subspaces `coefSub d` with carrier `coef d`;
+* the subspaces `coefSub d` with underlying set `coef d`;
 * the identification `toCD` of `Coef` with the Cayley–Dickson double `CD ℍ[ℝ]` of the
   dependency, which carries `cmul` to the product, `cconj` to the conjugation `cstar` and `cip`
   to the defining inner product `ip`;

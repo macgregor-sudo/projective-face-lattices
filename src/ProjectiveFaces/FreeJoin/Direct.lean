@@ -4,7 +4,7 @@ public import ProjectiveFaces.FreeJoin.Lattice
 public import ProjectiveFaces.Split
 
 /-!
-# Complementary products of a modular face lattice have independent lifted spans
+# Joins of complementary sets of atom classes have independent lifted spans
 
 Let `K` be a compact convex set in a finite-dimensional real normed space `V`, placed at height
 one in `ℝ × V` (`liftPt x = (1, x)`), with lifted cone `C(K)`. For a face `F` write
@@ -32,7 +32,7 @@ open Set Module ProjectiveFaces.Faces ProjectiveFaces.Homogeneous ProjectiveFace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- A linear span of a set containing `0` lies in the affine span of the set. -/
+/-- A linear span of a set containing `0` lies in the affine hull of the set. -/
 theorem span_subset_affineSpan {W : Type*} [AddCommGroup W] [Module ℝ W] {S : Set W}
     (h0 : (0 : W) ∈ S) : (Submodule.span ℝ S : Set W) ⊆ affineSpan ℝ S := by
   intro v hv
@@ -224,8 +224,8 @@ theorem span_inf_span_eq_bot (hKc : IsCompact K) [IsModularLattice (Face K)] {F 
   have h2 := key (-v) (Submodule.neg_mem _ hvF) (Submodule.neg_mem _ hvG)
   exact (Submodule.mem_bot ℝ).2 (liftCone_salient F.2.1 h1 h2)
 
-/-- **The lifted spans of complementary atom-class products meet only in `0`.** Let `K` be a
-nonempty compact convex set with modular face lattice, `A` a set of atom classes,
+/-- **The lifted spans of the joins of complementary sets of atom classes meet only in `0`.** Let
+`K` be a nonempty compact convex set with modular face lattice, `A` a set of atom classes,
 `F = classSup A` and `G = classSup Aᶜ`. Then `span C(F) ∩ span C(G) = 0` in `ℝ × V`. Every
 coatom `D` of the interval below `F` extends to the coatom `D ∨ G` of the face lattice, whose
 exposing functional vanishes on the span of `C(G)` and cuts out `C(D)` in `C(F)`. The cases where

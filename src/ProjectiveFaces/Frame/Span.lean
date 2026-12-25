@@ -5,10 +5,12 @@ public import ProjectiveFaces.Frame.Coords
 /-!
 # Spanning: every coordinate face is spanned by its vertices and side spaces
 
-For a frame with vertex coordinates, the lifted span of each coordinate face `F_I` is assembled
+For a frame, that is, `r + 1` projectively independent points, with vertex coordinates, the lifted
+span of each coordinate face `F_I` is assembled
 from the vertices `e_i`, `i ∈ I`, and the side spaces `X_{ij}`, `i, j ∈ I` (`spanLift_le_suppImage`).
 The proof is the induction of the paper (cf. De Schepper, Krauss, Schillewaert and Van Maldeghem,
-*On local Veronesean caps*, proof of Proposition 4.6): an extreme point of `F_I` off the line of
+*Veronesean representations of projective spaces over quadratic associative division algebras*,
+proof of Proposition 4.6): an extreme point of `F_I` off the line of
 two vertices `e_{i₁}, e_{i₂}` lies in a plane face through them and a point `y` of the coordinate
 face of the other vertices; the triangle `e_{i₁}, e_{i₂}, y` spans that plane face by Lemma 4.1,
 and each of its sides lies in a smaller coordinate face.

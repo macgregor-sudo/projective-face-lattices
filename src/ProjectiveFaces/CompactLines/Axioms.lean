@@ -6,7 +6,7 @@ public import ProjectiveFaces.Hull.Exact
 public import Mathlib.Topology.Sets.VietorisTopology
 
 /-!
-# Incidence of extreme points and maximal faces
+# Incidence of extreme points and maximal proper faces
 
 Let `K` be a compact convex set in a finite-dimensional real normed space and `M` its set of
 extreme points. A *line face* is a nonempty maximal proper face of `K`.
@@ -19,14 +19,14 @@ collected in `LineAxioms K`:
 * two distinct line faces meet in a single point.
 
 These hold when the faces of `K` form a projective plane (`PlaneFaces.lineAxioms`), and they are
-also the conclusions drawn at the start of the proof of the pyramid proposition from the weaker
+also the conclusions drawn at the start of the proof of Proposition 2.3 from the weaker
 hypotheses (a) every midpoint of distinct extreme points is a relative boundary point, (b) distinct
 maximal proper faces meet in a singleton.
 
 This file proves the elementary consequences (unique line through two points, the meet point is
 extreme, every line face is the convex hull of at least two extreme points, every relative
-boundary point lies in a line face) and defines the join `join K p q`, the meet `meet L L'` and the
-containing line `containingLine K x`, with junk values off their natural domains.
+boundary point lies in a line face). `CompactLines.Compact` defines the join `join K p q`, the meet
+`meet L L'` and the containing line `containingLine K x`.
 
 Reference for the argument: D. Labardini-Fragoso, M. Neumann-Coto, M. Takane, *Cones and convex bodies with modular face lattices*, Lemmas 4–5.
 -/

@@ -9,13 +9,13 @@ public import ProjectiveFaces.Minors.Main
 /-!
 # Example 8.4: `K_ε` is not the real model
 
-In `St₃(ℝ)` any two distinct extreme points `P, Q` have a third trace-one idempotent `R` orthogonal
+In `S₃(ℝ)` any two distinct extreme points `P, Q` have a third trace-one idempotent `R` orthogonal
 to both (`ModelFaces.join`), and `⟨R, ·⟩` is nonnegative on the positive cone and positive at `R`.
 Pulling it back along an affine isomorphism, or along a projective equivalence of `M_ε` with
 `Idem₃(ℝ)` (after fixing the sign by the trace, which never vanishes on the lifted surface and so
 has constant sign on the connected `M_ε`), gives a nonzero affine function nonnegative on `M_ε`
 vanishing at `Y(a)` and `Ŷ(b)`, which `no_common_support` forbids. The same lemma makes
-hypothesis (a) of Theorem 6.1 fail near `Y(a)` for every centre.
+hypothesis (a) of Theorem 6.1 fail near `Y(a)` for every normalizing point.
 -/
 
 @[expose] public section
@@ -83,7 +83,7 @@ theorem extreme_of_affIso {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddComm
   · rw [← hfg y1 hy1, h1]
   · rw [← hfg y2 hy2, h2]
 
-/-- **`K_ε` is not affinely isomorphic to `St₃(ℝ)`.** -/
+/-- **`K_ε` is not affinely isomorphic to `S₃(ℝ)`.** -/
 theorem not_affIso {ε : ℝ} (hε0 : ε ≠ 0) (hε : |ε| < 1 / 2) : ¬ AffIsoOn (body ε) (St 3 1) := by
   rintro ⟨f, g, hf, hg, hgf, hfg⟩
   have pkg := allowedPackage allowed31
@@ -187,8 +187,9 @@ theorem not_projEquiv {ε : ℝ} (hε0 : ε ≠ 0) :
   simp only [hL2, LinearMap.zero_apply, mul_eq_zero, hσ0, false_or] at this
   exact (hinner_self_pos (idem_ne_zero hR)).ne' this
 
-/-- **Hypothesis (a) of Theorem 6.1 fails** for `K_ε` and every centre `c`: no open set around the
-diagonal of `M_ε` consists of pairs with a common supporting function from the family `E`. -/
+/-- **Hypothesis (a) of Theorem 6.1 fails** for `K_ε` and every normalizing point `c`: no open set
+around the diagonal of `M_ε` consists of pairs with a common supporting functional from the family
+`E`. -/
 theorem not_nearbySupports {ε : ℝ} (hε0 : ε ≠ 0) (hε : |ε| < 1 / 2) (c : U 5) :
     ¬ ∃ O : Set (U 5 × U 5), IsOpen O ∧
       (∀ p ∈ Set.extremePoints ℝ (body ε), (p, p) ∈ O) ∧

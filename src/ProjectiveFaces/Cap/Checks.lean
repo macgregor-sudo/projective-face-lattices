@@ -7,9 +7,9 @@ public import ProjectiveFaces.Triangle.Checks
 # Checks for Proposition 3.6
 
 Non-vacuity: the hypotheses of `veroneseanCap` and `uniqueSecantAtPole` hold for the real model
-`St_3(ℝ)` in coordinates; for `uniqueSecantAtPole` the vertex `e 0` of a triangle, the side
+`S₃(ℝ)` in coordinates; for `uniqueSecantAtPole` the vertex `e 0` of a triangle, the side
 through `e 0` and `e 2`, its tangent span at `e 0` and the vector `(1, e 2)` satisfy every
-hypothesis. Junk values: the statements use no division and no `finrank` of an
+hypothesis. No default values occur: the statements use no division and no `finrank` of an
 infinite-dimensional space (`V` is finite-dimensional); `PlaneFaces K` excludes the empty and
 degenerate bodies.
 -/
@@ -41,7 +41,7 @@ example : ∃ (K L : Set (U matDim)) (p : U matDim) (T : Submodule ℝ (ℝ × U
   rw [LinearMap.mem_ker, vcoord_self hK hcv hP hh hT] at this
   exact one_ne_zero this
 
-/-- `veroneseanCap` applies to `St_3(ℝ)`. -/
+/-- `veroneseanCap` applies to `S₃(ℝ)`. -/
 example : ∃ K : Set (U matDim), PlaneFaces K ∧
     Submodule.span ℝ (liftPt '' K.extremePoints ℝ) = spanLift K := by
   obtain ⟨K, h, e, hK, hcv, hP, hh, hT⟩ := ProjectiveFaces.Triangle.Checks.hyps_satisfiable

@@ -5,8 +5,9 @@ public import ProjectiveFaces.Glue.Gauge
 /-!
 # The induction of the proof of Theorem 5.2
 
-`glued_three` starts the induction on the plane face of the first three frame points (Theorem 4.5
-there), and `extendFrame` adds one frame point: after the last diagonal entry is normalized
+`glued_three` starts the induction on the plane face of the first three points of a frame (`r + 1`
+projectively independent points) by Theorem 4.5 of the paper, applied to that face, and
+`extendFrame` adds one frame point: after the last diagonal entry is normalized
 to one, the off-diagonal part of the last column ranges freely (`lastColumnFree`). The top-left
 block satisfies the earlier minor identities, including for the zero block. Then `overlap` glues the new column, and for `m + 1 ≥ 4` excludes the octonions.
 -/
@@ -77,9 +78,9 @@ theorem glued_three (C : Ctx hf r p e a) (h3 : 3 ≤ n) :
   · obtain ⟨z, hz, hzc, hzA⟩ := hSu A hA'
     exact ⟨z, hz, hGs ▸ hzc, by rw [hbm]; exact hzA⟩
 
-/-- **Adding a frame point** (proof of Theorem 5.2). If the gauge `y` glues the first `m ≥ 3`
-frame indices, some gauge glues the first `m + 1`, over the same `D`, and `D` is not the octonions
-once `m + 1 ≥ 4`. -/
+/-- **Adding a frame point** (proof of Theorem 5.2). If the coordinate maps `y_{st}` glue the
+first `m ≥ 3` frame indices, some coordinate maps glue the first `m + 1`, over the same `D`, and
+`D` is not the octonions once `m + 1 ≥ 4`. -/
 theorem extendFrame (C : Ctx hf r p e a) {m : ℕ} (hm3 : 3 ≤ m) (hm : m + 1 ≤ n) {d : ℕ}
     (hA : Allowed m d) {y : Gauge hf p a (Nat.le_of_succ_le hm)}
     (hG : Glued C (Nat.le_of_succ_le hm) d y) :

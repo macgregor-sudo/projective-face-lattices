@@ -6,8 +6,9 @@ public import ProjectiveFaces.Minors.Basic
 # Trace-one idempotents satisfy the minor identities
 
 The remaining half of the paper's Lemma 2.7(ii): every trace-one idempotent `P` of an allowed
-model satisfies the minor identities. Over `ℝ, ℂ, ℍ` the matrix bridge writes `P = u u*` for a unit
-column `u`, and the identities are those of a dyad. In order three (in particular over `𝕆`) they
+model satisfies the minor identities. Over `ℝ, ℂ, ℍ` the embedding `matMap` gives `P = u u*` for a
+unit column `u`, and the identities are those of an outer product.
+In order three (in particular over `𝕆`) they
 follow from `P² = P` alone: the diagonal of `P² = P` gives `Σ_{j≠i} |p_{ij}|² = cᵢ(1 - cᵢ)`, whence
 `|p_{ij}|² = cᵢ cⱼ`, and the off-diagonal entries give `p_{ik} p_{kj} = c_k p_{ij}`.
 
@@ -144,8 +145,8 @@ theorem pos_of_allowed (h : Allowed n d) : 0 < n := by
 theorem dsub_of_allowed (h : Allowed n d) : d = 1 ∨ d = 2 ∨ d = 4 ∨ d = 8 := by
   rcases h with ⟨-, h | h | h⟩ | ⟨-, h⟩ <;> omega
 
-/-- The dyad of a column of an allowed model with one entry equal to `1` satisfies the minor
-identities. -/
+/-- The outer product `ξξ*` of a column of an allowed model with one entry equal to `1` satisfies
+the minor identities. -/
 theorem minors_dyad (h : Allowed n d) {ξ : Fin n → Coef} (hξ : ∀ i, ξ i ∈ coef d) {k : Fin n}
     (hk : ξ k = cone) : MinorEqs (dyad ξ) := by
   refine ⟨dyad_minors_one ξ, ?_⟩

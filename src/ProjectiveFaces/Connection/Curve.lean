@@ -4,7 +4,7 @@ public import ProjectiveFaces.Connection.Gauss
 public import ProjectiveFaces.Connection.LinearODE
 
 /-!
-# Calculus along a geodesic of the sheared connection
+# Calculus along a geodesic of the connection of Lemma 7.6
 
 Setting (`ParallelCurve`). `f : V → W` is smooth on an open set `Ω`, `B(s) = D²f(s)`, and the smooth
 correction `G : Ω → L(W, V)` satisfies `D³f + Λ_B(G) = 0` (the second fundamental form is
